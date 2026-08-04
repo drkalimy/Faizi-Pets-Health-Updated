@@ -1,0 +1,58 @@
+import React from 'react';
+import { CLINIC_INFO } from '../data/clinicData';
+import { Phone, MessageSquare, Calendar, Navigation } from 'lucide-react';
+
+interface FloatingBarProps {
+  onOpenBooking: () => void;
+}
+
+export const EmergencyFloatingBar: React.FC<FloatingBarProps> = ({ onOpenBooking }) => {
+  return (
+    <div className="fixed bottom-0 inset-x-0 z-40 bg-slate-950/90 backdrop-blur-md text-white border-t border-slate-800 p-2 sm:p-3 shadow-2xl">
+      <div className="max-w-4xl mx-auto flex items-center justify-between gap-2">
+        
+        {/* Call CTA */}
+        <a
+          href={`tel:${CLINIC_INFO.phoneRaw}`}
+          className="flex-1 py-2.5 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all active:scale-95 border border-slate-700"
+        >
+          <Phone className="w-4 h-4 text-amber-400" />
+          <span className="hidden xs:inline">CALL</span>
+          <span>0339-7111786</span>
+        </a>
+
+        {/* WhatsApp CTA */}
+        <a
+          href={`https://wa.me/${CLINIC_INFO.whatsappNumber}?text=Hello%20Dr.%20Faizi%20Pets%20Health%20Clinic,%20I%20need%20assistance.`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex-1 py-2.5 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all active:scale-95 shadow-sm"
+        >
+          <MessageSquare className="w-4 h-4" />
+          <span>WHATSAPP</span>
+        </a>
+
+        {/* Book Appointment CTA */}
+        <button
+          onClick={onOpenBooking}
+          className="flex-1 py-2.5 px-2 rounded-xl bg-[#92140C] hover:bg-[#7a100a] text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all active:scale-95 shadow-md cursor-pointer"
+        >
+          <Calendar className="w-4 h-4" />
+          <span>BOOK VISIT</span>
+        </button>
+
+        {/* Get Directions CTA */}
+        <a
+          href={CLINIC_INFO.googleMapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hidden md:flex py-2.5 px-3 rounded-xl bg-[#0F2C59] hover:bg-blue-900 text-white font-bold text-xs items-center justify-center gap-1.5 transition-all active:scale-95 border border-blue-800"
+        >
+          <Navigation className="w-4 h-4 text-amber-300" />
+          <span>DIRECTIONS</span>
+        </a>
+
+      </div>
+    </div>
+  );
+};

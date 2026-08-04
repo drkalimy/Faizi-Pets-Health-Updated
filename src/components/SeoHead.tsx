@@ -1,0 +1,247 @@
+import React, { useEffect } from 'react';
+import { CLINIC_INFO, FAQS, CLINIC_SERVICES } from '../data/clinicData';
+import { ServiceItem } from '../types';
+
+interface SeoHeadProps {
+  activeService?: ServiceItem | null;
+}
+
+export const SeoHead: React.FC<SeoHeadProps> = ({ activeService }) => {
+  useEffect(() => {
+    // 1. Dynamic Title, Description, Keywords, Canonical URL
+    const title = activeService
+      ? (activeService.seoTitle || `${activeService.title} | ${CLINIC_INFO.name}`)
+      : `${CLINIC_INFO.name} | 24/7 Veterinary Hospital in Bahria Town Rawalpindi`;
+
+    const description = activeService
+      ? (activeService.seoDescription || activeService.fullDesc)
+      : "Faizi Pets Health Clinic is a premium 24/7 veterinary hospital on Commercial Dr, opposite Dominion Mall, Bahria Safari Valley, Phase 8 Bahria Town, Rawalpindi. Led by Dr. Kalimullah Khan (DVM, M.Phil, PhD Veterinary Microbiologist). Services: Vaccinations, Surgeries, Deworming, Grooming, Boarding, Diagnostics, and Home & Farm Visits.";
+
+    const defaultKeywords = [
+      "vet clinic rawalpindi",
+      "pet hospital bahria town",
+      "dr faizi pets health clinic",
+      "kalimullah khan vet",
+      "24/7 pet emergency rawalpindi",
+      "dog vaccination",
+      "cat grooming bahria town",
+      "pet boarding rawalpindi",
+      "veterinary microbiologist"
+    ];
+
+    const keywords = activeService?.keywords && activeService.keywords.length > 0
+      ? `${activeService.keywords.join(', ')}, ${CLINIC_INFO.name}, vet rawalpindi, bahria town pet clinic`
+      : defaultKeywords.join(', ');
+
+    const canonicalUrl = activeService
+      ? `https://drfaizipets.pk/#service/${activeService.id}`
+      : "https://drfaizipets.pk/";
+
+    // Update document title
+    document.title = title;
+
+    // Helper to safely set or create <meta> elements
+    const setMetaTag = (selector: string, attributeName: string, attributeValue: string, content: string) => {
+      let element = document.head.querySelector(selector) as HTMLMetaElement | null;
+      if (!element) {
+        element = document.createElement('meta');
+        element.setAttribute(attributeName, attributeValue);
+        document.head.appendChild(element);
+      }
+      element.setAttribute('content', content);
+    };
+
+    // Helper to set <link rel="canonical">
+    let canonicalLink = document.head.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (!canonicalLink) {
+      canonicalLink = document.createElement('link');
+      canonicalLink.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalLink);
+    }
+    canonicalLink.setAttribute('href', canonicalUrl);
+
+    // Set standard meta tags
+    setMetaTag('meta[name="description"]', 'name', 'description', description);
+    setMetaTag('meta[name="keywords"]', 'name', 'keywords', keywords);
+
+    // OpenGraph meta tags
+    setMetaTag('meta[property="og:title"]', 'property', 'og:title', title);
+    setMetaTag('meta[property="og:description"]', 'property', 'og:description', description);
+    setMetaTag('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
+    setMetaTag('meta[property="og:type"]', 'property', 'og:type', activeService ? 'service' : 'business.business');
+
+    // Twitter card tags
+    setMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', title);
+    setMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', description);
+
+    // 2. Inject or update FAQ Schema JSON-LD
+    const faqSchema = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": FAQS.map(faq => ({
+        "@type": "Question",
+        "name": faq.question,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": faq.answer
+        }
+      }))
+    };
+
+    // 3. Dynamic Breadcrumb Schema
+    const breadcrumbItems = [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://drfaizipets.pk/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Services",
+        "item": "https://drfaizipets.pk/#services"
+      }
+    ];
+
+    if (activeService) {
+      breadcrumbItems.push({
+        "@type": "ListItem",
+        "position": 3,
+        "name": activeService.title,
+        "item": canonicalUrl
+      });
+    } else {
+      breadcrumbItems.push(
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "About Doctor",
+          "item": "https://drfaizipets.pk/#doctor"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Appointment Booking",
+          "item": "https://drfaizipets.pk/#booking"
+        }
+      );
+    }
+
+    const breadcrumbSchema = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": breadcrumbItems
+    };
+
+    // 4. Overall Service OfferCatalog Schema
+    const catalogSchema = {
+      "@context": "https://schema.org",
+      "@type": "VeterinaryClinic",
+      "@id": "https://drfaizipets.pk/#clinic-services",
+      "name": CLINIC_INFO.name,
+      "url": "https://drfaizipets.pk/",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Veterinary Healthcare & Pet Care Services",
+        "itemListElement": CLINIC_SERVICES.map(srv => ({
+          "@type": "OfferCatalog",
+          "name": srv.title,
+          "itemListElement": srv.features.map(f => ({
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": f,
+              "description": `${f} under ${srv.title} at ${CLINIC_INFO.name}`
+            }
+          }))
+        }))
+      }
+    };
+
+    // Helper to manage JSON-LD scripts
+    const updateJsonLd = (id: string, schemaObj: object) => {
+      let script = document.getElementById(id) as HTMLScriptElement | null;
+      if (!script) {
+        script = document.createElement('script');
+        script.type = 'application/ld+json';
+        script.id = id;
+        document.head.appendChild(script);
+      }
+      script.text = JSON.stringify(schemaObj);
+    };
+
+    updateJsonLd('faq-schema', faqSchema);
+    updateJsonLd('breadcrumb-schema', breadcrumbSchema);
+    updateJsonLd('catalog-schema', catalogSchema);
+
+    // 5. Active Specific Service Schema JSON-LD
+    if (activeService) {
+      const activeServiceSchema = {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": `https://drfaizipets.pk/#service-${activeService.id}`,
+        "name": activeService.title,
+        "serviceType": activeService.subtitle,
+        "category": activeService.category || "Veterinary Service",
+        "description": activeService.fullDesc,
+        "provider": {
+          "@type": "VeterinaryClinic",
+          "name": CLINIC_INFO.name,
+          "telephone": CLINIC_INFO.phoneFormatted,
+          "priceRange": "$$",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Commercial Dr, Bahria Safari Valley, Phase 8 Bahria Town",
+            "addressLocality": "Rawalpindi",
+            "addressRegion": "Punjab",
+            "postalCode": "46300",
+            "addressCountry": "PK"
+          }
+        },
+        "areaServed": [
+          {
+            "@type": "City",
+            "name": "Rawalpindi"
+          },
+          {
+            "@type": "City",
+            "name": "Islamabad"
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Bahria Town Phase 8"
+          }
+        ],
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": "PKR",
+          "availability": "https://schema.org/InStock",
+          "url": canonicalUrl
+        },
+        "termsOfService": activeService.recommendedFrequency,
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": `${activeService.title} Features`,
+          "itemListElement": activeService.features.map(feat => ({
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": feat
+            }
+          }))
+        }
+      };
+      updateJsonLd('active-service-schema', activeServiceSchema);
+    } else {
+      const activeScript = document.getElementById('active-service-schema');
+      if (activeScript) {
+        document.head.removeChild(activeScript);
+      }
+    }
+
+  }, [activeService]);
+
+  return null;
+};
+

@@ -1,0 +1,6 @@
+{
+  "name": "Faizi Pets Health Clinic",
+  "description": "Official website for Faizi Pets Health Clinic in Bahria Town Phase 8, Rawalpindi. 24/7 veterinary care, vaccinations, grooming, boarding, and diagnostic services led by Dr. Kalimullah Khan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
