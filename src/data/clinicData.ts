@@ -72,7 +72,7 @@ export const DOCTORS_INFO: DoctorInfo[] = [
   {
     id: 2,
     name: "Dr. Zabaat Faizi",
-    title: "Veterinary Doctor",
+    title: "Veterinary Doctor & Clinic Director",
     image: "/images/doctor/doctor2.jpg",
     bookingCtaLabel: "BOOK CONSULTATION",
     degrees: [
