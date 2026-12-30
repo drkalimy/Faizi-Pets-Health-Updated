@@ -92,7 +92,7 @@ function PublicLayout() {
       {showScrollTop && (
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] right-3 sm:right-6 z-40 p-2 rounded-full bg-slate-900/85 text-white shadow-xl hover:bg-[#92140C] backdrop-blur-md transition-all duration-300 border border-slate-700/50 hover:scale-110 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          className="fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] left-3 sm:left-6 z-40 p-2 rounded-full bg-slate-900/85 text-white shadow-xl hover:bg-[#92140C] backdrop-blur-md transition-all duration-300 border border-slate-700/50 hover:scale-110 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
           aria-label="Scroll back to top"
         >
           <ArrowUp className="w-4 h-4" />

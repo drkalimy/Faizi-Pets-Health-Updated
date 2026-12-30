@@ -1,43 +1,80 @@
-import React, { useEffect, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
-import { Hero } from '../components/Hero';
-import { ServicesSection } from '../components/ServicesSection';
-import { DoctorSection } from '../components/DoctorSection';
-import { GallerySection } from '../components/GallerySection';
-import { TestimonialsSection } from '../components/TestimonialsSection';
-import { FaqSection } from '../components/FaqSection';
-import { SeoHead } from '../components/SeoHead';
+import React, { useEffect, useRef, useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
-  BrandCtaBand,
-  HowVisitWorks,
-  MicrobiologyExpertise,
-  PetCareTips,
-  PricingTeaser,
-  TrustStrip,
-  VisitAndServiceArea,
-  WhyChooseFaizi,
-} from '../components/BrandSections';
-import { ServiceItem } from '../types';
+  Bug,
+  ChevronLeft,
+  ChevronRight,
+  Clock,
+  FlaskConical,
+  Home,
+  MapPin,
+  MessageSquare,
+  Phone,
+  Scissors,
+  ShoppingBag,
+  Star,
+  Stethoscope,
+  Syringe,
+  Truck,
+} from 'lucide-react';
+import { SeoHead } from '../components/SeoHead';
+import { CLINIC_INFO, CLINIC_SERVICES, DOCTORS_INFO, TESTIMONIALS } from '../data/clinicData';
 import { usePageMeta } from '../lib/seo';
+import consultationRoom from '../assets/gallery/consultation-room.jpg';
 
 /**
- * Homepage flow (kept short and scannable — detail lives behind buttons
- * and on the inner pages):
- * Hero → trust strip → Services → Why choose → Microbiology → Doctors →
- * How a visit works → Pricing teaser → Reviews → Gallery teaser →
- * Blog tips teaser (incl. vaccine calculator card) → FAQ (4) →
- * Visit/contact + service area → final CTA.
- *
- * Moved off the homepage: HomeFarmStrip (covered by the service card),
- * DiagnosticsAndSurgery (treatment service page), VaccineCalculator
- * (vaccination service page), AppointmentSection form (/book-appointment),
- * ContactSection (merged visit section here, full page at /contact).
+ * Short homepage — exactly six sections, in order:
+ * 1 Hero · 2 Services (compact cards) · 3 Doctors · 4 Why choose us ·
+ * 5 Google reviews slider · 6 Visit us.
+ * Microbiology, pricing, how-a-visit-works, blog, gallery and FAQ live on
+ * their own pages (About / Book Appointment / Blog / Gallery) and are
+ * linked from the menu and footer, so no content or SEO is lost.
  */
+
+const SERVICE_ICONS: Record<string, React.ElementType> = {
+  Truck,
+  Stethoscope,
+  Syringe,
+  Bug,
+  Scissors,
+  Home,
+  ShoppingBag,
+};
+
+const SERVICE_LINES: Record<string, string> = {
+  'home-farm-visits': 'Vet care at your home or farm',
+  'treatment-consultation': 'Diagnosis, lab tests & treatment',
+  vaccination: 'Cold-chain vaccines, 2–8°C',
+  deworming: 'Worms, fleas, ticks & ear mites',
+  grooming: 'Baths, haircuts & nail trimming',
+  boarding: 'Safe overnight pet stays',
+  'food-accessories': 'Medicines, food & supplies',
+};
+
+const WHY_POINTS = [
+  { icon: Clock, title: 'Open 24/7', text: 'Day and night, every day' },
+  { icon: FlaskConical, title: 'In-house lab diagnostics', text: 'Diagnosis before treatment' },
+  { icon: Syringe, title: 'Cold-chain vaccines', text: 'Kept at 2–8°C, always' },
+  { icon: Truck, title: 'Home & farm visits', text: 'Care at your doorstep' },
+];
+
+const focusRing =
+  'focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92140C] focus-visible:ring-offset-2';
+
+function SectionHeading({ children }: { children: React.ReactNode }) {
+  return (
+    <h2 className="text-xl font-black tracking-tight text-slate-900 font-outfit sm:text-2xl">
+      {children}
+    </h2>
+  );
+}
+
 export default function HomePage() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const preselectedService = searchParams.get('service') || undefined;
-  const [activeServiceForSeo, setActiveServiceForSeo] = useState<ServiceItem | null>(null);
+  const [review, setReview] = useState(0);
+  const reviewTouchX = useRef<number | null>(null);
 
   usePageMeta({
     title: '24/7 Vet in Bahria Town Rawalpindi | Faizi Pets Health Clinic',
@@ -55,33 +92,256 @@ export default function HomePage() {
     }
   }, [preselectedService, navigate]);
 
-  const openBooking = () => navigate('/book-appointment');
-  const openBookingWithService = (serviceTitle: string) =>
-    navigate(`/book-appointment?service=${encodeURIComponent(serviceTitle)}`);
+  const goReview = (i: number) =>
+    setReview(((i % TESTIMONIALS.length) + TESTIMONIALS.length) % TESTIMONIALS.length);
+  const active = TESTIMONIALS[review];
 
   return (
     <>
-      <SeoHead activeService={activeServiceForSeo} />
-      <Hero onOpenBooking={openBooking} />
-      <TrustStrip />
-      <ServicesSection
-        activeService={activeServiceForSeo}
-        onActiveServiceChange={setActiveServiceForSeo}
-        onSelectServiceForBooking={openBookingWithService}
-      />
-      <WhyChooseFaizi />
-      <MicrobiologyExpertise />
-      <DoctorSection onOpenBooking={openBooking} />
-      <HowVisitWorks compact />
-      <PricingTeaser />
-      <TestimonialsSection />
-      <GallerySection teaser />
-      <PetCareTips compact />
-      <FaqSection limit={4} />
-      <VisitAndServiceArea />
-      <section aria-label="Book a visit at Faizi Pets Health Clinic" className="overflow-x-clip bg-white px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <BrandCtaBand />
+      <SeoHead activeService={null} />
+
+      {/* 1 — Hero */}
+      <section aria-label="Faizi Pets Health Clinic" className="bg-[#0F2C59] text-white">
+        <div className="mx-auto grid max-w-7xl items-center gap-5 px-4 py-8 sm:px-6 sm:py-12 lg:grid-cols-2 lg:px-8">
+          <div className="min-w-0">
+            <h1 className="break-words text-3xl font-black leading-tight tracking-tight font-outfit sm:text-5xl">
+              Faizi Pets Health Clinic
+            </h1>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-sky-100 sm:text-base">
+              24/7 veterinary care in Bahria Town Phase 8, Rawalpindi — led by Dr. Kalimullah
+              Khan (DVM, M.Phil, PhD).
+            </p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <a
+                href={`tel:${CLINIC_INFO.phoneRaw}`}
+                className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#92140C] px-5 py-2.5 text-sm font-extrabold text-white transition hover:bg-red-800 ${focusRing}`}
+              >
+                <Phone className="h-4 w-4" aria-hidden="true" /> Call {CLINIC_INFO.phone}
+              </a>
+              <a
+                href={CLINIC_INFO.socialLinks.whatsapp}
+                target="_blank"
+                rel="noreferrer"
+                className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#25D366] px-5 py-2.5 text-sm font-extrabold text-slate-900 transition hover:brightness-95 ${focusRing}`}
+              >
+                <MessageSquare className="h-4 w-4" aria-hidden="true" /> WhatsApp
+              </a>
+            </div>
+          </div>
+          <img
+            src={consultationRoom}
+            alt="Consultation room inside Faizi Pets Health Clinic, Bahria Town Phase 8, Rawalpindi"
+            width={657}
+            height={493}
+            className="aspect-[4/3] w-full rounded-3xl object-cover shadow-2xl"
+          />
+        </div>
+      </section>
+
+      {/* 2 — Services */}
+      <section id="services" aria-labelledby="home-services" className="scroll-mt-24 bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+          <div id="home-services">
+            <SectionHeading>Our services</SectionHeading>
+          </div>
+          <ul className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {CLINIC_SERVICES.map((service) => {
+              const Icon = SERVICE_ICONS[service.iconName] ?? Stethoscope;
+              return (
+                <li key={service.id} className="min-w-0">
+                  <Link
+                    to={`/services/${service.id}`}
+                    className={`flex h-full flex-col gap-1.5 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-3.5 transition hover:border-red-200 hover:bg-red-50 ${focusRing}`}
+                  >
+                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0F2C59] text-amber-300">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <span className="break-words text-sm font-extrabold leading-snug text-slate-900">
+                      {service.title}
+                    </span>
+                    <span className="break-words text-xs leading-snug text-slate-500">
+                      {SERVICE_LINES[service.id] ?? service.subtitle}
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
+      {/* 3 — Doctors */}
+      <section aria-labelledby="home-doctors" className="bg-[#F8FAFC]">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+          <div id="home-doctors">
+            <SectionHeading>Meet our doctors</SectionHeading>
+          </div>
+          <ul className="mt-4 grid grid-cols-2 gap-3 lg:mx-auto lg:max-w-3xl">
+            {DOCTORS_INFO.map((doctor) => (
+              <li
+                key={doctor.id}
+                className="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white"
+              >
+                <img
+                  src={doctor.image}
+                  alt={`${doctor.name} at Faizi Pets Health Clinic, Bahria Town Rawalpindi`}
+                  width={800}
+                  height={600}
+                  loading="lazy"
+                  className="aspect-[4/3] w-full object-cover"
+                />
+                <div className="p-3.5">
+                  <h3 className="break-words text-sm font-extrabold leading-snug text-slate-900 sm:text-base">
+                    {doctor.name}
+                  </h3>
+                  <p className="mt-1 break-words text-xs leading-relaxed text-slate-500">
+                    {doctor.degrees.map((d) => d.abbr).join(' · ')}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 4 — Why choose us */}
+      <section aria-labelledby="home-why" className="bg-[#0F2C59] text-white">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+          <h2
+            id="home-why"
+            className="text-xl font-black tracking-tight font-outfit sm:text-2xl"
+          >
+            Why choose Faizi Pets
+          </h2>
+          <ul className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {WHY_POINTS.map((point) => (
+              <li
+                key={point.title}
+                className="flex min-w-0 items-start gap-2.5 rounded-2xl bg-white/10 p-3.5"
+              >
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 text-amber-300">
+                  <point.icon className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block break-words text-sm font-extrabold leading-snug">
+                    {point.title}
+                  </span>
+                  <span className="mt-0.5 block break-words text-xs leading-snug text-sky-200">
+                    {point.text}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 5 — Google reviews slider */}
+      <section aria-labelledby="home-reviews" className="bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+          <div className="flex items-center justify-between gap-3">
+            <div id="home-reviews">
+              <SectionHeading>Google reviews</SectionHeading>
+            </div>
+            <div className="flex shrink-0 gap-2">
+              <button
+                type="button"
+                onClick={() => goReview(review - 1)}
+                aria-label="Previous review"
+                className={`flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 text-slate-700 transition hover:bg-slate-50 ${focusRing}`}
+              >
+                <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => goReview(review + 1)}
+                aria-label="Next review"
+                className={`flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 text-slate-700 transition hover:bg-slate-50 ${focusRing}`}
+              >
+                <ChevronRight className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+          <figure
+            className="mt-4 rounded-3xl border border-slate-200 bg-[#F8FAFC] p-5 touch-pan-y"
+            onTouchStart={(e) => {
+              reviewTouchX.current = e.touches[0].clientX;
+            }}
+            onTouchEnd={(e) => {
+              if (reviewTouchX.current === null) return;
+              const dx = e.changedTouches[0].clientX - reviewTouchX.current;
+              if (dx <= -40) goReview(review + 1);
+              else if (dx >= 40) goReview(review - 1);
+              reviewTouchX.current = null;
+            }}
+          >
+            <div className="flex gap-0.5" aria-label={`${active.stars} star Google review`}>
+              {Array.from({ length: active.stars ?? 5 }).map((_, i) => (
+                <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" aria-hidden="true" />
+              ))}
+            </div>
+            <blockquote className="mt-2 line-clamp-4 break-words text-sm leading-relaxed text-slate-700">
+              “{active.text}”
+            </blockquote>
+            <figcaption className="mt-3 text-sm font-extrabold text-slate-900">
+              {active.name}
+              <span className="ml-2 text-xs font-semibold text-slate-400">Google review</span>
+            </figcaption>
+          </figure>
+          <div className="mt-3 flex justify-center gap-1.5" aria-label="Choose review">
+            {TESTIMONIALS.map((t, i) => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => goReview(i)}
+                aria-label={`Review ${i + 1} of ${TESTIMONIALS.length}`}
+                aria-current={i === review}
+                className={`h-2.5 rounded-full transition-all ${i === review ? 'w-6 bg-[#92140C]' : 'w-2.5 bg-slate-300'} ${focusRing}`}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6 — Visit us */}
+      <section id="visit-us" aria-labelledby="home-visit" className="scroll-mt-24 bg-[#F8FAFC]">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+          <div id="home-visit">
+            <SectionHeading>Visit us</SectionHeading>
+          </div>
+          <div className="mt-4 grid gap-4 lg:grid-cols-2">
+            <div className="min-w-0 rounded-3xl border border-slate-200 bg-white p-5">
+              <p className="flex items-start gap-2 text-sm leading-relaxed text-slate-700">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#92140C]" aria-hidden="true" />
+                <span className="min-w-0 break-words">{CLINIC_INFO.fullAddress}</span>
+              </p>
+              <p className="mt-3 flex items-center gap-2 text-sm font-bold text-emerald-700">
+                <Clock className="h-4 w-4 shrink-0" aria-hidden="true" /> Open 24/7 — day and night
+              </p>
+              <div className="mt-4 flex flex-wrap gap-3">
+                <a
+                  href={`tel:${CLINIC_INFO.phoneRaw}`}
+                  className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#0F2C59] px-4 py-2.5 text-sm font-extrabold text-white transition hover:bg-[#143a73] ${focusRing}`}
+                >
+                  <Phone className="h-4 w-4" aria-hidden="true" /> {CLINIC_INFO.phone}
+                </a>
+                <a
+                  href={CLINIC_INFO.socialLinks.whatsapp}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#25D366] px-4 py-2.5 text-sm font-extrabold text-slate-900 transition hover:brightness-95 ${focusRing}`}
+                >
+                  <MessageSquare className="h-4 w-4" aria-hidden="true" /> WhatsApp
+                </a>
+              </div>
+            </div>
+            <iframe
+              title="Faizi Pets Health Clinic location on Google Maps"
+              src="https://www.google.com/maps?q=Faizi%20Pets%20Health%20Phase%208%20branch%2C%20Commercial%20Dr%2C%20Bahria%20Safari%20Valley%2C%20Phase%208%20Bahria%20Town%2C%20Rawalpindi%2C%20Pakistan&z=17&output=embed"
+              className="h-64 w-full rounded-3xl border border-slate-200 lg:h-full lg:min-h-64"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
         </div>
       </section>
     </>
