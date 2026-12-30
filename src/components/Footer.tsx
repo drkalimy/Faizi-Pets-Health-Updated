@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { FaiziLogo } from './FaiziLogo';
+import { SocialButtons } from './SocialButtons';
 import { CLINIC_INFO, CLINIC_SERVICES } from '../data/clinicData';
 import { MapPin, Phone, MessageSquare, Clock, Heart, ShieldCheck, ExternalLink } from 'lucide-react';
 
@@ -24,35 +25,7 @@ export const Footer: React.FC<FooterProps> = () => {
             <p className="text-slate-300 text-xs sm:text-sm leading-relaxed max-w-sm">
               Faizi Pets Health Clinic is a premier 24/7 veterinary hospital in Bahria Safari Valley, Phase 8 Bahria Town, Rawalpindi. Microbiologically-driven diagnostics, cold-chain vaccines, soft tissue surgery, grooming, and luxury boarding led by Dr. Kalimullah Khan.
             </p>
-            <div className="flex items-center gap-3 pt-2">
-              <a
-                href={CLINIC_INFO.socialLinks.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="h-11 w-11 rounded-full bg-blue-900/80 border border-blue-700 hover:bg-white hover:text-[#0F2C59] transition-all flex items-center justify-center text-xs font-bold"
-                aria-label="Facebook"
-              >
-                FB
-              </a>
-              <a
-                href={CLINIC_INFO.socialLinks.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="h-11 w-11 rounded-full bg-blue-900/80 border border-blue-700 hover:bg-white hover:text-[#0F2C59] transition-all flex items-center justify-center text-xs font-bold"
-                aria-label="Instagram"
-              >
-                IG
-              </a>
-              <a
-                href={`https://wa.me/${CLINIC_INFO.whatsappNumber}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="h-11 w-11 rounded-full bg-emerald-600/90 border border-emerald-500 hover:bg-emerald-500 transition-all flex items-center justify-center text-white text-xs font-bold"
-                aria-label="WhatsApp"
-              >
-                WA
-              </a>
-            </div>
+            <div className="pt-2"><SocialButtons dark /></div>
           </div>
 
           {/* Quick Navigation Links */}

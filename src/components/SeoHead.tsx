@@ -141,6 +141,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ activeService }) => {
     const catalogSchema = {
       "@context": "https://schema.org",
       "@type": "VeterinaryCare",
+        "knowsAbout": ["Veterinary microbiology", "Antimicrobial drug resistance", "Parasitic resistance", "Pet deworming", "Cold-chain vaccination"],
       "@id": "https://www.faizipets.com/#clinic",
       "name": CLINIC_INFO.name,
       "url": "https://www.faizipets.com/",
@@ -216,6 +217,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ activeService }) => {
         "description": activeService.fullDesc,
         "provider": {
           "@type": "VeterinaryCare",
+        "knowsAbout": ["Veterinary microbiology", "Antimicrobial drug resistance", "Parasitic resistance", "Pet deworming", "Cold-chain vaccination"],
           "name": CLINIC_INFO.name,
           "telephone": CLINIC_INFO.phoneRaw,
           "openingHoursSpecification": {

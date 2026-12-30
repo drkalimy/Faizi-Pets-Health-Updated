@@ -15,6 +15,7 @@ import {
   DiagnosticsAndSurgery,
   EmergencyBand,
   HowVisitWorks,
+  MicrobiologyExpertise,
   PetCareTips,
   PricingTransparency,
   ServiceArea,
@@ -64,6 +65,7 @@ export default function HomePage() {
         onSelectServiceForBooking={openBookingWithService}
       />
       <DiagnosticsAndSurgery />
+      <MicrobiologyExpertise />
       <HowVisitWorks />
       <DoctorSection onOpenBooking={openBooking} />
       <EmergencyBand />

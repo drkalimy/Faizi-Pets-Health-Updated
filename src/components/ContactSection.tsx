@@ -1,5 +1,6 @@
 import React from 'react';
 import { CLINIC_INFO } from '../data/clinicData';
+import { SocialButtons } from './SocialButtons';
 import { MapPin, Phone, MessageSquare, Clock, Navigation, Mail, ExternalLink, ShieldCheck } from 'lucide-react';
 
 export const ContactSection: React.FC = () => {
@@ -75,6 +76,13 @@ export const ContactSection: React.FC = () => {
                   </a>
                 </div>
               </div>
+            </div>
+
+            {/* Social Card */}
+            <div className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm space-y-3">
+              <h3 className="font-bold text-slate-900 text-lg font-outfit">Follow Faizi Pets Health Clinic</h3>
+              <p className="text-slate-600 text-sm">Pet care updates, clinic news and quick WhatsApp chat.</p>
+              <SocialButtons />
             </div>
 
             {/* Hours Card */}

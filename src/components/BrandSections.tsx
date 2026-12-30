@@ -829,3 +829,72 @@ export function PricingTransparency({ compact = false }: { compact?: boolean }) 
     </section>
   );
 }
+
+/* ------------------------------------------------------------------ */
+/* Microbiology expertise: drug resistance, parasitic resistance,     */
+/* deworming (educational, fact-safe — existing clinic facts only)    */
+/* ------------------------------------------------------------------ */
+
+const MICRO_CARDS = [
+  {
+    icon: FlaskConical,
+    title: 'PhD Microbiology Leadership',
+    text: 'Faizi Pets Health Clinic is led by Dr. Kalimullah Khan — DVM, M.Phil Physiology (UVAS Lahore) and PhD in Microbiology (Quaid-i-Azam University) — with over 16 years of clinical and academic experience.',
+  },
+  {
+    icon: ClipboardCheck,
+    title: 'Pathogen Identification First',
+    text: 'Our diagnostic approach focuses on identifying the underlying pathogen behind your pet\u2019s illness, so treatment is targeted at the real cause instead of guesswork.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Drug Resistance Awareness',
+    text: 'Antimicrobial (drug) resistance grows when medicines are used without a confirmed diagnosis. Targeted treatment after examination and diagnostics helps protect your pet — and keeps medicines effective. General guidance only; your pet\u2019s plan is set after examination.',
+  },
+  {
+    icon: HeartPulse,
+    title: 'Parasitic Resistance & Deworming',
+    text: 'Parasites can also develop resistance when deworming is irregular or under-dosed. We use weight-calibrated deworming and flea, tick and ear-mite control for dogs and cats, with schedule guidance for your pet.',
+  },
+];
+
+export function MicrobiologyExpertise() {
+  return (
+    <section id="microbiology" className="bg-[#0F2C59] py-16 sm:py-20" aria-labelledby="microbiology-heading">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+          light
+          eyebrow="Microbiology & Diagnostics"
+          title="Microbiology Expertise at"
+          highlight="Faizi Pets"
+          description="PhD microbiology-led diagnostics, drug-resistance-aware treatment, and proper deworming — the science behind every Faizi Pets Health Clinic treatment plan in Bahria Town, Rawalpindi."
+        />
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {MICRO_CARDS.map((card) => (
+            <article key={card.title} className="min-w-0 rounded-3xl border border-sky-800 bg-[#123465] p-6">
+              <card.icon className="h-8 w-8 text-amber-400" aria-hidden="true" />
+              <h3 className="mt-4 break-words text-lg font-black text-white font-outfit">{card.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-sky-100">{card.text}</p>
+            </article>
+          ))}
+        </div>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <Link
+            to="/services/deworming"
+            className={`inline-flex min-h-11 items-center gap-2 rounded-full bg-amber-400 px-5 py-2.5 text-sm font-black text-slate-900 transition-all hover:bg-amber-300 ${focusRingLight}`}
+          >
+            Deworming & Parasite Control <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+          <a
+            href={whatsappHref('Hello Faizi Pets Health Clinic, I have a question about deworming / diagnostics for my pet.')}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`inline-flex min-h-11 items-center gap-2 rounded-full bg-emerald-600 px-5 py-2.5 text-sm font-black text-white transition-all hover:bg-emerald-500 ${focusRingLight}`}
+          >
+            <MessageSquare className="h-4 w-4" aria-hidden="true" /> Ask on WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
