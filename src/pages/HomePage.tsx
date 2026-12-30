@@ -1,19 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
-  Bug,
   ChevronLeft,
   ChevronRight,
   Clock,
   FlaskConical,
-  Home,
   MapPin,
   MessageSquare,
   Phone,
-  Scissors,
-  ShoppingBag,
   Star,
-  Stethoscope,
   Syringe,
   Truck,
 } from 'lucide-react';
@@ -24,21 +19,22 @@ import consultationRoom from '../assets/gallery/consultation-room.jpg';
 
 /**
  * Short homepage — exactly six sections, in order:
- * 1 Hero · 2 Services (compact cards) · 3 Doctors · 4 Why choose us ·
+ * 1 Hero · 2 Services (photo cards) · 3 Doctors · 4 Why choose us ·
  * 5 Google reviews slider · 6 Visit us.
  * Microbiology, pricing, how-a-visit-works, blog, gallery and FAQ live on
  * their own pages (About / Book Appointment / Blog / Gallery) and are
  * linked from the menu and footer, so no content or SEO is lost.
  */
 
-const SERVICE_ICONS: Record<string, React.ElementType> = {
-  Truck,
-  Stethoscope,
-  Syringe,
-  Bug,
-  Scissors,
-  Home,
-  ShoppingBag,
+/** Service card photos (800x600 WebP, free stock via Pexels) keyed by service id. */
+const SERVICE_PHOTOS: Record<string, { src: string; alt: string }> = {
+  'home-farm-visits': { src: '/images/webp/home-visit.webp', alt: 'Veterinarian tending a cow and calf during a farm visit' },
+  'treatment-consultation': { src: '/images/webp/consultation.webp', alt: 'Veterinarian examining a dog with a stethoscope on the clinic table' },
+  vaccination: { src: '/images/webp/vaccination.webp', alt: 'Veterinarian vaccinating a cat at the clinic' },
+  deworming: { src: '/images/webp/deworming.webp', alt: 'Veterinarian giving oral deworming medicine to a cat' },
+  grooming: { src: '/images/webp/grooming.webp', alt: 'Professional groomer trimming a small dog in a pet salon' },
+  boarding: { src: '/images/webp/boarding.webp', alt: 'Dog resting safely in a clean boarding kennel' },
+  'food-accessories': { src: '/images/webp/pharmacy.webp', alt: 'Pet medicine shelves in the clinic pharmacy' },
 };
 
 const SERVICE_LINES: Record<string, string> = {
@@ -144,28 +140,58 @@ export default function HomePage() {
           <div id="home-services">
             <SectionHeading>Our services</SectionHeading>
           </div>
-          <ul className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-            {CLINIC_SERVICES.map((service) => {
-              const Icon = SERVICE_ICONS[service.iconName] ?? Stethoscope;
-              return (
-                <li key={service.id} className="min-w-0">
-                  <Link
-                    to={`/services/${service.id}`}
-                    className={`flex h-full flex-col gap-1.5 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-3.5 transition hover:border-red-200 hover:bg-red-50 ${focusRing}`}
-                  >
-                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0F2C59] text-amber-300">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <span className="break-words text-sm font-extrabold leading-snug text-slate-900">
+          <ul className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            {CLINIC_SERVICES.map((service) => (
+              <li key={service.id} className="min-w-0">
+                <Link
+                  to={`/services/${service.id}`}
+                  className={`flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:border-red-200 hover:shadow-lg ${focusRing}`}
+                >
+                  <img
+                    src={SERVICE_PHOTOS[service.id]?.src}
+                    alt={SERVICE_PHOTOS[service.id]?.alt || `${service.title} at Faizi Pets Health Clinic`}
+                    width={800}
+                    height={600}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[4/3] w-full object-cover"
+                  />
+                  <span className="flex flex-1 flex-col gap-1 p-3.5 sm:p-4">
+                    <span className="break-words text-base font-black leading-snug text-slate-900 font-outfit sm:text-lg">
                       {service.title}
                     </span>
-                    <span className="break-words text-xs leading-snug text-slate-500">
+                    <span className="break-words text-xs leading-snug text-slate-500 sm:text-sm">
                       {SERVICE_LINES[service.id] ?? service.subtitle}
                     </span>
-                  </Link>
-                </li>
-              );
-            })}
+                  </span>
+                </Link>
+              </li>
+            ))}
+            <li className="min-w-0">
+              <a
+                href={`tel:${CLINIC_INFO.phoneRaw}`}
+                aria-label="Call Faizi Pets Health Clinic for 24/7 emergency care"
+                className={`flex h-full flex-col overflow-hidden rounded-3xl border border-red-200 bg-white shadow-sm transition hover:border-red-300 hover:shadow-lg ${focusRing}`}
+              >
+                <img
+                  src="/images/webp/emergency.webp"
+                  alt="Dog receiving emergency IV treatment at the veterinary clinic"
+                  width={800}
+                  height={600}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[4/3] w-full object-cover"
+                />
+                <span className="flex flex-1 flex-col gap-1 p-3.5 sm:p-4">
+                  <span className="break-words text-base font-black leading-snug text-[#92140C] font-outfit sm:text-lg">
+                    24/7 Emergency Care
+                  </span>
+                  <span className="break-words text-xs leading-snug text-slate-500 sm:text-sm">
+                    Day and night, call anytime
+                  </span>
+                </span>
+              </a>
+            </li>
           </ul>
         </div>
       </section>
