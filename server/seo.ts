@@ -49,7 +49,7 @@ export const SERVICES: ServiceSeo[] = [
   {
     id: 'treatment-consultation',
     title: 'Treatment & Consultation',
-    seoTitle: 'Veterinary Consultation & Pet Treatment Rawalpindi | Faizi Pets Clinic',
+    seoTitle: 'Veterinary Consultation & Pet Treatment Rawalpindi | Faizi Pets Health Clinic',
     seoDescription:
       'Veterinary consultation and pet treatment in Bahria Town Phase 8, Rawalpindi, led by Dr. Kalimullah Khan (PhD Microbiology). Laboratory diagnostics, soft tissue surgery and treatment plans for dogs, cats, birds and exotic pets — open 24/7.',
     shortDesc:

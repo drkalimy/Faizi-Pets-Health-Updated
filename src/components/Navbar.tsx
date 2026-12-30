@@ -44,9 +44,9 @@ export const Navbar: React.FC<NavbarProps> = () => {
   const servicesActive = location.pathname.startsWith('/services');
 
   return (
-    <header className="sticky top-0 z-50 w-full transition-all duration-300">
+    <header className="w-full">
       {/* Top Banner - Emergency Info & Location */}
-      <div className="bg-[#0F2C59] text-white py-2 px-3 sm:px-4 border-b border-blue-900/40 text-xs sm:text-sm">
+      <div className="bg-[#0F2C59] text-white py-1.5 px-3 sm:px-4 border-b border-blue-900/40 text-xs sm:text-sm">
         <div className="max-w-7xl mx-auto flex items-center justify-center md:justify-between gap-2.5 md:gap-3">
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 sm:gap-3 text-center md:text-left">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0">
@@ -54,7 +54,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
               24/7 OPEN EMERGENCY HOSPITAL
             </span>
 
-            <span className="inline-flex items-center gap-1.5 text-slate-100 text-xs sm:text-sm font-medium">
+            <span className="hidden sm:inline-flex items-center gap-1.5 text-slate-100 text-xs sm:text-sm font-medium">
               <MapPin className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
               <span>Faizi Pets Health Clinic • Phase 8, Rawalpindi</span>
             </span>
@@ -76,8 +76,8 @@ export const Navbar: React.FC<NavbarProps> = () => {
       {/* Main Sticky Navbar */}
       <nav
         aria-label="Main navigation"
-        className={`w-full transition-all duration-300 bg-white/95 backdrop-blur-md border-b ${
-          isScrolled ? 'shadow-sm border-slate-100 py-2.5' : 'border-slate-100 py-3.5'
+        className={`sticky top-0 z-50 w-full transition-all duration-300 bg-white/95 backdrop-blur-md border-b ${
+          isScrolled ? 'shadow-sm border-slate-100 py-1.5' : 'border-slate-100 py-2'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
@@ -153,25 +153,17 @@ export const Navbar: React.FC<NavbarProps> = () => {
               <span>CALL HOSPITAL</span>
             </a>
 
-            <Link
-              to="/book-appointment"
-              className="px-4 py-2.5 rounded-xl bg-[#92140C] hover:bg-[#7a100a] text-white text-xs font-bold transition-all shadow-md hover:shadow-lg flex items-center gap-2 group active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92140C] focus-visible:ring-offset-2"
-            >
-              <Calendar className="w-4 h-4" />
-              <span>BOOK APPOINTMENT</span>
-              <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-            </Link>
           </div>
 
           {/* Mobile Hamburger Toggle */}
           <div className="lg:hidden flex items-center gap-2">
-            <Link
-              to="/book-appointment"
-              className="md:hidden inline-flex min-h-11 items-center px-3 py-2 rounded-lg bg-[#92140C] text-white text-xs font-bold flex items-center gap-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92140C]"
+            <a
+              href={`tel:${CLINIC_INFO.phoneRaw}`}
+              aria-label={`Call ${CLINIC_INFO.name} at ${CLINIC_INFO.phone}`}
+              className="md:hidden inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg bg-[#92140C] text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92140C]"
             >
-              <Calendar className="w-3.5 h-3.5" />
-              <span>BOOK</span>
-            </Link>
+              <Phone className="w-5 h-5" />
+            </a>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="flex min-h-11 min-w-11 items-center justify-center rounded-lg text-slate-700 hover:text-[#92140C] hover:bg-slate-100 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92140C]"

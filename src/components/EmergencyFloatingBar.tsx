@@ -15,11 +15,11 @@ export const EmergencyFloatingBar: React.FC<FloatingBarProps> = () => {
         {/* Call CTA */}
         <a
           href={`tel:${CLINIC_INFO.phoneRaw}`}
-          className="flex-1 min-h-11 py-2.5 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all active:scale-95 border border-slate-700"
+          className="flex-[1.25] min-h-11 py-2.5 px-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all active:scale-95 border border-slate-700"
         >
           <Phone className="w-4 h-4 text-amber-400" />
           <span className="hidden xs:inline">CALL</span>
-          <span>0339-7111786</span>
+          <span className="whitespace-nowrap text-[11px] sm:text-sm tracking-tight">0339-7111786</span>
         </a>
 
         {/* WhatsApp CTA */}
@@ -30,7 +30,7 @@ export const EmergencyFloatingBar: React.FC<FloatingBarProps> = () => {
           className="flex-1 min-h-11 py-2.5 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all active:scale-95 shadow-sm"
         >
           <MessageSquare className="w-4 h-4" />
-          <span>WHATSAPP</span>
+          <span className="whitespace-nowrap">WHATSAPP</span>
         </a>
 
         {/* Book Appointment CTA */}
@@ -39,7 +39,7 @@ export const EmergencyFloatingBar: React.FC<FloatingBarProps> = () => {
           className="flex-1 min-h-11 py-2.5 px-2 rounded-xl bg-[#92140C] hover:bg-[#7a100a] text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all active:scale-95 shadow-md cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
         >
           <Calendar className="w-4 h-4" />
-          <span>BOOK VISIT</span>
+          <span className="whitespace-nowrap">BOOK VISIT</span>
         </Link>
 
         {/* Get Directions CTA */}
