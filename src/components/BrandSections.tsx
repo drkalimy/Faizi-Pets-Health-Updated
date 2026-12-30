@@ -139,7 +139,7 @@ const WHY_CARDS = [
   {
     icon: FlaskConical,
     title: 'PhD microbiology-led diagnostics',
-    image: '/images/webp/microbiology.webp',
+    image: '/images/webp/lab-diagnostics.webp',
     imageAlt: 'Microbiology-led laboratory diagnostics at Faizi Pets Health Clinic Rawalpindi',
     text: 'Laboratory diagnostics and soft tissue surgery led by Dr. Kalimullah Khan (DVM UAF, M.Phil UVAS, PhD Microbiology QAU, 16 years of experience), with Dr. Zabaat Faizi (DVM, MPhil Animal Nutrition).',
     to: '/services/treatment-consultation',
@@ -148,7 +148,7 @@ const WHY_CARDS = [
   {
     icon: Syringe,
     title: 'Cold-chain vaccination',
-    image: '/images/webp/vaccination.webp',
+    image: '/images/webp/cold-chain.webp',
     imageAlt: 'Cold-chain stored dog and cat vaccines at Faizi Pets Health Clinic, Bahria Town',
     text: 'A vaccine that warms up on a shelf quietly stops working. Ours live in a monitored fridge at 2°C–8°C from delivery to injection, so the dose your pet gets still protects them.',
     to: '/services/vaccination',
@@ -157,7 +157,7 @@ const WHY_CARDS = [
   {
     icon: Truck,
     title: 'Home & farm visits',
-    image: '/images/webp/home-visit.webp',
+    image: '/images/webp/farm-visit.webp',
     imageAlt: 'Home and farm veterinary visits from Faizi Pets Health Clinic, Rawalpindi',
     text: 'Some pets panic in a carrier, and farm animals cannot come to us at all. We bring consultation, treatment and vaccination to your home or farm instead.',
     to: '/services/home-farm-visits',
@@ -166,7 +166,7 @@ const WHY_CARDS = [
   {
     icon: BedDouble,
     title: 'Boarding with veterinary oversight',
-    image: '/images/webp/boarding.webp',
+    image: '/images/webp/cat-boarding.webp',
     imageAlt: 'Pet boarding with round-the-clock veterinary oversight in Bahria Town Phase 8',
     text: 'While you travel, your pet stays in a clean, climate-controlled room, gets out for daily exercise, and is watched over by our veterinary team — not just a caretaker.',
     to: '/services/boarding',
@@ -175,8 +175,8 @@ const WHY_CARDS = [
   {
     icon: MapPin,
     title: 'In Bahria Town Phase 8',
-    image: '/images/webp/doctor2.webp',
-    imageAlt: 'Veterinary doctor at Faizi Pets Health Clinic in Bahria Town Phase 8, Rawalpindi',
+    image: '/images/webp/clinic-location.webp',
+    imageAlt: 'Faizi Pets Health Clinic entrance in Bahria Town Phase 8, Rawalpindi — veterinary doctor at Faizi Pets Health Clinic in Bahria Town Phase 8, Rawalpindi',
     text: 'You will find us on Commercial Dr in Bahria Safari Valley, Phase 8 — right opposite Dominion Mall, with parking nearby and directions one tap away.',
     to: '/contact',
     linkLabel: 'Find the clinic',
