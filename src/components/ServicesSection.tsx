@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { CLINIC_SERVICES, CLINIC_INFO } from '../data/clinicData';
 import { ServiceItem } from '../types';
 import { Stethoscope, Syringe, Bug, Scissors, Home, ShoppingBag, Truck, ArrowRight, CheckCircle2, Clock, X, MessageSquare, Calendar, Share2, Check, ChevronLeft, ChevronRight, Tag } from 'lucide-react';
@@ -47,7 +48,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
   };
 
   const handleCopyLink = (serviceId: string) => {
-    const url = `${window.location.origin}${window.location.pathname}#service/${serviceId}`;
+    const url = `${window.location.origin}/services/${serviceId}`;
     navigator.clipboard.writeText(url);
     setCopiedLink(true);
     setTimeout(() => setCopiedLink(false), 2500);
@@ -97,7 +98,9 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
 
                 {/* Service Title */}
                 <h3 className="text-2xl font-black text-slate-900 font-outfit mb-2 group-hover:text-[#92140C] transition-colors">
-                  {service.title}
+                  <Link to={`/services/${service.id}`} className="rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92140C]">
+                    {service.title}
+                  </Link>
                 </h3>
                 <p className="text-xs font-bold text-[#0F2C59] uppercase tracking-wider mb-4">
                   {service.subtitle}
@@ -121,21 +124,23 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
 
               {/* Action Buttons */}
               <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-                <button
-                  onClick={() => handleOpenService(service)}
-                  className="text-xs font-bold text-[#0F2C59] hover:text-[#92140C] flex items-center gap-1 group/btn transition-colors cursor-pointer"
+                <Link
+                  to={`/services/${service.id}`}
+                  aria-label={`Learn more about ${service.title}`}
+                  className="text-xs font-bold text-[#0F2C59] hover:text-[#92140C] flex items-center gap-1 group/btn transition-colors cursor-pointer rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92140C]"
                 >
                   <span>Learn Details</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
-                </button>
+                </Link>
 
-                <button
-                  onClick={() => onSelectServiceForBooking(service.title)}
-                  className="px-3.5 py-2 rounded-xl bg-[#92140C] hover:bg-[#7a100a] text-white font-bold text-xs transition-all shadow-xs hover:shadow-md flex items-center gap-1.5 active:scale-95 cursor-pointer"
+                <Link
+                  to={`/book-appointment?service=${encodeURIComponent(service.title)}`}
+                  aria-label={`Book ${service.title}`}
+                  className="px-3.5 py-2 rounded-xl bg-[#92140C] hover:bg-[#7a100a] text-white font-bold text-xs transition-all shadow-xs hover:shadow-md flex items-center gap-1.5 active:scale-95 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92140C] focus-visible:ring-offset-2"
                 >
                   <Calendar className="w-3.5 h-3.5" />
                   <span>Book This</span>
-                </button>
+                </Link>
               </div>
             </div>
           ))}

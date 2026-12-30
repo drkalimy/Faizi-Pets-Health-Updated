@@ -34,8 +34,8 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ activeService }) => {
       : defaultKeywords.join(', ');
 
     const canonicalUrl = activeService
-      ? `https://drfaizipets.pk/#service/${activeService.id}`
-      : "https://drfaizipets.pk/";
+      ? `https://www.faizipets.com/services/${activeService.id}`
+      : "https://www.faizipets.com/";
 
     // Update document title
     document.title = title;
@@ -94,13 +94,13 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ activeService }) => {
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://drfaizipets.pk/"
+        "item": "https://www.faizipets.com/"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Services",
-        "item": "https://drfaizipets.pk/#services"
+        "item": "https://www.faizipets.com/#services"
       }
     ];
 
@@ -117,13 +117,13 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ activeService }) => {
           "@type": "ListItem",
           "position": 3,
           "name": "About Doctor",
-          "item": "https://drfaizipets.pk/#doctor"
+          "item": "https://www.faizipets.com/about"
         },
         {
           "@type": "ListItem",
           "position": 4,
           "name": "Appointment Booking",
-          "item": "https://drfaizipets.pk/#booking"
+          "item": "https://www.faizipets.com/book-appointment"
         }
       );
     }
@@ -138,9 +138,9 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ activeService }) => {
     const catalogSchema = {
       "@context": "https://schema.org",
       "@type": "VeterinaryClinic",
-      "@id": "https://drfaizipets.pk/#clinic-services",
+      "@id": "https://www.faizipets.com/#clinic-services",
       "name": CLINIC_INFO.name,
-      "url": "https://drfaizipets.pk/",
+      "url": "https://www.faizipets.com/",
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
         "name": "Veterinary Healthcare & Pet Care Services",
@@ -180,7 +180,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ activeService }) => {
       const activeServiceSchema = {
         "@context": "https://schema.org",
         "@type": "Service",
-        "@id": `https://drfaizipets.pk/#service-${activeService.id}`,
+        "@id": `https://www.faizipets.com/services/${activeService.id}`,
         "name": activeService.title,
         "serviceType": activeService.subtitle,
         "category": activeService.category || "Veterinary Service",

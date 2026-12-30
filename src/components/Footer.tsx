@@ -1,13 +1,14 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { FaiziLogo } from './FaiziLogo';
-import { CLINIC_INFO, DOCTOR_INFO } from '../data/clinicData';
+import { CLINIC_INFO, CLINIC_SERVICES } from '../data/clinicData';
 import { MapPin, Phone, MessageSquare, Clock, Heart, ShieldCheck, ExternalLink } from 'lucide-react';
 
 interface FooterProps {
-  onOpenBooking: () => void;
+  onOpenBooking?: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
+export const Footer: React.FC<FooterProps> = () => {
   return (
     <footer className="bg-[#0F2C59] text-white pt-16 pb-24 lg:pb-12 border-t-4 border-[#92140C] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
@@ -17,9 +18,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
           
           {/* Brand Info */}
           <div className="lg:col-span-2 space-y-4">
-            <a href="#home" className="inline-block bg-white p-2.5 rounded-2xl">
+            <Link to="/" aria-label="Faizi Pets Health Clinic — home" className="inline-block bg-white p-2.5 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400">
               <FaiziLogo variant="horizontal" />
-            </a>
+            </Link>
             <p className="text-slate-300 text-xs sm:text-sm leading-relaxed max-w-sm">
               Faizi Pets Health Clinic is a premier 24/7 veterinary hospital in Bahria Safari Valley, Phase 8 Bahria Town, Rawalpindi. Microbiologically-driven diagnostics, cold-chain vaccines, soft tissue surgery, grooming, and luxury boarding led by Dr. Kalimullah Khan.
             </p>
@@ -58,12 +59,14 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
           <div className="space-y-3">
             <h4 className="text-xs font-black uppercase tracking-wider text-amber-400 font-outfit">Quick Navigation</h4>
             <ul className="space-y-2 text-xs text-slate-300 font-medium">
-              <li><a href="#home" className="hover:text-amber-300 transition-colors">Home Page</a></li>
-              <li><a href="#services" className="hover:text-amber-300 transition-colors">Veterinary Services</a></li>
-              <li><a href="#doctor" className="hover:text-amber-300 transition-colors">Meet Dr. Kalimullah Khan</a></li>
-              <li><a href="#gallery" className="hover:text-amber-300 transition-colors">Clinic Photo Tour</a></li>
-              <li><a href="#contact" className="hover:text-amber-300 transition-colors">Contact & Location</a></li>
-              <li><a href="#faq" className="hover:text-amber-300 transition-colors">FAQs & Support</a></li>
+              <li><Link to="/" className="hover:text-amber-300 transition-colors">Home Page</Link></li>
+              <li><Link to="/#services" className="hover:text-amber-300 transition-colors">Veterinary Services</Link></li>
+              <li><Link to="/about" className="hover:text-amber-300 transition-colors">About & Our Doctors</Link></li>
+              <li><Link to="/blog" className="hover:text-amber-300 transition-colors">Pet Care Blog</Link></li>
+              <li><Link to="/gallery" className="hover:text-amber-300 transition-colors">Clinic Photo Tour</Link></li>
+              <li><Link to="/book-appointment" className="hover:text-amber-300 transition-colors">Book an Appointment</Link></li>
+              <li><Link to="/contact" className="hover:text-amber-300 transition-colors">Contact & Location</Link></li>
+              <li><Link to="/#faq" className="hover:text-amber-300 transition-colors">FAQs & Support</Link></li>
             </ul>
           </div>
 
@@ -71,12 +74,13 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
           <div className="space-y-3">
             <h4 className="text-xs font-black uppercase tracking-wider text-amber-400 font-outfit">Core Services</h4>
             <ul className="space-y-2 text-xs text-slate-300 font-medium">
-              <li><a href="#services" className="hover:text-amber-300 transition-colors">Microbiology Diagnostics</a></li>
-              <li><a href="#services" className="hover:text-amber-300 transition-colors">Cold-Chain Vaccination</a></li>
-              <li><a href="#services" className="hover:text-amber-300 transition-colors">Deworming & Parasites</a></li>
-              <li><a href="#services" className="hover:text-amber-300 transition-colors">Grooming & Pet Spa</a></li>
-              <li><a href="#services" className="hover:text-amber-300 transition-colors">Luxury Pet Boarding</a></li>
-              <li><a href="#services" className="hover:text-amber-300 transition-colors">Prescription Feeds</a></li>
+              {CLINIC_SERVICES.map((service) => (
+                <li key={service.id}>
+                  <Link to={`/services/${service.id}`} className="hover:text-amber-300 transition-colors">
+                    {service.title}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -96,12 +100,12 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
                 <Clock className="w-4 h-4 text-emerald-400 shrink-0" />
                 <span className="font-bold text-emerald-300">24/7 Always Open</span>
               </div>
-              <button
-                onClick={onOpenBooking}
-                className="mt-2 px-4 py-2 rounded-xl bg-[#92140C] text-white font-bold text-xs hover:bg-red-800 transition-all w-full cursor-pointer"
+              <Link
+                to="/book-appointment"
+                className="mt-2 px-4 py-2 rounded-xl bg-[#92140C] text-white font-bold text-xs hover:bg-red-800 transition-all w-full cursor-pointer flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
               >
                 BOOK APPOINTMENT NOW
-              </button>
+              </Link>
             </div>
           </div>
 

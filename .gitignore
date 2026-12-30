@@ -1,8 +1,28 @@
+# Dependencies
 node_modules/
-build/
+
+# Build output
 dist/
-coverage/
-.DS_Store
-*.log
-.env*
+dist-server/
+build/
+
+# Environment (keep the template)
+.env
+.env.*
 !.env.example
+
+# Uploads / local data
+uploads/
+public/uploads/
+
+# Test / coverage
+coverage/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+
+# Editor
+.vscode/
+.idea/

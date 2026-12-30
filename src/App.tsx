@@ -3,73 +3,75 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
+import { Navigate, Outlet, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { ArrowUp } from 'lucide-react';
 import { Navbar } from './components/Navbar';
-import { Hero } from './components/Hero';
-import { HomeFarmStrip } from './components/HomeFarmStrip';
-import { ServicesSection } from './components/ServicesSection';
-import { DoctorSection } from './components/DoctorSection';
-import { VaccineCalculator } from './components/VaccineCalculator';
-import { GallerySection } from './components/GallerySection';
-import { TestimonialsSection } from './components/TestimonialsSection';
-import { FaqSection } from './components/FaqSection';
-import { AppointmentSection } from './components/AppointmentSection';
-import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { EmergencyFloatingBar } from './components/EmergencyFloatingBar';
-import { SeoHead } from './components/SeoHead';
 import { CLINIC_SERVICES } from './data/clinicData';
-import { ServiceItem } from './types';
-import { ArrowUp } from 'lucide-react';
+import HomePage from './pages/HomePage';
+import ServicePage from './pages/ServicePage';
+import { AboutPage, BookAppointmentPage, ContactPage, GalleryPage } from './pages/StaticPages';
+import { BlogCategoryPage, BlogPage, BlogPostPage } from './pages/BlogPages';
+import NotFoundPage from './pages/NotFoundPage';
+import AdminLayout from './pages/admin/AdminLayout';
+import LoginPage from './pages/admin/LoginPage';
+import DashboardPage from './pages/admin/DashboardPage';
+import PostsPage from './pages/admin/PostsPage';
+import PostEditorPage from './pages/admin/PostEditorPage';
+import PreviewPage from './pages/admin/PreviewPage';
+import TaxonomyPage from './pages/admin/TaxonomyPage';
+import AppointmentsPage from './pages/admin/AppointmentsPage';
+import MediaPage from './pages/admin/MediaPage';
 
-export default function App() {
-  const [selectedServiceForBooking, setSelectedServiceForBooking] = useState<string | undefined>(undefined);
-  const [activeServiceForSeo, setActiveServiceForSeo] = useState<ServiceItem | null>(null);
-  const [scrollProgress, setScrollProgress] = useState<number>(0);
-  const [showScrollTop, setShowScrollTop] = useState<boolean>(false);
+/** Scroll to top on route change, honour in-page hashes, redirect legacy #service/<id> links. */
+function ScrollManager() {
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const hash = location.hash;
+    if (hash && (hash.startsWith('#service/') || hash.startsWith('#services/'))) {
+      const id = hash.replace('#service/', '').replace('#services/', '');
+      const service = CLINIC_SERVICES.find((s) => s.id === id);
+      if (service) {
+        navigate(`/services/${service.id}`, { replace: true });
+        return;
+      }
+    }
+    if (hash) {
+      const el = document.getElementById(hash.slice(1));
+      if (el) {
+        // Wait a tick so the target section has rendered.
+        const t = setTimeout(
+          () => el.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+          60,
+        );
+        return () => clearTimeout(t);
+      }
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, [location.pathname, location.hash, navigate]);
+
+  return null;
+}
+
+function PublicLayout() {
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [showScrollTop, setShowScrollTop] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
       if (totalHeight > 0) {
-        const currentProgress = (window.scrollY / totalHeight) * 100;
-        setScrollProgress(currentProgress);
+        setScrollProgress((window.scrollY / totalHeight) * 100);
       }
       setShowScrollTop(window.scrollY > 400);
     };
-
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  useEffect(() => {
-    const handleHashCheck = () => {
-      const hash = window.location.hash;
-      if (hash && hash.includes('service')) {
-        const cleanId = hash.replace('#service/', '').replace('#service-', '').replace('#services/', '');
-        const found = CLINIC_SERVICES.find(s => s.id === cleanId || s.id.includes(cleanId));
-        if (found) {
-          setActiveServiceForSeo(found);
-        }
-      }
-    };
-
-    handleHashCheck();
-    window.addEventListener('hashchange', handleHashCheck);
-    return () => window.removeEventListener('hashchange', handleHashCheck);
-  }, []);
-
-  const handleOpenBookingWithService = (serviceTitle?: string) => {
-    setSelectedServiceForBooking(serviceTitle);
-    const bookingFormElem = document.getElementById('booking-form') || document.getElementById('booking');
-    if (bookingFormElem) {
-      bookingFormElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-slate-900 font-sans selection:bg-sky-600 selection:text-white pb-16 relative">
@@ -81,54 +83,75 @@ export default function App() {
         />
       </div>
 
-      {/* Dynamic SEO JSON-LD Schemas & Meta-Tags */}
-      <SeoHead activeService={activeServiceForSeo} />
-
-      {/* Main Navigation Header */}
-      <Navbar onOpenBooking={() => handleOpenBookingWithService()} />
-
-      {/* Main Page Sections */}
+      <Navbar />
       <main>
-        <Hero onOpenBooking={() => handleOpenBookingWithService()} />
-
-        {/* Home & Farm Visits Feature Strip */}
-        <div className="py-10 sm:py-12">
-          <HomeFarmStrip onOpenBooking={() => handleOpenBookingWithService()} />
-        </div>
-
-        <ServicesSection
-          activeService={activeServiceForSeo}
-          onActiveServiceChange={setActiveServiceForSeo}
-          onSelectServiceForBooking={(service) => handleOpenBookingWithService(service)}
-        />
-        <DoctorSection onOpenBooking={() => handleOpenBookingWithService()} />
-        <VaccineCalculator />
-        <GallerySection />
-        <TestimonialsSection />
-        <FaqSection />
-        <AppointmentSection
-          preselectedService={selectedServiceForBooking}
-          onClearPreselectedService={() => setSelectedServiceForBooking(undefined)}
-        />
-        <ContactSection />
+        <Outlet />
       </main>
+      <Footer />
 
-      {/* Footer */}
-      <Footer onOpenBooking={() => handleOpenBookingWithService()} />
-
-      {/* Scroll To Top Floating Button */}
       {showScrollTop && (
         <button
-          onClick={scrollToTop}
-          className="fixed bottom-24 right-4 sm:right-6 z-40 p-3 rounded-2xl bg-slate-900/90 text-white shadow-xl hover:bg-[#92140C] backdrop-blur-md transition-all duration-300 border border-slate-700/50 hover:scale-110 cursor-pointer"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          className="fixed bottom-24 right-4 sm:right-6 z-40 p-3 rounded-2xl bg-slate-900/90 text-white shadow-xl hover:bg-[#92140C] backdrop-blur-md transition-all duration-300 border border-slate-700/50 hover:scale-110 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
           aria-label="Scroll back to top"
         >
           <ArrowUp className="w-5 h-5" />
         </button>
       )}
 
-      {/* Sticky Bottom Emergency CTA Bar */}
-      <EmergencyFloatingBar onOpenBooking={() => handleOpenBookingWithService()} />
+      <EmergencyFloatingBar />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <>
+      <ScrollManager />
+      <Routes>
+        {/* Public site */}
+        <Route element={<PublicLayout />}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/services/:slug" element={<ServicePage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/gallery" element={<GalleryPage />} />
+          <Route path="/book-appointment" element={<BookAppointmentPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/blog" element={<BlogPage />} />
+          <Route path="/blog/category/:slug" element={<BlogCategoryPage />} />
+          <Route path="/blog/:slug" element={<BlogPostPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+
+        {/* Admin */}
+        <Route
+          path="/admin/login"
+          element={
+            <div className="min-h-screen bg-[#F8FAFC] font-sans text-slate-900">
+              <LoginPage />
+            </div>
+          }
+        />
+        <Route
+          path="/admin"
+          element={
+            <div className="min-h-screen bg-[#F8FAFC] font-sans text-slate-900">
+              <AdminLayout />
+            </div>
+          }
+        >
+          <Route index element={<DashboardPage />} />
+          <Route path="posts" element={<PostsPage />} />
+          <Route path="posts/new" element={<PostEditorPage />} />
+          <Route path="posts/:id/edit" element={<PostEditorPage />} />
+          <Route path="posts/:id/preview" element={<PreviewPage />} />
+          <Route path="categories" element={<TaxonomyPage kind="categories" />} />
+          <Route path="tags" element={<TaxonomyPage kind="tags" />} />
+          <Route path="appointments" element={<AppointmentsPage />} />
+          <Route path="media" element={<MediaPage />} />
+          <Route path="*" element={<Navigate to="/admin" replace />} />
+        </Route>
+      </Routes>
+    </>
   );
 }

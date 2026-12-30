@@ -1,12 +1,13 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { CLINIC_INFO } from '../data/clinicData';
 import { Phone, MessageSquare, Calendar, Navigation } from 'lucide-react';
 
 interface FloatingBarProps {
-  onOpenBooking: () => void;
+  onOpenBooking?: () => void;
 }
 
-export const EmergencyFloatingBar: React.FC<FloatingBarProps> = ({ onOpenBooking }) => {
+export const EmergencyFloatingBar: React.FC<FloatingBarProps> = () => {
   return (
     <div className="fixed bottom-0 inset-x-0 z-40 bg-slate-950/90 backdrop-blur-md text-white border-t border-slate-800 p-2 sm:p-3 shadow-2xl">
       <div className="max-w-4xl mx-auto flex items-center justify-between gap-2">
@@ -33,13 +34,13 @@ export const EmergencyFloatingBar: React.FC<FloatingBarProps> = ({ onOpenBooking
         </a>
 
         {/* Book Appointment CTA */}
-        <button
-          onClick={onOpenBooking}
-          className="flex-1 py-2.5 px-2 rounded-xl bg-[#92140C] hover:bg-[#7a100a] text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all active:scale-95 shadow-md cursor-pointer"
+        <Link
+          to="/book-appointment"
+          className="flex-1 py-2.5 px-2 rounded-xl bg-[#92140C] hover:bg-[#7a100a] text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all active:scale-95 shadow-md cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
         >
           <Calendar className="w-4 h-4" />
           <span>BOOK VISIT</span>
-        </button>
+        </Link>
 
         {/* Get Directions CTA */}
         <a
