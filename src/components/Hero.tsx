@@ -105,14 +105,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
               
               {/* Doctor Main Presentation Card */}
               <div className="relative bg-white rounded-3xl p-5 shadow-2xl border border-slate-200/90 overflow-hidden">
-                {/* Top Badge Overlay */}
-                <div className="absolute top-4 right-4 bg-amber-500 text-slate-950 font-black text-[10px] tracking-wider uppercase px-3 py-1 rounded-full shadow-sm flex items-center gap-1">
-                  <Sparkles className="w-3 h-3" />
-                  EMERGENCY CARE
-                </div>
-
                 {/* Doctor Image Showcase */}
                 <div className="relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-200/80 mb-4 group">
+                  <div className="absolute top-3 right-3 z-10 bg-amber-500 text-slate-950 font-black text-[10px] tracking-wider uppercase px-3 py-1.5 rounded-full shadow-md flex items-center gap-1">
+                    <Sparkles className="w-3 h-3" />
+                    EMERGENCY CARE
+                  </div>
                   <img
                     src="/images/webp/doctor-hero.webp"
                     alt="Dr. Kalimullah Khan, PhD Microbiology, at Faizi Pets Health Clinic — 24/7 veterinary clinic in Bahria Town Phase 8, Rawalpindi"

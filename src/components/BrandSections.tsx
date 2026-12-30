@@ -104,9 +104,9 @@ export function TrustStrip() {
   return (
     <section aria-label="Faizi Pets Health Clinic at a glance" className="bg-[#0F2C59]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <ul className="scrollbar-none -mx-4 flex snap-x gap-2 overflow-x-auto px-4 py-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:px-0 lg:grid-cols-4">
+        <ul className="grid grid-cols-2 gap-2 py-4 lg:grid-cols-4">
           {TRUST_ITEMS.map((item) => (
-            <li key={item.label} className="flex min-w-[220px] shrink-0 snap-start items-center gap-3 rounded-2xl px-3 py-2 sm:min-w-0">
+            <li key={item.label} className="flex min-w-0 items-center gap-2.5 rounded-2xl px-2 py-2 sm:gap-3 sm:px-3">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-amber-300">
                 <item.icon className="h-5 w-5" aria-hidden="true" />
               </span>
@@ -226,11 +226,11 @@ export function WhyChooseFaizi({ compact = false }: { compact?: boolean }) {
             description="Dogs, cats, birds, rabbits and exotic pets all get seen here, and farm animals too when needed. A few honest reasons owners in Bahria Town keep coming back."
           />
         </div>
-        <div className="scrollbar-none -mx-4 mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {WHY_CARDS.map((card) => (
             <article
               key={card.title}
-              className="group flex w-[85%] max-w-sm shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-slate-100 bg-[#F8FAFC] shadow-sm transition hover:shadow-xl sm:w-auto sm:max-w-none sm:shrink"
+              className="group flex flex-col overflow-hidden rounded-3xl border border-slate-100 bg-[#F8FAFC] shadow-sm transition hover:shadow-xl"
             >
               <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
                 <img src={card.image} alt={card.imageAlt} width={800} height={600} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
@@ -295,11 +295,11 @@ export function HowVisitWorks({ compact = false }: { compact?: boolean }) {
             description="No surprises, no being rushed out the door. Here is how a visit usually goes, from the first message to the follow-up."
           />
         </div>
-        <ol className="scrollbar-none -mx-4 mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
+        <ol className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {VISIT_STEPS.map((step, index) => (
             <li
               key={step.title}
-              className="relative w-[80%] max-w-xs shrink-0 snap-start rounded-3xl border border-slate-100 bg-[#F8FAFC] p-6 shadow-sm sm:w-auto sm:max-w-none sm:shrink sm:p-7"
+              className="relative rounded-3xl border border-slate-100 bg-[#F8FAFC] p-6 shadow-sm sm:p-7"
             >
               <span
                 aria-hidden="true"
@@ -513,12 +513,12 @@ export function PetCareTips({ compact = false }: { compact?: boolean }) {
             description="Short, practical reads from our vets — the stuff owners actually ask us about at the counter."
           />
         </div>
-        <div className="scrollbar-none -mx-4 mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {BLOG_CATEGORIES.map((cat) => (
             <Link
               key={cat.slug}
               to={`/blog/category/${cat.slug}`}
-              className={`group flex w-[80%] max-w-xs shrink-0 snap-start flex-col rounded-3xl border border-slate-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl sm:w-auto sm:max-w-none sm:shrink ${focusRing}`}
+              className={`group flex flex-col rounded-3xl border border-slate-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl ${focusRing}`}
             >
               <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sky-100 text-[#0F2C59]">
                 <BookOpen className="h-5 w-5" aria-hidden="true" />
@@ -532,7 +532,7 @@ export function PetCareTips({ compact = false }: { compact?: boolean }) {
               </span>
             </Link>
           ))}
-          <div className="flex w-[80%] max-w-xs shrink-0 snap-start flex-col rounded-3xl bg-[#0F2C59] p-6 text-white shadow-xl sm:w-auto sm:max-w-none sm:shrink">
+          <div className="flex flex-col rounded-3xl bg-[#0F2C59] p-6 text-white shadow-xl">
             <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10 text-amber-300">
               <Calculator className="h-5 w-5" aria-hidden="true" />
             </span>
@@ -994,9 +994,9 @@ export function PricingTeaser() {
             description="Owners tell us our charges are reasonable. We would rather you hear the number from us first than guess at it."
           />
         </div>
-        <div className="scrollbar-none -mx-4 mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0">
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-3">
           {points.map((point) => (
-            <article key={point.title} className="flex w-[80%] max-w-xs shrink-0 snap-start flex-col rounded-3xl border border-slate-100 bg-white p-6 shadow-sm transition hover:shadow-xl sm:w-auto sm:max-w-none sm:shrink">
+            <article key={point.title} className="flex flex-col rounded-3xl border border-slate-100 bg-white p-6 shadow-sm transition hover:shadow-xl">
               <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#0F2C59] text-amber-300">
                 <point.icon className="h-5 w-5" aria-hidden="true" />
               </span>
