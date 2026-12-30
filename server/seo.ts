@@ -309,7 +309,7 @@ export function injectSeo(shell: string, meta: SeoMeta): string {
     // crawlable content stays in the HTML, visually hidden when JS is on.
     const loading =
       '<div id="app-loading" aria-hidden="true">' +
-      '<img src="/logo.svg" alt="" width="72" height="72" />' +
+      '<img src="/logo.webp" alt="" width="72" height="72" />' +
       '<span>Faizi Pets Health Clinic</span>' +
       '<span class="app-loading-bar"></span></div>';
     const fallback = `<div id="root">${loading}<div id="seo-content">${meta.bodyHtml}</div></div>`;

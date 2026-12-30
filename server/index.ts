@@ -375,7 +375,7 @@ app.get(
           publisher: {
             '@type': 'Organization',
             name: CLINIC_NAME,
-            logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.svg` },
+            logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.webp` },
           },
           mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
         },
