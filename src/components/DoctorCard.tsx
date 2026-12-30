@@ -24,19 +24,11 @@ export const DoctorCard: React.FC<DoctorCardProps> = ({ doctor, onOpenBooking })
           {hasImage ? (
             <img
               src={doctor.image}
-              alt={`${doctor.name} - ${doctor.title}`}
-              width={640}
-              height={480}
+              alt={`${doctor.name}, ${doctor.title} at Faizi Pets Health Clinic, Bahria Town Rawalpindi`}
+              width={800}
+              height={600}
               loading="lazy"
               className="w-full h-72 sm:h-80 object-cover object-top group-hover:scale-105 transition-transform duration-500"
-              onError={(e) => {
-                const target = e.currentTarget;
-                if (target.src.includes('images/doctor')) {
-                  target.src = '/doctor.jpeg';
-                } else if (target.src.includes('doctor.jpeg')) {
-                  target.src = '/images/doctor/doctor.jpeg';
-                }
-              }}
             />
           ) : (
             <div className="w-full h-72 sm:h-80 flex flex-col items-center justify-center gap-3 bg-slate-900/80 border-2 border-dashed border-slate-600 rounded-2xl">
@@ -128,7 +120,7 @@ export const DoctorCard: React.FC<DoctorCardProps> = ({ doctor, onOpenBooking })
         <div className="flex flex-wrap items-center gap-3 pt-2 mt-auto">
           <button
             onClick={onOpenBooking}
-            className="px-6 py-3.5 rounded-xl bg-[#92140C] hover:bg-[#7a100a] text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center gap-2 active:scale-95 cursor-pointer"
+            className="inline-flex min-h-11 items-center px-6 py-3.5 rounded-xl bg-[#92140C] hover:bg-[#7a100a] text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center gap-2 active:scale-95 cursor-pointer"
           >
             <Calendar className="w-4 h-4" />
             <span>{doctor.bookingCtaLabel || "BOOK CONSULTATION"}</span>
@@ -136,7 +128,7 @@ export const DoctorCard: React.FC<DoctorCardProps> = ({ doctor, onOpenBooking })
 
           <a
             href={`tel:${CLINIC_INFO.phoneRaw}`}
-            className="px-5 py-3.5 rounded-xl border border-slate-300 text-slate-800 hover:bg-slate-100 font-bold text-sm transition-all flex items-center gap-2 bg-white"
+            className="inline-flex min-h-11 items-center px-5 py-3.5 rounded-xl border border-slate-300 text-slate-800 hover:bg-slate-100 font-bold text-sm transition-all flex items-center gap-2 bg-white"
           >
             <Phone className="w-4 h-4 text-[#92140C]" />
             <span>DIRECT CLINIC CALL</span>

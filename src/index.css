@@ -1,1 +1,249 @@
 @import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Faizi Pets Health Clinic — global styles (Tailwind CSS v4)
+   Fonts are loaded in index.html (Google Fonts, display=swap).
+--------------------------------------------------------------------------- */
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Outfit", "Plus Jakarta Sans", ui-sans-serif, system-ui,
+    sans-serif;
+
+  /* Clinic navy (matches theme-color #0F2C59 in index.html) */
+  --color-brand-50: #eef4fb;
+  --color-brand-100: #d9e7f5;
+  --color-brand-200: #b3cdeb;
+  --color-brand-300: #84abdb;
+  --color-brand-400: #5285c4;
+  --color-brand-500: #2f66a8;
+  --color-brand-600: #1d4f8a;
+  --color-brand-700: #143e6e;
+  --color-brand-800: #0f2c59;
+  --color-brand-900: #0b2145;
+  --color-brand-950: #071633;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-[#F8FAFC] font-sans text-slate-900 antialiased;
+    text-rendering: optimizeLegibility;
+    /* Guard against horizontal scroll from decorative absolutely-positioned
+       elements; `clip` (unlike hidden) keeps position: sticky working. */
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+
+  ::selection {
+    background-color: #0284c7; /* sky-600 */
+    color: #fff;
+  }
+
+  /* Visible keyboard focus everywhere; mouse users are unaffected. */
+  :focus-visible {
+    outline: 2px solid #0284c7;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* Slim, unobtrusive scrollbar (WebKit + Firefox) */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #b3cdeb transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: #b3cdeb;
+    border-radius: 9999px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Hide scrollbars on horizontal snap rows / carousels (still scrollable) */
+  .scrollbar-none {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Generic building blocks (admin + public pages may use or ignore these) */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-800 px-5 py-2.5 font-semibold text-white shadow-sm transition hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-2.5 font-semibold text-slate-800 shadow-sm transition hover:border-brand-300 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 shadow-sm transition focus:border-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-600/30 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-70;
+  }
+
+  .label {
+    @apply mb-1.5 block text-sm font-semibold text-slate-700;
+  }
+
+  .card {
+    @apply rounded-2xl border border-slate-200 bg-white shadow-sm;
+  }
+
+  /* -------------------------------------------------------------------------
+     Blog article body (.article-content)
+     Rendered from sanitized Markdown HTML, so element selectors are used
+     instead of utility classes. Keep in sync with the server sanitizer's
+     allowed tags.
+  ------------------------------------------------------------------------- */
+  .article-content {
+    @apply text-base leading-8 text-slate-700 sm:text-lg sm:leading-9;
+    overflow-wrap: break-word;
+  }
+
+  .article-content > *:first-child {
+    margin-top: 0;
+  }
+  .article-content > *:last-child {
+    margin-bottom: 0;
+  }
+
+  .article-content h2 {
+    @apply mt-10 mb-4 text-2xl font-bold text-brand-900 sm:text-3xl;
+  }
+  .article-content h3 {
+    @apply mt-8 mb-3 text-xl font-bold text-brand-900 sm:text-2xl;
+  }
+  .article-content h4 {
+    @apply mt-6 mb-2 text-lg font-bold text-brand-900;
+  }
+
+  .article-content p {
+    @apply my-4;
+  }
+
+  .article-content a {
+    @apply font-semibold text-sky-700 underline decoration-sky-300 underline-offset-2 transition hover:text-sky-900 hover:decoration-sky-600;
+  }
+
+  .article-content strong {
+    @apply font-bold text-slate-900;
+  }
+
+  .article-content ul {
+    @apply my-4 list-disc space-y-2 pl-6 marker:text-sky-600;
+  }
+  .article-content ol {
+    @apply my-4 list-decimal space-y-2 pl-6 marker:font-semibold marker:text-sky-700;
+  }
+  .article-content li > ul,
+  .article-content li > ol {
+    @apply my-2;
+  }
+
+  .article-content blockquote {
+    @apply my-6 rounded-r-2xl border-l-4 border-sky-600 bg-sky-50 px-5 py-4 text-slate-800 italic;
+  }
+  .article-content blockquote p {
+    @apply my-0;
+  }
+
+  .article-content img {
+    @apply my-6 w-full rounded-2xl object-cover shadow-sm;
+  }
+
+  .article-content figure {
+    @apply my-6;
+  }
+  .article-content figcaption {
+    @apply mt-2 text-center text-sm text-slate-500;
+  }
+
+  .article-content hr {
+    @apply my-8 border-slate-200;
+  }
+
+  .article-content code {
+    @apply rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[0.9em] text-brand-800;
+  }
+  .article-content pre {
+    @apply my-6 overflow-x-auto rounded-2xl bg-brand-950 p-4 text-sm leading-6 text-slate-100;
+  }
+  .article-content pre code {
+    @apply bg-transparent p-0 text-inherit;
+  }
+
+  .article-content table {
+    @apply my-6 w-full border-collapse overflow-hidden text-left text-sm sm:text-base;
+    display: block;
+    overflow-x: auto;
+  }
+  .article-content th {
+    @apply border border-slate-200 bg-brand-50 px-4 py-2.5 font-bold text-brand-900;
+  }
+  .article-content td {
+    @apply border border-slate-200 px-4 py-2.5 align-top;
+  }
+  .article-content tr:nth-child(even) td {
+    @apply bg-slate-50;
+  }
+}
+
+/* Basic print styles: readable article/service pages on paper */
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+  header,
+  footer,
+  nav,
+  button {
+    display: none !important;
+  }
+  a {
+    color: #000;
+    text-decoration: none;
+  }
+  .article-content {
+    font-size: 12pt;
+    line-height: 1.6;
+  }
+}

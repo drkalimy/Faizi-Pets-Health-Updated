@@ -41,7 +41,7 @@ export const VaccineCalculator: React.FC = () => {
   const schedule = calculateSchedule();
 
   return (
-    <section className="py-16 bg-[#F8FAFC] border-y border-slate-100">
+    <section id="vaccine-calculator" className="scroll-mt-24 py-16 bg-[#F8FAFC] border-y border-slate-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="bg-white rounded-[32px] p-6 sm:p-10 shadow-xl border border-slate-100">

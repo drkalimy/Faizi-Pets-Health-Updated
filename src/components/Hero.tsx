@@ -1,6 +1,6 @@
 import React from 'react';
 import { CLINIC_INFO, DOCTOR_INFO } from '../data/clinicData';
-import { Calendar, Phone, MessageSquare, ShieldCheck, Clock, Award, MapPin, Sparkles, Activity, CheckCircle2 } from 'lucide-react';
+import { Calendar, Phone, MessageSquare, ShieldCheck, MapPin, Sparkles, CheckCircle2 } from 'lucide-react';
 
 interface HeroProps {
   onOpenBooking: () => void;
@@ -8,7 +8,7 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
   return (
-    <section id="home" className="relative pt-4 pb-12 lg:pt-8 lg:pb-16 overflow-hidden bg-gradient-to-b from-[#F8FAFC] via-[#F1F5F9] to-[#F8FAFC]">
+    <section id="home" className="relative pt-4 pb-10 lg:pt-8 lg:pb-14 overflow-hidden bg-gradient-to-b from-[#F8FAFC] via-[#F1F5F9] to-[#F8FAFC]">
       {/* Decorative subtle background accents */}
       <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-sky-100/40 rounded-full blur-3xl pointer-events-none"></div>
       <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-96 h-96 bg-blue-100/40 rounded-full blur-3xl pointer-events-none"></div>
@@ -23,7 +23,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
             <div className="inline-flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-extrabold bg-sky-100 text-sky-800 uppercase tracking-wider border border-sky-200">
                 <ShieldCheck className="w-3.5 h-3.5 text-sky-700" />
-                Microbiologically Driven Pet Clinic
+                Microbiology-led pet clinic
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300 uppercase tracking-wider">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -39,26 +39,26 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
 
             {/* Description */}
             <p className="text-slate-700 text-base sm:text-lg leading-relaxed max-w-2xl font-sans">
-              Welcome to <strong className="text-slate-900">{CLINIC_INFO.displayName}</strong>, Bahria Town Phase 8, Rawalpindi — where Veterinary Microbiologist <strong className="text-slate-900">{DOCTOR_INFO.name.replace(/^Dr\.\s*/, '')}</strong> ({DOCTOR_INFO.degrees.map(d => d.abbr).join(', ')}) leads 24/7 consultations, surgeries, vaccinations, deworming, grooming, and pet boarding with scientific precision.
+              We are <strong className="text-slate-900">{CLINIC_INFO.displayName}</strong> in Bahria Town Phase 8, Rawalpindi — open day and night for consultations, surgery, vaccination, deworming, grooming and boarding. Care is led by veterinary microbiologist <strong className="text-slate-900">{DOCTOR_INFO.name}</strong> ({DOCTOR_INFO.degrees.map(d => d.abbr).join(', ')}), so treatment starts with a proper diagnosis, not a guess.
             </p>
 
             {/* Feature Bullets */}
             <div className="grid sm:grid-cols-2 gap-2.5 py-1 text-sm text-slate-800 font-medium">
               <div className="flex items-center gap-2 bg-white/70 backdrop-blur-xs p-2.5 rounded-xl border border-slate-200/80 shadow-2xs">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>100% Cold-Chain Vaccine Guarantee</span>
+                <span>Vaccines kept cold, 2°C–8°C</span>
               </div>
               <div className="flex items-center gap-2 bg-white/70 backdrop-blur-xs p-2.5 rounded-xl border border-slate-200/80 shadow-2xs">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Fresh Air Odorless Ventilation</span>
+                <span>Clean, fresh-air clinic</span>
               </div>
               <div className="flex items-center gap-2 bg-white/70 backdrop-blur-xs p-2.5 rounded-xl border border-slate-200/80 shadow-2xs">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>24/7 Emergency & Critical Care</span>
+                <span>Open 24/7 for emergencies</span>
               </div>
               <div className="flex items-center gap-2 bg-white/70 backdrop-blur-xs p-2.5 rounded-xl border border-slate-200/80 shadow-2xs">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Open Natural Grass Play Lawn</span>
+                <span>Grass play lawn for boarders</span>
               </div>
             </div>
 
@@ -66,28 +66,28 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <button
                 onClick={onOpenBooking}
-                className="px-6 py-3.5 rounded-xl bg-[#92140C] hover:bg-[#7a100a] text-white font-extrabold text-sm shadow-lg hover:shadow-xl transition-all duration-200 flex items-center gap-2.5 active:scale-95 cursor-pointer"
+                className="min-h-11 px-6 py-3.5 rounded-xl bg-[#92140C] hover:bg-[#7a100a] text-white font-extrabold text-sm shadow-lg hover:shadow-xl transition-all duration-200 flex items-center gap-2.5 active:scale-95 cursor-pointer"
               >
                 <Calendar className="w-4 h-4" />
-                <span>BOOK APPOINTMENT</span>
+                <span>Book an appointment</span>
               </button>
 
               <a
                 href={`https://wa.me/${CLINIC_INFO.whatsappNumber}?text=Hello%20Faizi%20Pets%20Health%20Clinic,%20I%20would%20like%20to%20book%20an%20appointment%20or%20inquire%20about%20services.`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-5 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md hover:shadow-lg transition-all duration-200 flex items-center gap-2 active:scale-95"
+                className="min-h-11 px-5 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md hover:shadow-lg transition-all duration-200 flex items-center gap-2 active:scale-95"
               >
                 <MessageSquare className="w-4 h-4" />
-                <span>WHATSAPP CHAT</span>
+                <span>WhatsApp us</span>
               </a>
 
               <a
                 href={`tel:${CLINIC_INFO.phoneRaw}`}
-                className="px-5 py-3.5 rounded-xl border-2 border-[#0F2C59] text-[#0F2C59] hover:bg-[#0F2C59] hover:text-white font-bold text-sm transition-all duration-200 flex items-center gap-2 bg-white shadow-2xs"
+                className="min-h-11 px-5 py-3.5 rounded-xl border-2 border-[#0F2C59] text-[#0F2C59] hover:bg-[#0F2C59] hover:text-white font-bold text-sm transition-all duration-200 flex items-center gap-2 bg-white shadow-2xs"
               >
                 <Phone className="w-4 h-4" />
-                <span>CALL NOW</span>
+                <span>Call the clinic</span>
               </a>
             </div>
 
@@ -108,41 +108,34 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
                 {/* Top Badge Overlay */}
                 <div className="absolute top-4 right-4 bg-amber-500 text-slate-950 font-black text-[10px] tracking-wider uppercase px-3 py-1 rounded-full shadow-sm flex items-center gap-1">
                   <Sparkles className="w-3 h-3" />
-                  HOSPITAL DIRECTOR
+                  OPEN 24/7
                 </div>
 
                 {/* Doctor Image Showcase */}
                 <div className="relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-200/80 mb-4 group">
                   <img
-                    src={DOCTOR_INFO.image || "/doctor.jpeg"}
-                    alt="Dr. Kalimullah Khan - Lead Veterinary Microbiologist at Faizi Pets Health Clinic"
-                    width={640}
-                    height={480}
+                    src="/images/webp/doctor-hero.webp"
+                    alt="Dr. Kalimullah Khan, PhD Microbiology, at Faizi Pets Health Clinic — 24/7 veterinary clinic in Bahria Town Phase 8, Rawalpindi"
+                    width={800}
+                    height={600}
                     fetchPriority="high"
-                    className="w-full h-72 object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                    onError={(e) => {
-                      const target = e.currentTarget;
-                      if (target.src.includes('images/doctor')) {
-                        target.src = '/doctor.jpeg';
-                      } else {
-                        target.src = '/images/doctor/doctor.jpeg';
-                      }
-                    }}
+                    decoding="async"
+                    className="w-full h-72 object-cover object-center group-hover:scale-105 transition-transform duration-500"
                   />
                   
                   {/* Floating Doctor Name Overlay */}
                   <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950/90 via-slate-900/60 to-transparent p-4 text-white">
-                    <p className="text-xs font-semibold text-amber-300 tracking-wider uppercase">Veterinary Microbiologist</p>
-                    <h3 className="text-xl font-black font-outfit text-white">{DOCTOR_INFO.name}</h3>
-                    <p className="text-xs text-slate-200 font-medium">Lead Clinician & Researcher</p>
+                    <p className="text-xs font-semibold text-amber-300 tracking-wider uppercase">Led by {DOCTOR_INFO.name}</p>
+                    <h3 className="text-xl font-black font-outfit text-white">{CLINIC_INFO.name}</h3>
+                    <p className="text-xs text-slate-200 font-medium">Bahria Town Phase 8, Rawalpindi — open day &amp; night</p>
                   </div>
                 </div>
 
                 {/* Academic Credentials Badges */}
                 <div className="space-y-3">
                   <div className="flex items-center justify-between text-xs font-semibold text-slate-500 border-b border-slate-100 pb-2">
-                    <span>Qualifications & Specialization</span>
-                    <span className="text-[#92140C] font-bold">16+ Yrs Experience</span>
+                    <span>Qualifications</span>
+                    <span className="text-[#92140C] font-bold">16 years of experience</span>
                   </div>
 
                   <div className="grid grid-cols-3 gap-2 text-center">
@@ -170,9 +163,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
                 <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-700">
                   <div className="flex items-center gap-2">
                     <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></div>
-                    <span>Hospital Status: <strong className="text-emerald-700">Open Now (24/7)</strong></span>
+                    <span>Clinic status: <strong className="text-emerald-700">Open now — 24/7</strong></span>
                   </div>
-                  <a href="#doctor" className="text-[#92140C] hover:underline text-xs font-bold">Read Profile →</a>
+                  <a href="#doctor" className="inline-flex min-h-11 items-center text-[#92140C] hover:underline text-xs font-bold">Meet our doctors →</a>
                 </div>
 
               </div>
@@ -180,49 +173,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
             </div>
           </div>
 
-        </div>
-
-        {/* Stats Strip Below Hero */}
-        <div className="mt-10 lg:mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 bg-white rounded-2xl p-5 shadow-xl border border-slate-200/80">
-          <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-xl bg-red-100 text-[#92140C] flex items-center justify-center shrink-0">
-              <Award className="w-6 h-6" />
-            </div>
-            <div>
-              <div className="font-black text-slate-900 text-lg sm:text-xl font-outfit">16+ Years</div>
-              <div className="text-xs text-slate-600 font-medium">Clinical Experience</div>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-xl bg-blue-100 text-[#0F2C59] flex items-center justify-center shrink-0">
-              <ShieldCheck className="w-6 h-6" />
-            </div>
-            <div>
-              <div className="font-black text-slate-900 text-lg sm:text-xl font-outfit">100%</div>
-              <div className="text-xs text-slate-600 font-medium">Cold-Chain Vaccines</div>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
-              <Clock className="w-6 h-6" />
-            </div>
-            <div>
-              <div className="font-black text-slate-900 text-lg sm:text-xl font-outfit">24 Hours / 7 Days</div>
-              <div className="text-xs text-slate-600 font-medium">Emergency Care</div>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
-              <Activity className="w-6 h-6" />
-            </div>
-            <div>
-              <div className="font-black text-slate-900 text-lg sm:text-xl font-outfit">4.9 ★★★★★</div>
-              <div className="text-xs text-slate-600 font-medium">Pet Parent Reviews</div>
-            </div>
-          </div>
         </div>
 
       </div>

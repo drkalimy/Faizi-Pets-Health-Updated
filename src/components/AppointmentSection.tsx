@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { CLINIC_INFO, CLINIC_SERVICES } from '../data/clinicData';
 import { AppointmentFormData } from '../types';
-import { Calendar, Clock, User, Phone, Dog, MessageSquare, CheckCircle2, Sparkles, Send, MapPin, ShieldCheck } from 'lucide-react';
+import { Calendar, Clock, User, Phone, Dog, MessageSquare, CheckCircle2, Send, MapPin, ShieldCheck, Loader2, AlertCircle, Mail } from 'lucide-react';
+import { createAppointment, ApiError } from '../lib/api';
 
 interface AppointmentSectionProps {
   preselectedService?: string;
@@ -12,16 +13,20 @@ export const AppointmentSection: React.FC<AppointmentSectionProps> = ({
   preselectedService,
   onClearPreselectedService
 }) => {
-  const [formData, setFormData] = useState<AppointmentFormData>({
+  const [formData, setFormData] = useState<AppointmentFormData & { email: string }>({
     ownerName: '',
     phone: '',
+    email: '',
     petName: '',
     petType: 'Dog',
     service: preselectedService || 'Treatment & Consultation',
     preferredDate: '',
-    preferredTime: '10:00 AM',
+    preferredTime: '09:00 AM - 12:00 PM',
     notes: ''
   });
+  const [submitState, setSubmitState] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [submitMessage, setSubmitMessage] = useState('');
+  const [whatsappUrl, setWhatsappUrl] = useState('');
 
   useEffect(() => {
     if (preselectedService) {
@@ -34,32 +39,73 @@ export const AppointmentSection: React.FC<AppointmentSectionProps> = ({
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-
-    // Construct professional WhatsApp message
+  const buildWhatsAppUrl = () => {
     const dateText = formData.preferredDate || 'As soon as possible / Next available slot';
     const timeText = formData.preferredTime || 'Flexible';
-    
-    const message = `🐾 *APPOINTMENT REQUEST — FAIZI PETS HEALTH CLINIC* 🐾\n\n` +
-      `👤 *Owner Name:* ${formData.ownerName}\n` +
-      `📞 *Phone Number:* ${formData.phone}\n` +
-      `🐶 *Pet Name:* ${formData.petName || 'N/A'} (${formData.petType})\n` +
-      `🩺 *Service Requested:* ${formData.service}\n` +
-      `📅 *Preferred Date:* ${dateText}\n` +
-      `⏰ *Preferred Time:* ${timeText}\n` +
-      (formData.notes ? `📝 *Notes / Symptoms:* ${formData.notes}\n` : '') +
-      `\n📍 *Location:* ${CLINIC_INFO.fullAddress}\n` +
+    const message = `\u{1F43E} *APPOINTMENT REQUEST \u2014 FAIZI PETS HEALTH CLINIC* \u{1F43E}\n\n` +
+      `*Owner Name:* ${formData.ownerName}\n` +
+      `*Phone Number:* ${formData.phone}\n` +
+      (formData.email ? `*Email:* ${formData.email}\n` : '') +
+      `*Pet Name:* ${formData.petName || 'N/A'} (${formData.petType})\n` +
+      `*Service Requested:* ${formData.service}\n` +
+      `*Preferred Date:* ${dateText}\n` +
+      `*Preferred Time:* ${timeText}\n` +
+      (formData.notes ? `*Notes / Symptoms:* ${formData.notes}\n` : '') +
+      `\n*Location:* ${CLINIC_INFO.fullAddress}\n` +
       `Please confirm slot availability at your earliest convenience. Thank you!`;
+    return `https://wa.me/${CLINIC_INFO.whatsappNumber}?text=${encodeURIComponent(message)}`;
+  };
 
-    // Encode for WhatsApp Web/App click-to-chat
-    const encodedMessage = encodeURIComponent(message);
-    const whatsappUrl = `https://wa.me/${CLINIC_INFO.whatsappNumber}?text=${encodedMessage}`;
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (submitState === 'submitting') return;
 
-    // Open WhatsApp directly without any intermediate preview screen
-    const win = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-    if (!win) {
-      window.location.href = whatsappUrl;
+    const phoneDigits = formData.phone.replace(/\D/g, '');
+    if (!formData.ownerName.trim() || phoneDigits.length < 7) {
+      setSubmitState('error');
+      setSubmitMessage('Please enter your name and a valid phone / WhatsApp number so we can confirm your slot.');
+      setWhatsappUrl(buildWhatsAppUrl());
+      return;
+    }
+    if (formData.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+      setSubmitState('error');
+      setSubmitMessage('That email address does not look valid — please check it or leave it blank.');
+      setWhatsappUrl(buildWhatsAppUrl());
+      return;
+    }
+
+    setSubmitState('submitting');
+    setSubmitMessage('');
+    const localWhatsappUrl = buildWhatsAppUrl();
+    try {
+      const result = await createAppointment({
+        ownerName: formData.ownerName.trim(),
+        phone: formData.phone.trim(),
+        email: formData.email.trim() || undefined,
+        petName: formData.petName.trim() || undefined,
+        petType: formData.petType,
+        service: formData.service,
+        preferredDate: formData.preferredDate || undefined,
+        preferredTime: formData.preferredTime || undefined,
+        notes: formData.notes.trim() || undefined,
+      });
+      setWhatsappUrl(result.whatsappUrl || localWhatsappUrl);
+      setSubmitState('success');
+      setSubmitMessage(
+        'Your appointment request has been received. Tap the WhatsApp button below to confirm instantly with our 24/7 reception desk.',
+      );
+    } catch (err) {
+      const apiWhatsapp =
+        err instanceof ApiError && typeof err.data.whatsappUrl === 'string'
+          ? err.data.whatsappUrl
+          : '';
+      setWhatsappUrl(apiWhatsapp || localWhatsappUrl);
+      setSubmitState('error');
+      setSubmitMessage(
+        err instanceof ApiError && err.status === 503
+          ? 'Online booking is temporarily unavailable, but you can still book instantly on WhatsApp below — your details are already filled in.'
+          : 'We could not save your request online just now, but you can still book instantly on WhatsApp below — your details are already filled in.',
+      );
     }
   };
 
@@ -77,7 +123,7 @@ export const AppointmentSection: React.FC<AppointmentSectionProps> = ({
             Book an <span className="text-[#92140C]">Appointment</span>
           </h2>
           <p className="text-slate-600 text-base sm:text-lg">
-            Fill out your pet's details below to generate an automated WhatsApp booking request directly to our 24/7 reception desk.
+            Fill out your pet's details below to book with our 24/7 reception desk — we save your request and give you a one-tap WhatsApp confirmation.
           </p>
         </div>
 
@@ -95,7 +141,7 @@ export const AppointmentSection: React.FC<AppointmentSectionProps> = ({
                 Fast, Easy & Direct Booking
               </h3>
               <p className="text-blue-100 text-sm leading-relaxed">
-                No passwords, no complicated portals. Our reception desk receives your appointment details on WhatsApp instantly and responds within minutes to confirm your preferred time slot.
+                No passwords, no complicated portals. Submit the form and confirm on WhatsApp — our reception desk responds to confirm your preferred time slot.
               </p>
             </div>
 
@@ -145,7 +191,7 @@ export const AppointmentSection: React.FC<AppointmentSectionProps> = ({
                 <span>What Happens Next?</span>
               </div>
               <p>
-                When you hit <strong>Submit & Open WhatsApp</strong>, a formatted text message will open on your phone or computer. Simply tap send and our staff will reply immediately.
+                When you submit, your request is saved for our reception desk and a WhatsApp button appears with your details pre-filled. Tap it, press send, and our staff will reply to confirm.
               </p>
             </div>
 
@@ -169,13 +215,13 @@ export const AppointmentSection: React.FC<AppointmentSectionProps> = ({
                 {/* Owner & Phone Row */}
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1">
+                    <label htmlFor="appt-ownerName" className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1">
                       <User className="w-3.5 h-3.5 text-[#92140C]" />
                       <span>Pet Owner Full Name *</span>
                     </label>
                     <input
                       type="text"
-                      name="ownerName"
+                      id="appt-ownerName" name="ownerName"
                       value={formData.ownerName}
                       onChange={handleChange}
                       required
@@ -185,13 +231,13 @@ export const AppointmentSection: React.FC<AppointmentSectionProps> = ({
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1">
+                    <label htmlFor="appt-phone" className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1">
                       <Phone className="w-3.5 h-3.5 text-[#92140C]" />
                       <span>Phone / WhatsApp Number *</span>
                     </label>
                     <input
                       type="tel"
-                      name="phone"
+                      id="appt-phone" name="phone"
                       value={formData.phone}
                       onChange={handleChange}
                       required
@@ -201,16 +247,35 @@ export const AppointmentSection: React.FC<AppointmentSectionProps> = ({
                   </div>
                 </div>
 
+
+                {/* Email (optional) */}
+                <div className="space-y-1.5">
+                  <label htmlFor="appt-email" className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1">
+                    <Mail className="w-3.5 h-3.5 text-[#92140C]" />
+                    <span>Email (Optional)</span>
+                  </label>
+                  <input
+                    id="appt-email"
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    autoComplete="email"
+                    placeholder="e.g. you@example.com"
+                    className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#92140C] text-sm text-slate-800 bg-[#FDFBF7]"
+                  />
+                </div>
+
                 {/* Pet Name & Pet Type Row */}
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1">
+                    <label htmlFor="appt-petName" className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1">
                       <Dog className="w-3.5 h-3.5 text-[#92140C]" />
                       <span>Pet Name</span>
                     </label>
                     <input
                       type="text"
-                      name="petName"
+                      id="appt-petName" name="petName"
                       value={formData.petName}
                       onChange={handleChange}
                       placeholder="e.g. Max or Bella"
@@ -219,11 +284,11 @@ export const AppointmentSection: React.FC<AppointmentSectionProps> = ({
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+                    <label htmlFor="appt-petType" className="text-xs font-bold text-slate-700 uppercase tracking-wider">
                       Pet Species / Type *
                     </label>
                     <select
-                      name="petType"
+                      id="appt-petType" name="petType"
                       value={formData.petType}
                       onChange={handleChange}
                       required
@@ -241,11 +306,11 @@ export const AppointmentSection: React.FC<AppointmentSectionProps> = ({
 
                 {/* Service Selection */}
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+                  <label htmlFor="appt-service" className="text-xs font-bold text-slate-700 uppercase tracking-wider">
                     Service Requested *
                   </label>
                   <select
-                    name="service"
+                    id="appt-service" name="service"
                     value={formData.service}
                     onChange={handleChange}
                     required
@@ -254,6 +319,12 @@ export const AppointmentSection: React.FC<AppointmentSectionProps> = ({
                     {CLINIC_SERVICES.map(s => (
                       <option key={s.id} value={s.title}>{s.title} ({s.subtitle})</option>
                     ))}
+                    {formData.service &&
+                      !CLINIC_SERVICES.some((svc) => svc.title === formData.service) &&
+                      formData.service !== 'Emergency Care' &&
+                      formData.service !== 'General Check-up & Consultation' && (
+                        <option value={formData.service}>{formData.service}</option>
+                      )}
                     <option value="Emergency Care">Emergency Care (Immediate Response)</option>
                     <option value="General Check-up & Consultation">General Health Consultation</option>
                   </select>
@@ -262,13 +333,14 @@ export const AppointmentSection: React.FC<AppointmentSectionProps> = ({
                 {/* Date & Time Row */}
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1">
+                    <label htmlFor="appt-preferredDate" className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1">
                       <Calendar className="w-3.5 h-3.5 text-[#92140C]" />
                       <span>Preferred Date</span>
                     </label>
                     <input
                       type="date"
-                      name="preferredDate"
+                      min={new Date().toISOString().split('T')[0]}
+                      id="appt-preferredDate" name="preferredDate"
                       value={formData.preferredDate}
                       onChange={handleChange}
                       className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#92140C] text-sm text-slate-800 bg-[#FDFBF7]"
@@ -276,12 +348,12 @@ export const AppointmentSection: React.FC<AppointmentSectionProps> = ({
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1">
+                    <label htmlFor="appt-preferredTime" className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1">
                       <Clock className="w-3.5 h-3.5 text-[#92140C]" />
                       <span>Preferred Time Slot</span>
                     </label>
                     <select
-                      name="preferredTime"
+                      id="appt-preferredTime" name="preferredTime"
                       value={formData.preferredTime}
                       onChange={handleChange}
                       className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#92140C] text-sm text-slate-800 bg-[#FDFBF7]"
@@ -296,11 +368,11 @@ export const AppointmentSection: React.FC<AppointmentSectionProps> = ({
 
                 {/* Additional Notes */}
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+                  <label htmlFor="appt-notes" className="text-xs font-bold text-slate-700 uppercase tracking-wider">
                     Reason for Visit / Symptoms (Optional)
                   </label>
                   <textarea
-                    name="notes"
+                    id="appt-notes" name="notes"
                     value={formData.notes}
                     onChange={handleChange}
                     rows={2}
@@ -309,17 +381,68 @@ export const AppointmentSection: React.FC<AppointmentSectionProps> = ({
                   ></textarea>
                 </div>
 
+                {/* Submission status */}
+                {submitState === 'success' && (
+                  <div role="status" className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-3">
+                    <p className="flex items-start gap-2 text-sm font-semibold">
+                      <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+                      <span>{submitMessage}</span>
+                    </p>
+                    {whatsappUrl && (
+                      <a
+                        href={whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-md transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+                      >
+                        <MessageSquare className="w-5 h-5" />
+                        CONFIRM ON WHATSAPP
+                      </a>
+                    )}
+                  </div>
+                )}
+                {submitState === 'error' && (
+                  <div role="alert" className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 space-y-3">
+                    <p className="flex items-start gap-2 text-sm font-semibold">
+                      <AlertCircle className="w-5 h-5 text-amber-600 shrink-0" />
+                      <span>{submitMessage}</span>
+                    </p>
+                    {whatsappUrl && (
+                      <a
+                        href={whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-md transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+                      >
+                        <MessageSquare className="w-5 h-5" />
+                        BOOK ON WHATSAPP INSTEAD
+                      </a>
+                    )}
+                  </div>
+                )}
+
                 {/* Submit Button */}
                 <button
                   type="submit"
-                  className="w-full py-4 rounded-xl bg-[#92140C] hover:bg-[#7a100a] text-white font-extrabold text-base shadow-lg hover:shadow-xl transition-all duration-200 flex items-center justify-center gap-2.5 active:scale-95 cursor-pointer mt-2"
+                  disabled={submitState === 'submitting'}
+                  aria-busy={submitState === 'submitting'}
+                  className="w-full py-4 rounded-xl bg-[#92140C] hover:bg-[#7a100a] disabled:opacity-70 disabled:cursor-wait text-white font-extrabold text-base shadow-lg hover:shadow-xl transition-all duration-200 flex items-center justify-center gap-2.5 active:scale-95 cursor-pointer mt-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92140C] focus-visible:ring-offset-2"
                 >
-                  <Send className="w-5 h-5" />
-                  <span>GENERATE WHATSAPP APPOINTMENT</span>
+                  {submitState === 'submitting' ? (
+                    <>
+                      <Loader2 className="w-5 h-5 animate-spin" />
+                      <span>SENDING YOUR REQUEST…</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="w-5 h-5" />
+                      <span>{submitState === 'success' ? 'SEND ANOTHER REQUEST' : 'BOOK APPOINTMENT'}</span>
+                    </>
+                  )}
                 </button>
 
                 <p className="text-center text-[11px] text-slate-500">
-                  ⚡ Instantly connects you with Faizi Pets reception desk at 0339-7111786.
+                  Instantly connects you with Faizi Pets reception desk at 0339-7111786.
                 </p>
 
               </form>

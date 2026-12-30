@@ -11,21 +11,24 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ activeService }) => {
     // 1. Dynamic Title, Description, Keywords, Canonical URL
     const title = activeService
       ? (activeService.seoTitle || `${activeService.title} | ${CLINIC_INFO.name}`)
-      : `${CLINIC_INFO.name} | 24/7 Veterinary Hospital in Bahria Town Rawalpindi`;
+      : '24/7 Vet in Bahria Town Rawalpindi | Faizi Pets Health Clinic';
 
     const description = activeService
       ? (activeService.seoDescription || activeService.fullDesc)
-      : "Faizi Pets Health Clinic is a premium 24/7 veterinary hospital on Commercial Dr, opposite Dominion Mall, Bahria Safari Valley, Phase 8 Bahria Town, Rawalpindi. Led by Dr. Kalimullah Khan (DVM, M.Phil, PhD Veterinary Microbiologist). Services: Vaccinations, Surgeries, Deworming, Grooming, Boarding, Diagnostics, and Home & Farm Visits.";
+      : "Faizi Pets Health Clinic is a 24/7 vet clinic in Bahria Safari Valley, Phase 8 Bahria Town, Rawalpindi — emergency care, cold-chain vaccination, grooming, boarding and home & farm visits. Call 0339-7111786.";
 
     const defaultKeywords = [
+      "vet in bahria town rawalpindi",
+      "24/7 emergency vet rawalpindi",
+      "pet clinic near me bahria town",
       "vet clinic rawalpindi",
       "pet hospital bahria town",
       "dr faizi pets health clinic",
       "kalimullah khan vet",
-      "24/7 pet emergency rawalpindi",
-      "dog vaccination",
+      "dog vaccination rawalpindi",
       "cat grooming bahria town",
       "pet boarding rawalpindi",
+      "home visit vet rawalpindi",
       "veterinary microbiologist"
     ];
 
@@ -34,8 +37,8 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ activeService }) => {
       : defaultKeywords.join(', ');
 
     const canonicalUrl = activeService
-      ? `https://drfaizipets.pk/#service/${activeService.id}`
-      : "https://drfaizipets.pk/";
+      ? `https://www.faizipets.com/services/${activeService.id}`
+      : "https://www.faizipets.com/";
 
     // Update document title
     document.title = title;
@@ -94,13 +97,13 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ activeService }) => {
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://drfaizipets.pk/"
+        "item": "https://www.faizipets.com/"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Services",
-        "item": "https://drfaizipets.pk/#services"
+        "item": "https://www.faizipets.com/#services"
       }
     ];
 
@@ -117,13 +120,13 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ activeService }) => {
           "@type": "ListItem",
           "position": 3,
           "name": "About Doctor",
-          "item": "https://drfaizipets.pk/#doctor"
+          "item": "https://www.faizipets.com/about"
         },
         {
           "@type": "ListItem",
           "position": 4,
           "name": "Appointment Booking",
-          "item": "https://drfaizipets.pk/#booking"
+          "item": "https://www.faizipets.com/book-appointment"
         }
       );
     }
@@ -137,10 +140,37 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ activeService }) => {
     // 4. Overall Service OfferCatalog Schema
     const catalogSchema = {
       "@context": "https://schema.org",
-      "@type": "VeterinaryClinic",
-      "@id": "https://drfaizipets.pk/#clinic-services",
+      "@type": "VeterinaryCare",
+        "knowsAbout": ["Veterinary microbiology", "Antimicrobial drug resistance", "Parasitic resistance", "Pet deworming", "Cold-chain vaccination"],
+      "@id": "https://www.faizipets.com/#clinic",
       "name": CLINIC_INFO.name,
-      "url": "https://drfaizipets.pk/",
+      "url": "https://www.faizipets.com/",
+      "telephone": CLINIC_INFO.phoneRaw,
+      "email": CLINIC_INFO.email,
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Commercial Dr, Bahria Safari Valley, Phase 8 Bahria Town",
+        "addressLocality": "Rawalpindi",
+        "addressRegion": "Punjab",
+        "postalCode": CLINIC_INFO.postalCode,
+        "addressCountry": "PK"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "00:00",
+        "closes": "23:59"
+      },
+      "areaServed": [
+        { "@type": "Place", "name": "Bahria Town Rawalpindi" },
+        { "@type": "City", "name": "Rawalpindi" },
+        { "@type": "City", "name": "Islamabad" }
+      ],
+      "sameAs": [
+        CLINIC_INFO.socialLinks.facebook,
+        CLINIC_INFO.socialLinks.instagram,
+        CLINIC_INFO.socialLinks.whatsapp
+      ],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
         "name": "Veterinary Healthcare & Pet Care Services",
@@ -180,16 +210,22 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ activeService }) => {
       const activeServiceSchema = {
         "@context": "https://schema.org",
         "@type": "Service",
-        "@id": `https://drfaizipets.pk/#service-${activeService.id}`,
+        "@id": `https://www.faizipets.com/services/${activeService.id}`,
         "name": activeService.title,
         "serviceType": activeService.subtitle,
         "category": activeService.category || "Veterinary Service",
         "description": activeService.fullDesc,
         "provider": {
-          "@type": "VeterinaryClinic",
+          "@type": "VeterinaryCare",
+        "knowsAbout": ["Veterinary microbiology", "Antimicrobial drug resistance", "Parasitic resistance", "Pet deworming", "Cold-chain vaccination"],
           "name": CLINIC_INFO.name,
-          "telephone": CLINIC_INFO.phoneFormatted,
-          "priceRange": "$$",
+          "telephone": CLINIC_INFO.phoneRaw,
+          "openingHoursSpecification": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+            "opens": "00:00",
+            "closes": "23:59"
+          },
           "address": {
             "@type": "PostalAddress",
             "streetAddress": "Commercial Dr, Bahria Safari Valley, Phase 8 Bahria Town",
@@ -213,12 +249,6 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ activeService }) => {
             "name": "Bahria Town Phase 8"
           }
         ],
-        "offers": {
-          "@type": "Offer",
-          "priceCurrency": "PKR",
-          "availability": "https://schema.org/InStock",
-          "url": canonicalUrl
-        },
         "termsOfService": activeService.recommendedFrequency,
         "hasOfferCatalog": {
           "@type": "OfferCatalog",

@@ -1,0 +1,484 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { marked } from 'marked';
+import sanitizeHtml from 'sanitize-html';
+import { getDb } from './db.js';
+import { CLINIC_NAME, SITE_URL, escapeHtml, escapeXml } from './utils.js';
+
+/**
+ * Server-side SEO: dynamic sitemap/robots and meta + crawlable-content
+ * injection into the built SPA shell (dist/index.html) for blog/service
+ * routes. React's createRoot().render() replaces the injected #root
+ * fallback content when the app boots, so visitors see the SPA while
+ * crawlers and link-preview bots see real titles, meta and article HTML.
+ */
+
+// ---------------------------------------------------------------------------
+// Services (mirrors src/data/clinicData.ts CLINIC_SERVICES — keep in sync)
+// ---------------------------------------------------------------------------
+
+export interface ServiceSeo {
+  id: string;
+  title: string;
+  seoTitle: string;
+  seoDescription: string;
+  shortDesc: string;
+  fullDesc: string;
+  features: string[];
+}
+
+export const SERVICES: ServiceSeo[] = [
+  {
+    id: 'home-farm-visits',
+    title: 'Home & Farm Visits',
+    seoTitle: 'Home & Farm Veterinary Visits Rawalpindi | Faizi Pets Health Clinic',
+    seoDescription:
+      'Home and farm veterinary visits in Bahria Town and Rawalpindi: on-location consultation, diagnosis, treatment and vaccination for pets and farm animals from Faizi Pets Health Clinic, open 24/7. Call 0339-7111786.',
+    shortDesc:
+      'Comprehensive veterinary consultation, treatment, and vaccination delivered directly at your home or farm.',
+    fullDesc:
+      'Prefer professional care in familiar surroundings? Our veterinarian travels to your home or farm to provide complete veterinary services — from clinical consultation and diagnosis to treatment, vaccination, and emergency response where applicable. This mobile service is ideal for pets that stress during travel, households with multiple animals, and farm or livestock owners who need on-location expert care.',
+    features: [
+      'On-location consultation & clinical diagnosis',
+      'Home vaccination & deworming programs',
+      'Farm & livestock health management',
+      'Treatment & medication administration',
+      'Emergency care & rapid response (where applicable)',
+    ],
+  },
+  {
+    id: 'treatment-consultation',
+    title: 'Treatment & Consultation',
+    seoTitle: 'Veterinary Consultation & Pet Treatment Rawalpindi | Faizi Pets Clinic',
+    seoDescription:
+      'Veterinary consultation and pet treatment in Bahria Town Phase 8, Rawalpindi, led by Dr. Kalimullah Khan (PhD Microbiology). Laboratory diagnostics, soft tissue surgery and treatment plans for dogs, cats, birds and exotic pets — open 24/7.',
+    shortDesc:
+      'Health assessments, diagnostic testing, and medical treatment plans for dogs, cats, birds, and other pets.',
+    fullDesc:
+      'Our consultation department provides physical examinations, laboratory diagnostics and diagnostic evaluations. With on-site microbiology testing, treatment plans are tailored to target identified pathogens and underlying conditions. Where surgery is needed, soft tissue surgeries are performed at the clinic with post-surgery care and follow-up.',
+    features: [
+      'Laboratory diagnostics & pathogen testing',
+      'Soft tissue surgery with post-surgery care',
+      'Pathogen testing & targeted treatments',
+      'Internal medicine consultations',
+      'Vital sign & blood pressure monitoring',
+      'Skin & allergy evaluation',
+      'Puppy, kitten & senior pet care',
+    ],
+  },
+  {
+    id: 'vaccination',
+    title: 'Vaccination & Immunization',
+    seoTitle: 'Pet Vaccination & Immunization Rawalpindi | Faizi Pets',
+    seoDescription:
+      'Dog and cat vaccination in Bahria Town, Rawalpindi with strict 2°C–8°C cold-chain storage: core 7-in-1, Tricat 3-in-1 and rabies vaccines at Faizi Pets Health Clinic, open 24/7. Call 0339-7111786.',
+    shortDesc:
+      'Rabies, DHPPi, Tricat, and core vaccines stored under strict 2°C–8°C temperature control.',
+    fullDesc:
+      'Vaccines require continuous temperature regulation to preserve efficacy. Our dedicated medical refrigeration maintains 2°C–8°C storage conditions for reliable immunization.',
+    features: [
+      'Canine Core 7-in-1 vaccines',
+      'Feline Core 3-in-1 vaccines',
+      'Rabies vaccinations',
+      'Pet Health Record & Passport issuance',
+      'Booster notification alerts',
+    ],
+  },
+  {
+    id: 'deworming',
+    title: 'Deworming & Parasite Control',
+    seoTitle: 'Pet Deworming & Tick Flea Treatment Rawalpindi | Faizi Pets',
+    seoDescription:
+      'Pet deworming and flea and tick treatment in Bahria Town, Rawalpindi: weight-calibrated deworming, parasite prevention and ear mite care for dogs and cats at Faizi Pets Health Clinic, open 24/7.',
+    shortDesc: 'Weight-calibrated deworming, flea and tick treatments, and ear mite management.',
+    fullDesc:
+      'Parasites can affect your pet’s health and comfort. We provide bodyweight-calibrated treatments for internal worms, fleas, ticks, and ear mites.',
+    features: [
+      'Fecal testing for intestinal parasites',
+      'Targeted oral deworming medication',
+      'Topical flea and tick prevention',
+      'Ear mite treatment and cleaning',
+      'Preventive healthcare guidance',
+    ],
+  },
+  {
+    id: 'grooming',
+    title: 'Grooming & Hygiene',
+    seoTitle: 'Pet Grooming & Medicated Baths Rawalpindi | Faizi Pets',
+    seoDescription:
+      'Dog and cat grooming in Bahria Town Phase 8, Rawalpindi: breed haircuts, medicated and hypoallergenic baths, nail trimming and ear hygiene at Faizi Pets Health Clinic. Book on WhatsApp 0339-7111786.',
+    shortDesc: 'Haircuts, medicated baths, nail trimming, and ear hygiene for dogs and cats.',
+    fullDesc:
+      'Our grooming service provides gentle bathing and grooming using suitable, medicated, or hypoallergenic shampoos tailored to your pet’s skin condition.',
+    features: [
+      'Breed-appropriate haircuts and de-matting',
+      'Medicated and hypoallergenic baths',
+      'Nail clipping and paw care',
+      'Ear cleaning',
+      'Sanitary trimming',
+    ],
+  },
+  {
+    id: 'boarding',
+    title: 'Pet Boarding & Care',
+    seoTitle: '24/7 Pet Boarding & Lodging Rawalpindi | Faizi Pets',
+    seoDescription:
+      'Pet boarding in Bahria Town Phase 8, Rawalpindi: clean, climate-controlled lodging with daily exercise, custom feeding and 24/7 veterinary supervision at Faizi Pets Health Clinic. Call 0339-7111786.',
+    shortDesc: 'Climate-controlled lodging with daily exercise and 24/7 veterinary supervision.',
+    fullDesc:
+      'When traveling or away, pets stay in clean, individual climate-controlled rooms with daily exercise on our outdoor lawn and continuous staff supervision.',
+    features: [
+      'Individual sanitized lodging',
+      'Supervised outdoor exercise area',
+      'Fresh water and custom feeding schedules',
+      'Daily updates provided upon request',
+      'On-site veterinary monitoring',
+    ],
+  },
+  {
+    id: 'food-accessories',
+    title: 'Pharmacy & Pet Care Products',
+    seoTitle: 'Veterinary Medicines & Pet Food Rawalpindi | Faizi Pets',
+    seoDescription:
+      'Veterinary pharmacy and pet supplies in Bahria Town, Rawalpindi: prescription medicines and diets, quality pet food, supplements and accessories at Faizi Pets Health Clinic, open 24/7.',
+    shortDesc:
+      'Veterinary medicines, prescription diets, quality pet food, and accessories in stock.',
+    fullDesc:
+      'We stock veterinary medicines, therapeutic prescription diets, supplements, quality pet food, and essential care accessories available directly at our clinic counter.',
+    features: [
+      'Veterinary prescription medicines & supplements',
+      'Therapeutic diets (Renal, Gastrointestinal, Hypoallergenic)',
+      'Quality dog & cat food brands',
+      'Collars, leashes, harnesses & carriers',
+      'Dental care products and toys',
+    ],
+  },
+];
+
+export const STATIC_ROUTES = [
+  '/',
+  '/blog',
+  ...SERVICES.map((s) => `/services/${s.id}`),
+  '/about',
+  '/gallery',
+  '/book-appointment',
+  '/contact',
+];
+
+// ---------------------------------------------------------------------------
+// Markdown -> sanitized HTML
+// ---------------------------------------------------------------------------
+
+export function renderMarkdown(markdown: string): string {
+  const raw = marked.parse(markdown ?? '', { async: false }) as string;
+  return sanitizeHtml(raw, {
+    allowedTags: [
+      'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'br', 'hr',
+      'ul', 'ol', 'li', 'blockquote', 'pre', 'code',
+      'strong', 'em', 'del', 'a', 'img',
+      'table', 'thead', 'tbody', 'tr', 'th', 'td',
+    ],
+    allowedAttributes: {
+      a: ['href', 'title', 'rel', 'target'],
+      img: ['src', 'alt', 'title', 'width', 'height', 'loading'],
+      th: ['align'],
+      td: ['align'],
+    },
+    allowedSchemes: ['http', 'https', 'mailto', 'tel'],
+    transformTags: {
+      a: (tagName, attribs) => ({
+        tagName,
+        attribs: {
+          ...attribs,
+          ...(attribs.href?.startsWith('http')
+            ? { rel: 'noopener noreferrer', target: '_blank' }
+            : {}),
+        },
+      }),
+      img: (tagName, attribs) => ({
+        tagName,
+        attribs: { ...attribs, loading: attribs.loading || 'lazy', alt: attribs.alt || '' },
+      }),
+    },
+  });
+}
+
+// ---------------------------------------------------------------------------
+// dist/index.html shell + injection
+// ---------------------------------------------------------------------------
+
+export function findDistDir(): string | null {
+  const candidates = [
+    path.resolve(process.cwd(), 'dist'),
+    path.resolve(path.dirname(new URL(import.meta.url).pathname), '../dist'),
+    path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../dist'),
+  ];
+  for (const dir of candidates) {
+    if (fs.existsSync(path.join(dir, 'index.html'))) return dir;
+  }
+  return null;
+}
+
+let shellCache: { file: string; mtimeMs: number; html: string } | null = null;
+
+export function readShell(): string | null {
+  const dist = findDistDir();
+  if (!dist) return null;
+  const file = path.join(dist, 'index.html');
+  const stat = fs.statSync(file);
+  if (!shellCache || shellCache.file !== file || shellCache.mtimeMs !== stat.mtimeMs) {
+    shellCache = { file, mtimeMs: stat.mtimeMs, html: fs.readFileSync(file, 'utf8') };
+  }
+  return shellCache.html;
+}
+
+export interface SeoMeta {
+  title: string;
+  description: string;
+  canonicalPath: string; // e.g. /blog/my-post (or absolute URL override)
+  canonicalUrl?: string | null;
+  ogType?: string;
+  image?: string | null;
+  imageAlt?: string | null;
+  noindex?: boolean;
+  jsonLd?: unknown[];
+  /** Crawlable HTML placed inside #root; React replaces it on boot. */
+  bodyHtml?: string;
+}
+
+function absoluteUrl(pathOrUrl: string): string {
+  if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl;
+  return `${SITE_URL}${pathOrUrl.startsWith('/') ? '' : '/'}${pathOrUrl}`;
+}
+
+function replaceOrInsertMeta(
+  html: string,
+  attr: 'name' | 'property',
+  key: string,
+  content: string,
+): string {
+  const tag = `<meta ${attr}="${key}" content="${escapeHtml(content)}" />`;
+  const pattern = new RegExp(
+    `<meta[^>]*\\b${attr}=["']${key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["'][^>]*>`,
+    'i',
+  );
+  if (pattern.test(html)) return html.replace(pattern, tag);
+  return html.replace(/<\/head>/i, `    ${tag}\n  </head>`);
+}
+
+export function injectSeo(shell: string, meta: SeoMeta): string {
+  const canonical = meta.canonicalUrl ? absoluteUrl(meta.canonicalUrl) : absoluteUrl(meta.canonicalPath);
+  const image = meta.image ? absoluteUrl(meta.image) : `${SITE_URL}/images/doctor/doctor2.jpg`;
+  let html = shell;
+
+  html = /<title>[\s\S]*?<\/title>/i.test(html)
+    ? html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(meta.title)}</title>`)
+    : html.replace(/<\/head>/i, `    <title>${escapeHtml(meta.title)}</title>\n  </head>`);
+
+  html = replaceOrInsertMeta(html, 'name', 'description', meta.description);
+  html = replaceOrInsertMeta(html, 'name', 'robots', meta.noindex ? 'noindex, nofollow' : 'index, follow');
+  html = replaceOrInsertMeta(html, 'property', 'og:type', meta.ogType || 'website');
+  html = replaceOrInsertMeta(html, 'property', 'og:site_name', CLINIC_NAME);
+  html = replaceOrInsertMeta(html, 'property', 'og:title', meta.title);
+  html = replaceOrInsertMeta(html, 'property', 'og:description', meta.description);
+  html = replaceOrInsertMeta(html, 'property', 'og:url', canonical);
+  html = replaceOrInsertMeta(html, 'property', 'og:image', image);
+  if (meta.imageAlt) html = replaceOrInsertMeta(html, 'property', 'og:image:alt', meta.imageAlt);
+  html = replaceOrInsertMeta(html, 'name', 'twitter:card', 'summary_large_image');
+  html = replaceOrInsertMeta(html, 'name', 'twitter:title', meta.title);
+  html = replaceOrInsertMeta(html, 'name', 'twitter:description', meta.description);
+  html = replaceOrInsertMeta(html, 'name', 'twitter:image', image);
+
+  const canonicalTag = `<link rel="canonical" href="${escapeHtml(canonical)}" />`;
+  html = /<link[^>]*\brel=["']canonical["'][^>]*>/i.test(html)
+    ? html.replace(/<link[^>]*\brel=["']canonical["'][^>]*>/i, canonicalTag)
+    : html.replace(/<\/head>/i, `    ${canonicalTag}\n  </head>`);
+
+  if (meta.jsonLd?.length) {
+    const scripts = meta.jsonLd
+      .map(
+        (entry) =>
+          `    <script type="application/ld+json">${JSON.stringify(entry).replace(/</g, '\\u003c')}</script>`,
+      )
+      .join('\n');
+    html = html.replace(/<\/head>/i, `${scripts}\n  </head>`);
+  }
+
+  if (meta.bodyHtml) {
+    const fallback = `<div id="root"><div id="seo-content">${meta.bodyHtml}</div></div>`;
+    if (/<div id="root">[\s\S]*?(?=<noscript>)/i.test(html)) {
+      // #root fallback contains nested divs, so replace up to <noscript>.
+      html = html.replace(/<div id="root">[\s\S]*?(?=<noscript>)/i, `${fallback}\n    `);
+    } else if (/<div id="root">[\s\S]*?<\/div>/i.test(html)) {
+      html = html.replace(/<div id="root">[\s\S]*?<\/div>/i, fallback);
+    } else if (/<div id="root"\s*\/>/i.test(html)) {
+      html = html.replace(/<div id="root"\s*\/>/i, fallback);
+    } else {
+      html = html.replace(/<\/body>/i, `${fallback}\n  </body>`);
+    }
+  }
+
+  return html;
+}
+
+/**
+ * VeterinaryCare schema shared by server-rendered routes. Mirrors the
+ * JSON-LD in index.html and src/components/SeoHead.tsx. Facts only:
+ * no geo coordinates, no ratings, no prices.
+ */
+export function clinicJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'VeterinaryCare',
+    '@id': `${SITE_URL}/#clinic`,
+    name: CLINIC_NAME,
+    url: `${SITE_URL}/`,
+    telephone: '+923397111786',
+    email: 'info@drfaizipets.pk',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Commercial Dr, Bahria Safari Valley, Phase 8 Bahria Town',
+      addressLocality: 'Rawalpindi',
+      addressRegion: 'Punjab',
+      postalCode: '46300',
+      addressCountry: 'PK',
+    },
+    openingHoursSpecification: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      opens: '00:00',
+      closes: '23:59',
+    },
+    areaServed: [
+      { '@type': 'Place', name: 'Bahria Town Rawalpindi' },
+      { '@type': 'City', name: 'Rawalpindi' },
+      { '@type': 'City', name: 'Islamabad' },
+    ],
+    sameAs: [
+      'https://facebook.com/DrFaiziPetsClinic',
+      'https://instagram.com/DrFaiziPetsClinic',
+      'https://wa.me/923397111786',
+    ],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Veterinary Healthcare & Pet Care Services',
+      itemListElement: [
+        ...SERVICES.map((service) => ({
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: service.title,
+            url: `${SITE_URL}/services/${service.id}`,
+          },
+        })),
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Laboratory Diagnostics',
+            url: `${SITE_URL}/services/treatment-consultation`,
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Soft Tissue Surgery',
+            url: `${SITE_URL}/services/treatment-consultation`,
+          },
+        },
+      ],
+    },
+  };
+}
+
+export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: absoluteUrl(item.path),
+    })),
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Sitemap & robots
+// ---------------------------------------------------------------------------
+
+interface SitemapEntry {
+  path: string;
+  lastmod?: Date | string | null;
+  changefreq: string;
+  priority: string;
+}
+
+export async function buildSitemapXml(): Promise<string> {
+  const entries: SitemapEntry[] = STATIC_ROUTES.map((route) => ({
+    path: route,
+    changefreq: route === '/' || route === '/blog' ? 'weekly' : 'monthly',
+    priority: route === '/' ? '1.0' : route === '/blog' ? '0.8' : '0.7',
+  }));
+
+  const db = await getDb();
+  if (db) {
+    try {
+      const [posts, categories] = await Promise.all([
+        db.post.findMany({
+          where: { status: 'PUBLISHED' },
+          select: { slug: true, updatedAt: true, publishedAt: true },
+          orderBy: { publishedAt: 'desc' },
+          take: 1000,
+        }),
+        db.category.findMany({
+          select: { slug: true, updatedAt: true },
+          orderBy: { name: 'asc' },
+        }),
+      ]);
+      for (const post of posts) {
+        entries.push({
+          path: `/blog/${post.slug}`,
+          lastmod: post.updatedAt ?? post.publishedAt,
+          changefreq: 'monthly',
+          priority: '0.6',
+        });
+      }
+      for (const category of categories) {
+        entries.push({
+          path: `/blog/category/${category.slug}`,
+          lastmod: category.updatedAt,
+          changefreq: 'weekly',
+          priority: '0.5',
+        });
+      }
+    } catch (err) {
+      console.error('[seo] sitemap DB query failed, serving static routes only:', err);
+    }
+  }
+
+  const urls = entries
+    .map((entry) => {
+      const lastmod = entry.lastmod
+        ? `\n    <lastmod>${new Date(entry.lastmod).toISOString().slice(0, 10)}</lastmod>`
+        : '';
+      return `  <url>\n    <loc>${escapeXml(absoluteUrl(entry.path))}</loc>${lastmod}\n    <changefreq>${entry.changefreq}</changefreq>\n    <priority>${entry.priority}</priority>\n  </url>`;
+    })
+    .join('\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+}
+
+export function buildRobotsTxt(): string {
+  return [
+    'User-agent: *',
+    'Allow: /',
+    'Disallow: /admin',
+    'Disallow: /api',
+    '',
+    `Sitemap: ${SITE_URL}/sitemap.xml`,
+    '',
+  ].join('\n');
+}
