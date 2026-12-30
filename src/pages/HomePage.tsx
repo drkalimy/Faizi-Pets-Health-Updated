@@ -1,31 +1,38 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Hero } from '../components/Hero';
-import { HomeFarmStrip } from '../components/HomeFarmStrip';
 import { ServicesSection } from '../components/ServicesSection';
 import { DoctorSection } from '../components/DoctorSection';
-import { VaccineCalculator } from '../components/VaccineCalculator';
 import { GallerySection } from '../components/GallerySection';
 import { TestimonialsSection } from '../components/TestimonialsSection';
 import { FaqSection } from '../components/FaqSection';
-import { AppointmentSection } from '../components/AppointmentSection';
-import { ContactSection } from '../components/ContactSection';
 import { SeoHead } from '../components/SeoHead';
 import {
-  DiagnosticsAndSurgery,
-  EmergencyBand,
+  BrandCtaBand,
   HowVisitWorks,
   MicrobiologyExpertise,
   PetCareTips,
-  PricingTransparency,
-  ServiceArea,
-  VisitCards,
+  PricingTeaser,
+  TrustStrip,
+  VisitAndServiceArea,
   WhyChooseFaizi,
 } from '../components/BrandSections';
-import { CLINIC_INFO } from '../data/clinicData';
 import { ServiceItem } from '../types';
 import { usePageMeta } from '../lib/seo';
 
+/**
+ * Homepage flow (kept short and scannable — detail lives behind buttons
+ * and on the inner pages):
+ * Hero → trust strip → Services → Why choose → Microbiology → Doctors →
+ * How a visit works → Pricing teaser → Reviews → Gallery teaser →
+ * Blog tips teaser (incl. vaccine calculator card) → FAQ (4) →
+ * Visit/contact + service area → final CTA.
+ *
+ * Moved off the homepage: HomeFarmStrip (covered by the service card),
+ * DiagnosticsAndSurgery (treatment service page), VaccineCalculator
+ * (vaccination service page), AppointmentSection form (/book-appointment),
+ * ContactSection (merged visit section here, full page at /contact).
+ */
 export default function HomePage() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -39,13 +46,14 @@ export default function HomePage() {
     path: '/',
   });
 
-  // Landing on /?service=... preselects the booking form and scrolls to it.
+  // Legacy /?service=... links preselect the booking form on its own page.
   useEffect(() => {
     if (preselectedService) {
-      const el = document.getElementById('booking-form') || document.getElementById('booking');
-      el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      navigate(`/book-appointment?service=${encodeURIComponent(preselectedService)}`, {
+        replace: true,
+      });
     }
-  }, [preselectedService]);
+  }, [preselectedService, navigate]);
 
   const openBooking = () => navigate('/book-appointment');
   const openBookingWithService = (serviceTitle: string) =>
@@ -55,30 +63,27 @@ export default function HomePage() {
     <>
       <SeoHead activeService={activeServiceForSeo} />
       <Hero onOpenBooking={openBooking} />
-      <WhyChooseFaizi />
-      <div className="py-10 sm:py-12">
-        <HomeFarmStrip onOpenBooking={openBooking} />
-      </div>
+      <TrustStrip />
       <ServicesSection
         activeService={activeServiceForSeo}
         onActiveServiceChange={setActiveServiceForSeo}
         onSelectServiceForBooking={openBookingWithService}
       />
-      <DiagnosticsAndSurgery />
+      <WhyChooseFaizi />
       <MicrobiologyExpertise />
-      <HowVisitWorks />
       <DoctorSection onOpenBooking={openBooking} />
-      <EmergencyBand />
-      <VaccineCalculator />
-      <GallerySection />
+      <HowVisitWorks compact />
+      <PricingTeaser />
       <TestimonialsSection />
-      <PetCareTips />
-      <ServiceArea />
-      <VisitCards />
-      <PricingTransparency />
-      <FaqSection />
-      <AppointmentSection preselectedService={preselectedService} />
-      <ContactSection />
+      <GallerySection teaser />
+      <PetCareTips compact />
+      <FaqSection limit={4} />
+      <VisitAndServiceArea />
+      <section aria-label="Book a visit at Faizi Pets Health Clinic" className="overflow-x-clip bg-white px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <BrandCtaBand />
+        </div>
+      </section>
     </>
   );
 }

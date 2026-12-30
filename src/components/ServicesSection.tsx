@@ -4,6 +4,17 @@ import { CLINIC_SERVICES, CLINIC_INFO } from '../data/clinicData';
 import { ServiceItem } from '../types';
 import { Stethoscope, Syringe, Bug, Scissors, Home, ShoppingBag, Truck, ArrowRight, CheckCircle2, Clock, X, MessageSquare, Calendar, Share2, Check, ChevronLeft, ChevronRight, Tag } from 'lucide-react';
 
+/** Homepage card photos (WebP, 800x600) keyed by service id. */
+const SERVICE_IMAGES: Record<string, { src: string; alt: string }> = {
+  'home-farm-visits': { src: '/images/webp/home-visit.webp', alt: 'Veterinarian on a home and farm visit for pets and farm animals near Bahria Town Rawalpindi' },
+  'treatment-consultation': { src: '/images/webp/consultation.webp', alt: 'Veterinary consultation and treatment for a pet at Faizi Pets Health Clinic, Bahria Town Rawalpindi' },
+  vaccination: { src: '/images/webp/vaccination.webp', alt: 'Dog and cat vaccination with cold-chain stored vaccines at Faizi Pets Health Clinic Rawalpindi' },
+  deworming: { src: '/images/webp/deworming.webp', alt: 'Deworming and flea and tick parasite control for dogs and cats in Bahria Town Rawalpindi' },
+  grooming: { src: '/images/webp/grooming.webp', alt: 'Pet grooming, bathing and coat care for dogs and cats at Faizi Pets Health Clinic' },
+  boarding: { src: '/images/webp/boarding.webp', alt: 'Pet boarding and overnight care with veterinary supervision in Bahria Town Phase 8 Rawalpindi' },
+  'food-accessories': { src: '/images/webp/pharmacy.webp', alt: 'Veterinary pharmacy, prescription diets and pet food at Faizi Pets Health Clinic Rawalpindi' },
+};
+
 interface ServicesSectionProps {
   onSelectServiceForBooking: (serviceTitle: string) => void;
   activeService: ServiceItem | null;
@@ -60,40 +71,53 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
   const nextService = currentIndex >= 0 && currentIndex < CLINIC_SERVICES.length - 1 ? CLINIC_SERVICES[currentIndex + 1] : CLINIC_SERVICES[0];
 
   return (
-    <section id="services" className="py-20 bg-[#F8FAFC] relative">
+    <section id="services" className="scroll-mt-24 py-16 sm:py-20 bg-[#F8FAFC] relative overflow-x-clip">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-4">
           <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-extrabold bg-sky-100 text-sky-700 uppercase tracking-widest border border-sky-200">
-            Comprehensive Pet Healthcare
+            What we do
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 font-outfit tracking-tight">
             Our Veterinary <span className="text-[#92140C]">Services</span>
           </h2>
           <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
-            From routine vaccinations and microbiologically-driven consultations to soft tissue surgeries, grooming, and luxury boarding — we offer complete care under one roof.
+            Most pets who walk through our door need one of these seven things. Pick yours to see what it involves, or just call — we will point you the right way.
           </p>
         </div>
 
         {/* Services Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="scrollbar-none -mx-4 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 lg:gap-6">
           {CLINIC_SERVICES.map((service) => (
             <div
               key={service.id}
-              className="bg-white rounded-3xl p-8 border border-slate-100 shadow-sm hover:shadow-2xl hover:border-sky-200 transition-all duration-300 flex flex-col justify-between group relative"
+              className="group relative flex w-[85%] max-w-sm shrink-0 snap-start flex-col justify-between overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm transition-all duration-300 hover:border-sky-200 hover:shadow-2xl sm:w-auto sm:max-w-none sm:shrink"
             >
               <div>
-                {/* Header Badge & Icon */}
-                <div className="flex items-center justify-between mb-6">
-                  <div className="w-14 h-14 rounded-2xl bg-[#F8F6F0] border border-slate-200 flex items-center justify-center group-hover:scale-110 transition-transform shadow-2xs">
-                    {getServiceIcon(service.iconName)}
-                  </div>
+                {/* Card photo */}
+                <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
+                  <img
+                    src={SERVICE_IMAGES[service.id]?.src}
+                    alt={SERVICE_IMAGES[service.id]?.alt || `${service.title} at Faizi Pets Health Clinic, Bahria Town Rawalpindi`}
+                    width={800}
+                    height={600}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
                   {service.badge && (
-                    <span className="text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-red-100 text-[#92140C] border border-red-200">
+                    <span className="absolute left-4 top-4 rounded-full border border-red-200 bg-white/95 px-2.5 py-1 text-[11px] font-black uppercase tracking-wider text-[#92140C] shadow-sm">
                       {service.badge}
                     </span>
                   )}
+                </div>
+                <div className="p-6 sm:p-7">
+                {/* Header Badge & Icon */}
+                <div className="flex items-center justify-between mb-5">
+                  <div className="w-12 h-12 rounded-2xl bg-[#F8F6F0] border border-slate-200 flex items-center justify-center group-hover:scale-110 transition-transform shadow-2xs">
+                    {getServiceIcon(service.iconName)}
+                  </div>
                 </div>
 
                 {/* Service Title */}
@@ -107,12 +131,12 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                 </p>
 
                 {/* Short Description */}
-                <p className="text-slate-600 text-sm leading-relaxed mb-6">
+                <p className="text-slate-600 text-sm leading-relaxed mb-4">
                   {service.shortDesc}
                 </p>
 
                 {/* Features List Preview */}
-                <ul className="space-y-2 mb-8 text-xs text-slate-700 font-medium">
+                <ul className="space-y-2 text-xs text-slate-700 font-medium">
                   {service.features.slice(0, 3).map((feat, idx) => (
                     <li key={idx} className="flex items-start gap-2">
                       <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
@@ -120,14 +144,15 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                     </li>
                   ))}
                 </ul>
+                </div>
               </div>
 
               {/* Action Buttons */}
-              <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+              <div className="mx-6 flex items-center justify-between gap-3 border-t border-slate-100 py-4 sm:mx-7">
                 <Link
                   to={`/services/${service.id}`}
                   aria-label={`Learn more about ${service.title}`}
-                  className="text-xs font-bold text-[#0F2C59] hover:text-[#92140C] flex items-center gap-1 group/btn transition-colors cursor-pointer rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92140C]"
+                  className="inline-flex min-h-11 items-center gap-1 rounded-sm text-xs font-bold text-[#0F2C59] transition-colors hover:text-[#92140C] group/btn cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92140C]"
                 >
                   <span>Learn Details</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
@@ -136,7 +161,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                 <Link
                   to={`/book-appointment?service=${encodeURIComponent(service.title)}`}
                   aria-label={`Book ${service.title}`}
-                  className="px-3.5 py-2 rounded-xl bg-[#92140C] hover:bg-[#7a100a] text-white font-bold text-xs transition-all shadow-xs hover:shadow-md flex items-center gap-1.5 active:scale-95 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92140C] focus-visible:ring-offset-2"
+                  className="inline-flex min-h-11 items-center px-3.5 py-2 rounded-xl bg-[#92140C] hover:bg-[#7a100a] text-white font-bold text-xs transition-all shadow-xs hover:shadow-md flex items-center gap-1.5 active:scale-95 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92140C] focus-visible:ring-offset-2"
                 >
                   <Calendar className="w-3.5 h-3.5" />
                   <span>Book This</span>
@@ -154,7 +179,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
               {/* Close Button */}
               <button
                 onClick={handleCloseModal}
-                className="absolute top-6 right-6 p-2.5 rounded-full text-slate-400 hover:text-slate-800 hover:bg-slate-100 transition-colors z-10 cursor-pointer"
+                className="absolute top-6 right-6 inline-flex min-h-11 min-w-11 items-center justify-center p-2.5 rounded-full text-slate-400 hover:text-slate-800 hover:bg-slate-100 transition-colors z-10 cursor-pointer"
                 aria-label="Close detail modal"
               >
                 <X className="w-6 h-6" />
@@ -173,7 +198,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                   {/* Share Link Button */}
                   <button
                     onClick={() => handleCopyLink(activeService.id)}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-[#0F2C59] bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-[#0F2C59] bg-slate-100 hover:bg-slate-200 min-h-11 px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
                     title="Copy direct share link for this service"
                   >
                     {copiedLink ? (
@@ -244,7 +269,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                 <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs font-bold text-slate-600">
                   <button
                     onClick={() => handleOpenService(prevService)}
-                    className="flex items-center gap-1 text-slate-600 hover:text-[#92140C] transition-colors py-1 px-2 rounded-lg hover:bg-slate-50 cursor-pointer"
+                    className="flex items-center gap-1 text-slate-600 hover:text-[#92140C] transition-colors min-h-11 py-1 px-2 rounded-lg hover:bg-slate-50 cursor-pointer"
                   >
                     <ChevronLeft className="w-4 h-4" />
                     <span className="hidden sm:inline">Prev: {prevService.title}</span>
@@ -257,7 +282,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
 
                   <button
                     onClick={() => handleOpenService(nextService)}
-                    className="flex items-center gap-1 text-slate-600 hover:text-[#92140C] transition-colors py-1 px-2 rounded-lg hover:bg-slate-50 cursor-pointer"
+                    className="flex items-center gap-1 text-slate-600 hover:text-[#92140C] transition-colors min-h-11 py-1 px-2 rounded-lg hover:bg-slate-50 cursor-pointer"
                   >
                     <span className="hidden sm:inline">Next: {nextService.title}</span>
                     <span className="sm:hidden">Next Service</span>

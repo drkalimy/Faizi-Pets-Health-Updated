@@ -97,6 +97,15 @@
 }
 
 @layer components {
+  /* Hide scrollbars on horizontal snap rows / carousels (still scrollable) */
+  .scrollbar-none {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
   /* Generic building blocks (admin + public pages may use or ignore these) */
   .btn-primary {
     @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-800 px-5 py-2.5 font-semibold text-white shadow-sm transition hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;

@@ -19,7 +19,8 @@ import { CLINIC_INFO, CLINIC_SERVICES } from '../data/clinicData';
 import { injectJsonLd, usePageMeta } from '../lib/seo';
 import { AppointmentCta, Breadcrumb, focusRing } from './shared';
 import NotFoundPage from './NotFoundPage';
-import { PricingTransparency, WhyChooseFaizi } from '../components/BrandSections';
+import { DiagnosticsAndSurgery, PricingTransparency, WhyChooseFaizi } from '../components/BrandSections';
+import { VaccineCalculator } from '../components/VaccineCalculator';
 
 const ICONS: Record<string, React.ReactNode> = {
   Stethoscope: <Stethoscope className="h-8 w-8 text-[#92140C]" />,
@@ -123,7 +124,7 @@ export default function ServicePage() {
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               to={`/book-appointment?service=${encodeURIComponent(service.title)}`}
-              className={`inline-flex items-center gap-2 rounded-xl bg-[#92140C] px-6 py-3.5 text-sm font-extrabold text-white shadow-lg transition hover:bg-[#7a100a] active:scale-95 ${focusRing}`}
+              className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#92140C] px-6 py-3.5 text-sm font-extrabold text-white shadow-lg transition hover:bg-[#7a100a] active:scale-95 ${focusRing}`}
             >
               <Calendar className="h-4 w-4" /> Book {service.title}
             </Link>
@@ -131,13 +132,13 @@ export default function ServicePage() {
               href={`https://wa.me/${CLINIC_INFO.whatsappNumber}?text=${whatsappText}`}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-6 py-3.5 text-sm font-extrabold text-white shadow-lg transition hover:bg-emerald-500 active:scale-95 ${focusRing}`}
+              className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-emerald-600 px-6 py-3.5 text-sm font-extrabold text-white shadow-lg transition hover:bg-emerald-500 active:scale-95 ${focusRing}`}
             >
               <MessageSquare className="h-4 w-4" /> WhatsApp Inquiry
             </a>
             <a
               href={`tel:${CLINIC_INFO.phoneRaw}`}
-              className={`inline-flex items-center gap-2 rounded-xl border border-sky-300/40 bg-white/10 px-6 py-3.5 text-sm font-extrabold text-white transition hover:bg-white/20 active:scale-95 ${focusRing}`}
+              className={`inline-flex min-h-11 items-center gap-2 rounded-xl border border-sky-300/40 bg-white/10 px-6 py-3.5 text-sm font-extrabold text-white transition hover:bg-white/20 active:scale-95 ${focusRing}`}
             >
               <Phone className="h-4 w-4 text-amber-300" /> {CLINIC_INFO.phone}
             </a>
@@ -194,13 +195,13 @@ export default function ServicePage() {
               </p>
               <Link
                 to={`/book-appointment?service=${encodeURIComponent(service.title)}`}
-                className={`mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#92140C] px-5 py-3.5 text-sm font-extrabold text-white shadow-lg transition hover:bg-[#7a100a] active:scale-95 ${focusRing}`}
+                className={`mt-5 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#92140C] px-5 py-3.5 text-sm font-extrabold text-white shadow-lg transition hover:bg-[#7a100a] active:scale-95 ${focusRing}`}
               >
                 <Calendar className="h-4 w-4" /> BOOK APPOINTMENT
               </Link>
               <a
                 href={`tel:${CLINIC_INFO.phoneRaw}`}
-                className={`mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-sky-300/40 bg-white/10 px-5 py-3.5 text-sm font-extrabold text-white transition hover:bg-white/20 ${focusRing}`}
+                className={`mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-sky-300/40 bg-white/10 px-5 py-3.5 text-sm font-extrabold text-white transition hover:bg-white/20 ${focusRing}`}
               >
                 <Phone className="h-4 w-4 text-amber-300" /> CALL {CLINIC_INFO.phone}
               </a>
@@ -214,7 +215,7 @@ export default function ServicePage() {
                     <Link
                       to={`/services/${s.id}`}
                       aria-current={s.id === service.id ? 'page' : undefined}
-                      className={`flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold transition ${focusRing} ${
+                      className={`flex min-h-11 items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold transition ${focusRing} ${
                         s.id === service.id
                           ? 'bg-red-50 text-[#92140C]'
                           : 'text-slate-700 hover:bg-slate-50 hover:text-[#92140C]'
@@ -229,6 +230,17 @@ export default function ServicePage() {
             </nav>
           </aside>
         </div>
+
+        {service.id === 'vaccination' && (
+          <div className="-mx-4 mt-14 sm:-mx-6 lg:-mx-8">
+            <VaccineCalculator />
+          </div>
+        )}
+        {service.id === 'treatment-consultation' && (
+          <div className="-mx-4 mt-14 sm:-mx-6 lg:-mx-8">
+            <DiagnosticsAndSurgery />
+          </div>
+        )}
 
         <div className="mt-14 space-y-6">
           <WhyChooseFaizi compact />
@@ -254,7 +266,7 @@ export default function ServicePage() {
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">{s.shortDesc}</p>
                 <Link
                   to={`/services/${s.id}`}
-                  className={`mt-4 inline-flex items-center gap-1 text-xs font-extrabold uppercase tracking-wider text-[#0F2C59] hover:text-[#92140C] rounded-sm ${focusRing}`}
+                  className={`mt-4 inline-flex min-h-11 items-center gap-1 text-xs font-extrabold uppercase tracking-wider text-[#0F2C59] hover:text-[#92140C] rounded-sm ${focusRing}`}
                 >
                   Learn details <ArrowRight className="h-3.5 w-3.5" />
                 </Link>

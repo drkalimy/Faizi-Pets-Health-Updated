@@ -9,20 +9,20 @@ interface DoctorSectionProps {
 
 export const DoctorSection: React.FC<DoctorSectionProps> = ({ onOpenBooking }) => {
   return (
-    <section id="doctor" className="py-14 bg-white relative">
+    <section id="doctor" className="relative scroll-mt-24 overflow-x-clip bg-[#F8FAFC] py-16 sm:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-10 space-y-3">
           <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-extrabold bg-sky-100 text-sky-700 uppercase tracking-wider border border-sky-200">
             <Award className="w-3.5 h-3.5" />
-            Our Veterinary Team
+            Meet the vets
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 font-outfit tracking-tight">
             Meet <span className="text-[#92140C]">Our Doctors</span>
           </h2>
           <p className="text-slate-600 text-base sm:text-lg">
-            Dedicated to advancing pet health through microbiological precision, clinical excellence, and compassionate care.
+            Two doctors, one habit in common: find the cause first, then treat it. Here is who will be looking after your pet.
           </p>
         </div>
 

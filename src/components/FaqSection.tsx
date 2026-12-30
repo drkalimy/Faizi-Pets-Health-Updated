@@ -1,15 +1,18 @@
 import React, { useState } from 'react';
 import { FAQS } from '../data/clinicData';
-import { HelpCircle, ChevronDown, Search, Sparkles } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, HelpCircle, ChevronDown, MessageSquare, Search } from 'lucide-react';
+import { CLINIC_INFO } from '../data/clinicData';
 
-export const FaqSection: React.FC = () => {
+export const FaqSection: React.FC<{ limit?: number }> = ({ limit }) => {
+  const compact = typeof limit === 'number';
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
 
   const categories = ['All', 'General', 'Emergency', 'Vaccinations', 'Services', 'Boarding'];
 
-  const filteredFaqs = FAQS.filter(faq => {
+  const filteredFaqs = (compact ? FAQS.slice(0, limit) : FAQS).filter(faq => {
     const matchesCategory = selectedCategory === 'All' || faq.category === selectedCategory;
     const matchesSearch = faq.question.toLowerCase().includes(searchQuery.toLowerCase()) ||
                           faq.answer.toLowerCase().includes(searchQuery.toLowerCase());
@@ -17,7 +20,7 @@ export const FaqSection: React.FC = () => {
   });
 
   return (
-    <section id="faq" className="py-20 bg-white relative">
+    <section id="faq" className={`relative scroll-mt-24 overflow-x-clip bg-white ${compact ? 'py-14 sm:py-16' : 'py-20'}`}>
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -27,14 +30,15 @@ export const FaqSection: React.FC = () => {
             Frequently Asked Questions
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 font-outfit tracking-tight">
-            Got Questions? <span className="text-[#92140C]">We Have Answers.</span>
+            Questions owners <span className="text-[#92140C]">ask us most</span>
           </h2>
           <p className="text-slate-600 text-base sm:text-lg">
-            Everything you need to know about visiting Faizi Pets Health Clinic, our 24/7 emergency response, and pet care procedures.
+            The short answers. Anything else on your mind, message us — a person replies, not a bot.
           </p>
         </div>
 
-        {/* Search Bar & Category Filters */}
+        {/* Search Bar & Category Filters (full FAQ only) */}
+        {!compact && (
         <div className="space-y-4 mb-10">
           <div className="relative max-w-lg mx-auto">
             <Search className="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
@@ -52,7 +56,7 @@ export const FaqSection: React.FC = () => {
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                className={`inline-flex min-h-11 items-center px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
                   selectedCategory === cat
                     ? 'bg-[#0F2C59] text-white shadow-xs'
                     : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -63,6 +67,7 @@ export const FaqSection: React.FC = () => {
             ))}
           </div>
         </div>
+        )}
 
         {/* Accordion List */}
         <div className="space-y-4">
@@ -100,6 +105,25 @@ export const FaqSection: React.FC = () => {
             })
           )}
         </div>
+
+        {compact && (
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <a
+              href={`https://wa.me/${CLINIC_INFO.whatsappNumber}?text=${encodeURIComponent('Hello Faizi Pets Health Clinic, I have a question about my pet.')}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-sm font-extrabold text-white shadow-lg transition hover:bg-emerald-500 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92140C] focus-visible:ring-offset-2"
+            >
+              <MessageSquare className="h-4 w-4 shrink-0" aria-hidden="true" /> Ask us on WhatsApp
+            </a>
+            <Link
+              to="/contact"
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3 text-sm font-extrabold text-slate-800 shadow-sm transition hover:border-red-200 hover:text-[#92140C] active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92140C] focus-visible:ring-offset-2"
+            >
+              Contact &amp; directions <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </Link>
+          </div>
+        )}
 
       </div>
     </section>

@@ -10,6 +10,7 @@ import {
   Clock,
   FlaskConical,
   HeartPulse,
+  Mail,
   MapPin,
   MessageSquare,
   Navigation,
@@ -23,7 +24,7 @@ import {
   ClipboardCheck,
 } from 'lucide-react';
 import { CLINIC_INFO } from '../data/clinicData';
-import consultationRoom from '../assets/gallery/consultation-room.jpg';
+import { SocialButtons } from './SocialButtons';
 
 /**
  * Branded Faizi Pets sections (competitor-benchmarked: why-choose, how a
@@ -89,6 +90,39 @@ function SectionHeading({
 }
 
 /* ------------------------------------------------------------------ */
+/* Slim trust strip (homepage, directly under the hero)                */
+/* ------------------------------------------------------------------ */
+
+const TRUST_ITEMS = [
+  { icon: Clock, label: 'Open 24/7', detail: 'Day and night, every day' },
+  { icon: FlaskConical, label: 'PhD microbiology-led', detail: 'Diagnosis before treatment' },
+  { icon: Syringe, label: 'Cold-chain vaccines', detail: 'Kept at 2°C–8°C, always' },
+  { icon: MapPin, label: 'Bahria Town Phase 8', detail: 'Opposite Dominion Mall' },
+];
+
+export function TrustStrip() {
+  return (
+    <section aria-label="Faizi Pets Health Clinic at a glance" className="bg-[#0F2C59]">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <ul className="scrollbar-none -mx-4 flex snap-x gap-2 overflow-x-auto px-4 py-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:px-0 lg:grid-cols-4">
+          {TRUST_ITEMS.map((item) => (
+            <li key={item.label} className="flex min-w-[220px] shrink-0 snap-start items-center gap-3 rounded-2xl px-3 py-2 sm:min-w-0">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-amber-300">
+                <item.icon className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <span className="min-w-0">
+                <span className="block break-words text-sm font-extrabold text-white">{item.label}</span>
+                <span className="block break-words text-xs text-sky-200">{item.detail}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /* Why choose Faizi Pets                                               */
 /* ------------------------------------------------------------------ */
 
@@ -96,13 +130,17 @@ const WHY_CARDS = [
   {
     icon: Clock,
     title: 'Open 24/7, day and night',
-    text: 'Faizi Pets Health Clinic is open 24 hours a day, 7 days a week — for routine visits and late-night pet emergencies alike.',
+    image: '/images/webp/emergency.webp',
+    imageAlt: '24/7 emergency veterinary care at Faizi Pets Health Clinic, Bahria Town Rawalpindi',
+    text: 'Pets rarely pick a convenient time to get sick. Our doors stay open around the clock, so a 2 a.m. worry gets the same attention as a morning check-up.',
     to: '/contact',
     linkLabel: 'Visit & contact details',
   },
   {
     icon: FlaskConical,
     title: 'PhD microbiology-led diagnostics',
+    image: '/images/webp/microbiology.webp',
+    imageAlt: 'Microbiology-led laboratory diagnostics at Faizi Pets Health Clinic Rawalpindi',
     text: 'Laboratory diagnostics and soft tissue surgery led by Dr. Kalimullah Khan (DVM UAF, M.Phil UVAS, PhD Microbiology QAU, 16 years of experience), with Dr. Zabaat Faizi (DVM, MPhil Animal Nutrition).',
     to: '/services/treatment-consultation',
     linkLabel: 'Treatment & consultation',
@@ -110,28 +148,36 @@ const WHY_CARDS = [
   {
     icon: Syringe,
     title: 'Cold-chain vaccination',
-    text: 'Core and rabies vaccines for dogs and cats are stored under strict 2°C–8°C temperature control to protect their efficacy.',
+    image: '/images/webp/vaccination.webp',
+    imageAlt: 'Cold-chain stored dog and cat vaccines at Faizi Pets Health Clinic, Bahria Town',
+    text: 'A vaccine that warms up on a shelf quietly stops working. Ours live in a monitored fridge at 2°C–8°C from delivery to injection, so the dose your pet gets still protects them.',
     to: '/services/vaccination',
     linkLabel: 'Vaccination & immunization',
   },
   {
     icon: Truck,
     title: 'Home & farm visits',
-    text: 'Consultation, treatment and vaccination at your home or farm — ideal for pets that stress during travel and for farm animals.',
+    image: '/images/webp/home-visit.webp',
+    imageAlt: 'Home and farm veterinary visits from Faizi Pets Health Clinic, Rawalpindi',
+    text: 'Some pets panic in a carrier, and farm animals cannot come to us at all. We bring consultation, treatment and vaccination to your home or farm instead.',
     to: '/services/home-farm-visits',
     linkLabel: 'Home & farm visits',
   },
   {
     icon: BedDouble,
     title: 'Boarding with veterinary oversight',
-    text: 'Climate-controlled pet boarding with daily exercise and round-the-clock veterinary supervision while you are away.',
+    image: '/images/webp/boarding.webp',
+    imageAlt: 'Pet boarding with round-the-clock veterinary oversight in Bahria Town Phase 8',
+    text: 'While you travel, your pet stays in a clean, climate-controlled room, gets out for daily exercise, and is watched over by our veterinary team — not just a caretaker.',
     to: '/services/boarding',
     linkLabel: 'Pet boarding & care',
   },
   {
     icon: MapPin,
     title: 'In Bahria Town Phase 8',
-    text: 'On Commercial Dr, Bahria Safari Valley, Phase 8 Bahria Town, Rawalpindi — opposite Dominion Mall and easy to reach.',
+    image: '/images/webp/doctor2.webp',
+    imageAlt: 'Veterinary doctor at Faizi Pets Health Clinic in Bahria Town Phase 8, Rawalpindi',
+    text: 'You will find us on Commercial Dr in Bahria Safari Valley, Phase 8 — right opposite Dominion Mall, with parking nearby and directions one tap away.',
     to: '/contact',
     linkLabel: 'Find the clinic',
   },
@@ -177,22 +223,23 @@ export function WhyChooseFaizi({ compact = false }: { compact?: boolean }) {
             eyebrow="Why Faizi Pets"
             title="Why pet owners choose"
             highlight="Faizi Pets Health Clinic"
-            description="A 24/7 veterinary clinic in Bahria Town Rawalpindi for dogs, cats, birds, rabbits and exotic pets — with farm-animal consultation when required."
+            description="Dogs, cats, birds, rabbits and exotic pets all get seen here, and farm animals too when needed. A few honest reasons owners in Bahria Town keep coming back."
           />
         </div>
-        <figure className="mx-auto mt-10 max-w-2xl overflow-hidden rounded-3xl border border-slate-100 shadow-sm">
-          <img src="/images/doctor/doctor2.jpg" alt="Veterinary doctor at Faizi Pets Health Clinic, 24/7 vet in Bahria Town Rawalpindi" width={1024} height={819} loading="lazy" className="h-56 w-full object-cover object-top sm:h-72" />
-        </figure>
-        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="scrollbar-none -mx-4 mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
           {WHY_CARDS.map((card) => (
             <article
               key={card.title}
-              className="flex min-w-0 flex-col rounded-3xl border border-slate-100 bg-[#F8FAFC] p-6 shadow-sm transition hover:shadow-xl sm:p-7"
+              className="group flex w-[85%] max-w-sm shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-slate-100 bg-[#F8FAFC] shadow-sm transition hover:shadow-xl sm:w-auto sm:max-w-none sm:shrink"
             >
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0F2C59] text-amber-300">
-                <card.icon className="h-6 w-6" aria-hidden="true" />
-              </span>
-              <h3 className="mt-4 break-words text-lg font-black text-slate-900 font-outfit">{card.title}</h3>
+              <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
+                <img src={card.image} alt={card.imageAlt} width={800} height={600} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <span className="absolute bottom-4 left-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-[#0F2C59]/95 text-amber-300 shadow-lg">
+                  <card.icon className="h-5 w-5" aria-hidden="true" />
+                </span>
+              </div>
+              <div className="flex flex-1 flex-col p-6 sm:p-7">
+              <h3 className="break-words text-lg font-black text-slate-900 font-outfit">{card.title}</h3>
               <p className="mt-2 flex-1 break-words text-sm leading-relaxed text-slate-600">{card.text}</p>
               <Link
                 to={card.to}
@@ -200,6 +247,7 @@ export function WhyChooseFaizi({ compact = false }: { compact?: boolean }) {
               >
                 {card.linkLabel} <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               </Link>
+              </div>
             </article>
           ))}
         </div>
@@ -216,42 +264,42 @@ const VISIT_STEPS = [
   {
     icon: CalendarCheck,
     title: 'Book your visit',
-    text: 'Book online, call, or message us on WhatsApp. The clinic is open 24/7, so you can reach us whenever your pet needs care.',
+    text: 'Book online, call, or send a WhatsApp. We are open 24/7, so book when it suits you — or just walk in.',
   },
   {
     icon: Stethoscope,
     title: 'Consultation & diagnosis',
-    text: 'Your pet is examined and, where needed, diagnostic testing helps identify the underlying cause before treatment begins.',
+    text: 'We examine your pet properly first. If tests are needed, they tell us what is actually going on before any medicine is prescribed.',
   },
   {
     icon: HeartPulse,
     title: 'Treatment plan',
-    text: 'We explain the findings and agree a clear treatment plan with you — from medication and vaccination to grooming or boarding.',
+    text: 'You hear what we found in plain words, what it will cost, and what happens next. Nothing starts until you are comfortable with the plan.',
   },
   {
     icon: MessageSquare,
     title: 'Follow-up on WhatsApp',
-    text: 'Stay in touch after the visit. Message us on WhatsApp with questions about recovery, boosters or your next appointment.',
+    text: 'Home again and something looks off? Message us on WhatsApp. Recovery questions, booster dates, next visit — we answer.',
   },
 ];
 
-export function HowVisitWorks() {
+export function HowVisitWorks({ compact = false }: { compact?: boolean }) {
   return (
-    <section id="how-a-visit-works" aria-labelledby="how-visit-heading" className="bg-[#F8FAFC] py-16 sm:py-20">
+    <section id="how-a-visit-works" aria-labelledby="how-visit-heading" className={`scroll-mt-24 overflow-x-clip bg-white ${compact ? 'py-14 sm:py-16' : 'py-16 sm:py-20'}`}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div id="how-visit-heading">
           <SectionHeading
             eyebrow="How a visit works"
             title="Your pet's visit,"
             highlight="step by step"
-            description="From booking to follow-up, here is what to expect when you bring your pet to Faizi Pets in Bahria Town Phase 8, Rawalpindi."
+            description="No surprises, no being rushed out the door. Here is how a visit usually goes, from the first message to the follow-up."
           />
         </div>
-        <ol className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="scrollbar-none -mx-4 mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
           {VISIT_STEPS.map((step, index) => (
             <li
               key={step.title}
-              className="relative min-w-0 rounded-3xl border border-slate-100 bg-white p-6 shadow-sm sm:p-7"
+              className="relative w-[80%] max-w-xs shrink-0 snap-start rounded-3xl border border-slate-100 bg-[#F8FAFC] p-6 shadow-sm sm:w-auto sm:max-w-none sm:shrink sm:p-7"
             >
               <span
                 aria-hidden="true"
@@ -453,24 +501,24 @@ const BLOG_CATEGORIES = [
   { name: 'Clinic News', slug: 'clinic-news', text: 'News and announcements from Faizi Pets.' },
 ];
 
-export function PetCareTips() {
+export function PetCareTips({ compact = false }: { compact?: boolean }) {
   return (
-    <section id="pet-care-tips" aria-labelledby="pet-care-heading" className="bg-[#F8FAFC] py-16 sm:py-20">
+    <section id="pet-care-tips" aria-labelledby="pet-care-heading" className={`scroll-mt-24 overflow-x-clip bg-[#F8FAFC] ${compact ? 'py-14 sm:py-16' : 'py-16 sm:py-20'}`}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div id="pet-care-heading">
           <SectionHeading
             eyebrow="Pet care tips"
             title="Guides from the"
             highlight="Faizi Pets blog"
-            description="Practical pet health guidance from our veterinary team in Bahria Town Phase 8, Rawalpindi."
+            description="Short, practical reads from our vets — the stuff owners actually ask us about at the counter."
           />
         </div>
-        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="scrollbar-none -mx-4 mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
           {BLOG_CATEGORIES.map((cat) => (
             <Link
               key={cat.slug}
               to={`/blog/category/${cat.slug}`}
-              className={`group flex min-w-0 flex-col rounded-3xl border border-slate-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl ${focusRing}`}
+              className={`group flex w-[80%] max-w-xs shrink-0 snap-start flex-col rounded-3xl border border-slate-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl sm:w-auto sm:max-w-none sm:shrink ${focusRing}`}
             >
               <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sky-100 text-[#0F2C59]">
                 <BookOpen className="h-5 w-5" aria-hidden="true" />
@@ -484,21 +532,21 @@ export function PetCareTips() {
               </span>
             </Link>
           ))}
-          <div className="flex min-w-0 flex-col rounded-3xl bg-[#0F2C59] p-6 text-white shadow-xl">
+          <div className="flex w-[80%] max-w-xs shrink-0 snap-start flex-col rounded-3xl bg-[#0F2C59] p-6 text-white shadow-xl sm:w-auto sm:max-w-none sm:shrink">
             <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10 text-amber-300">
               <Calculator className="h-5 w-5" aria-hidden="true" />
             </span>
             <h3 className="mt-4 break-words text-lg font-black font-outfit">Vaccine schedule calculator</h3>
             <p className="mt-1 flex-1 break-words text-sm leading-relaxed text-sky-100">
-              Check when your puppy, kitten or adult pet is due for vaccination and deworming with our free
-              on-page calculator.
+              Not sure what your puppy or kitten is due for? The calculator on our vaccination page works it out
+              from their age.
             </p>
-            <a
-              href="#vaccine-calculator"
+            <Link
+              to="/services/vaccination#vaccine-calculator"
               className={`mt-4 inline-flex min-h-11 items-center gap-1.5 self-start text-xs font-extrabold uppercase tracking-wider text-amber-300 hover:text-amber-200 ${focusRingLight}`}
             >
               Try the calculator <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            </a>
+            </Link>
           </div>
         </div>
         <div className="mt-10 text-center">
@@ -864,17 +912,17 @@ const MICRO_CARDS = [
 
 export function MicrobiologyExpertise() {
   return (
-    <section id="microbiology" className="bg-[#0F2C59] py-16 sm:py-20" aria-labelledby="microbiology-heading">
+    <section id="microbiology" className="scroll-mt-24 overflow-x-clip bg-gradient-to-b from-[#0F2C59] to-[#0b2145] py-16 sm:py-20" aria-labelledby="microbiology-heading">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           light
           eyebrow="Microbiology & Diagnostics"
           title="Microbiology Expertise at"
           highlight="Faizi Pets"
-          description="PhD microbiology-led diagnostics, drug-resistance-aware treatment, and proper deworming — the science behind every Faizi Pets Health Clinic treatment plan in Bahria Town, Rawalpindi."
+          description="Most clinics treat what they can see. We start by finding what is causing it — laboratory diagnostics, microbiology testing and, when needed, soft tissue surgery, all under one roof in Bahria Town."
         />
-        <figure className="mx-auto mt-10 max-w-2xl overflow-hidden rounded-3xl border border-sky-800">
-          <img src={consultationRoom} alt="Consultation room at Faizi Pets Health Clinic, Bahria Town Rawalpindi — microbiology-led diagnosis and deworming guidance" width={657} height={493} loading="lazy" className="h-56 w-full object-cover sm:h-72" />
+        <figure className="mx-auto mt-10 max-w-3xl overflow-hidden rounded-3xl border border-sky-800 shadow-2xl">
+          <img src="/images/webp/microbiology.webp" alt="Microbiology and laboratory diagnostics at Faizi Pets Health Clinic, Bahria Town Rawalpindi" width={800} height={600} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover sm:aspect-[16/9]" />
         </figure>
         <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {MICRO_CARDS.map((card) => (
@@ -886,6 +934,12 @@ export function MicrobiologyExpertise() {
           ))}
         </div>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <Link
+            to="/services/treatment-consultation"
+            className={`inline-flex min-h-11 items-center gap-2 rounded-full border border-sky-300/40 bg-white/10 px-5 py-2.5 text-sm font-black text-white transition-all hover:bg-white/20 ${focusRingLight}`}
+          >
+            Diagnostics, surgery &amp; treatment <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
           <Link
             to="/services/deworming"
             className={`inline-flex min-h-11 items-center gap-2 rounded-full bg-amber-400 px-5 py-2.5 text-sm font-black text-slate-900 transition-all hover:bg-amber-300 ${focusRingLight}`}
@@ -900,6 +954,198 @@ export function MicrobiologyExpertise() {
           >
             <MessageSquare className="h-4 w-4" aria-hidden="true" /> Ask on WhatsApp
           </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Pricing teaser (homepage): short version, full detail behind the   */
+/* booking page / a call. No numeric prices are invented.             */
+/* ------------------------------------------------------------------ */
+
+export function PricingTeaser() {
+  const points = [
+    {
+      icon: Wallet,
+      title: 'You hear the cost first',
+      text: 'We examine your pet, explain what is needed, and confirm the price before treatment starts. No surprise bill at the counter.',
+    },
+    {
+      icon: ClipboardCheck,
+      title: 'Quoted for your pet, not a chart',
+      text: 'A kitten vaccination and a large dog surgery are very different jobs, so every quote follows the examination and diagnosis.',
+    },
+    {
+      icon: MessageSquare,
+      title: 'Ask before you come',
+      text: `Call or WhatsApp ${CLINIC_INFO.phone} with a photo or a description and we will give you an honest estimate.`,
+    },
+  ];
+  return (
+    <section id="pricing" aria-labelledby="pricing-teaser-heading" className="scroll-mt-24 overflow-x-clip bg-[#F8FAFC] py-14 sm:py-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div id="pricing-teaser-heading">
+          <SectionHeading
+            eyebrow="Pricing"
+            title="Honest prices,"
+            highlight="explained upfront"
+            description="Owners tell us our charges are reasonable. We would rather you hear the number from us first than guess at it."
+          />
+        </div>
+        <div className="scrollbar-none -mx-4 mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0">
+          {points.map((point) => (
+            <article key={point.title} className="flex w-[80%] max-w-xs shrink-0 snap-start flex-col rounded-3xl border border-slate-100 bg-white p-6 shadow-sm transition hover:shadow-xl sm:w-auto sm:max-w-none sm:shrink">
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#0F2C59] text-amber-300">
+                <point.icon className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <h3 className="mt-4 break-words text-base font-black text-slate-900 font-outfit">{point.title}</h3>
+              <p className="mt-1.5 flex-1 break-words text-sm leading-relaxed text-slate-600">{point.text}</p>
+            </article>
+          ))}
+        </div>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Link
+            to="/book-appointment"
+            className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#92140C] px-6 py-3 text-sm font-extrabold text-white shadow-lg transition hover:bg-[#7a100a] active:scale-95 ${focusRing}`}
+          >
+            <CalendarCheck className="h-4 w-4 shrink-0" aria-hidden="true" /> Book a visit
+          </Link>
+          <a
+            href={whatsappHref('Hello Faizi Pets Health Clinic, could you please give me an estimate for my pet?')}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-sm font-extrabold text-white shadow-lg transition hover:bg-emerald-500 active:scale-95 ${focusRing}`}
+          >
+            <MessageSquare className="h-4 w-4 shrink-0" aria-hidden="true" /> WhatsApp for an estimate
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Visit + service area, merged (homepage). The separate VisitCards   */
+/* and ServiceArea exports above remain for the inner pages.          */
+/* ------------------------------------------------------------------ */
+
+export function VisitAndServiceArea() {
+  const rows = [
+    {
+      icon: MapPin,
+      label: 'Clinic address',
+      value: CLINIC_INFO.fullAddress,
+    },
+    {
+      icon: Clock,
+      label: 'Opening hours',
+      value: 'Open 24 hours a day, 7 days a week — including late-night emergencies.',
+    },
+    {
+      icon: Phone,
+      label: 'Call or WhatsApp',
+      value: `${CLINIC_INFO.phoneFormatted} — the same number works for both.`,
+    },
+    {
+      icon: Mail,
+      label: 'Email',
+      value: CLINIC_INFO.email,
+    },
+  ];
+  return (
+    <section id="visit-us" aria-labelledby="visit-merged-heading" className="scroll-mt-24 overflow-x-clip bg-[#F8FAFC] py-16 sm:py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div id="visit-merged-heading">
+          <SectionHeading
+            eyebrow="Visit us"
+            title="Find us in"
+            highlight="Bahria Town Phase 8"
+            description="Opposite Dominion Mall on Commercial Dr. Walk in any time, or book ahead if you prefer a set time."
+          />
+        </div>
+
+        <div className="mt-12 grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
+          {/* Contact details + social */}
+          <div className="min-w-0 space-y-4">
+            {rows.map((row) => (
+              <div key={row.label} className="flex min-w-0 items-start gap-4 rounded-3xl border border-slate-100 bg-white p-5 shadow-sm sm:p-6">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-red-50 text-[#92140C]">
+                  <row.icon className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-xs font-extrabold uppercase tracking-widest text-slate-400">{row.label}</span>
+                  <span className="mt-1 block break-words text-sm font-semibold leading-relaxed text-slate-800">{row.value}</span>
+                </span>
+              </div>
+            ))}
+            <div className="rounded-3xl border border-slate-100 bg-white p-5 shadow-sm sm:p-6">
+              <h3 className="break-words text-sm font-black text-slate-900 font-outfit">Follow the clinic</h3>
+              <p className="mb-3 mt-1 break-words text-sm text-slate-600">Clinic updates, pet care posts and a quick way to message us.</p>
+              <SocialButtons />
+            </div>
+            <div id="service-area" className="scroll-mt-24 rounded-3xl border border-slate-100 bg-white p-5 shadow-sm sm:p-6">
+              <h3 className="break-words text-xs font-extrabold uppercase tracking-widest text-slate-400">
+                Areas our visitors come from
+              </h3>
+              <ul className="mt-3 flex flex-wrap gap-2.5">
+                {SERVICE_AREAS.map((area) => (
+                  <li key={area} className="inline-flex min-w-0 items-center gap-1.5 rounded-full border border-slate-200 bg-[#F8FAFC] px-4 py-2 text-sm font-bold text-slate-700">
+                    <MapPin className="h-3.5 w-3.5 shrink-0 text-[#92140C]" aria-hidden="true" />
+                    <span className="break-words">{area}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 break-words text-sm leading-relaxed text-slate-600">
+                Travelling with your pet is hard work sometimes. If getting here is the problem, ask about our{' '}
+                <Link to="/services/home-farm-visits" className={`font-bold text-[#92140C] hover:underline ${focusRing}`}>
+                  home &amp; farm visits
+                </Link>{' '}
+                and we will come to you.
+              </p>
+            </div>
+          </div>
+
+          {/* Map */}
+          <div className="min-w-0 rounded-3xl border border-slate-100 bg-white p-4 shadow-xl sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-1 pb-3">
+              <span className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-slate-900">
+                <Navigation className="h-4 w-4 text-[#92140C]" aria-hidden="true" /> Google Maps location
+              </span>
+              <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-800">
+                Bahria Safari Valley, Phase 8
+              </span>
+            </div>
+            <div className="h-80 w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 sm:h-[26rem]">
+              <iframe
+                title="Faizi Pets Health Clinic location map, Bahria Town Phase 8 Rawalpindi"
+                src={CLINIC_INFO.googleMapsEmbedUrl}
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+            <div className="flex flex-wrap gap-3 px-1 pt-4">
+              <a
+                href={CLINIC_INFO.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#92140C] px-5 py-3 text-sm font-extrabold text-white shadow-lg transition hover:bg-[#7a100a] active:scale-95 ${focusRing}`}
+              >
+                <Navigation className="h-4 w-4 shrink-0" aria-hidden="true" /> Get directions
+              </a>
+              <Link
+                to="/contact"
+                className={`inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-extrabold text-slate-800 shadow-sm transition hover:border-red-200 hover:text-[#92140C] active:scale-95 ${focusRing}`}
+              >
+                Full contact page <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
     </section>

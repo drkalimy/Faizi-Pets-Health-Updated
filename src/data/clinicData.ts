@@ -28,7 +28,7 @@ export const DOCTOR_INFO: DoctorInfo = {
   id: 1,
   name: "Dr. Kalimullah Khan",
   title: "Veterinary Microbiologist & Clinic Director",
-  image: "/doctor.jpeg",
+  image: "/images/webp/doctor-hero.webp",
   degrees: [
     {
       abbr: "DVM",
@@ -73,7 +73,7 @@ export const DOCTORS_INFO: DoctorInfo[] = [
     id: 2,
     name: "Dr. Zabaat Faizi",
     title: "Veterinary Doctor & Clinic Director",
-    image: "/images/doctor/doctor2.jpg",
+    image: "/images/webp/doctor2.webp",
     bookingCtaLabel: "BOOK CONSULTATION",
     degrees: [
       { abbr: "DVM", full: "Doctor of Veterinary Medicine", institution: "University of Poonch Rawalakot, AJK" },
