@@ -23,6 +23,7 @@ import {
   ClipboardCheck,
 } from 'lucide-react';
 import { CLINIC_INFO } from '../data/clinicData';
+import consultationRoom from '../assets/gallery/consultation-room.jpg';
 
 /**
  * Branded Faizi Pets sections (competitor-benchmarked: why-choose, how a
@@ -179,6 +180,9 @@ export function WhyChooseFaizi({ compact = false }: { compact?: boolean }) {
             description="A 24/7 veterinary clinic in Bahria Town Rawalpindi for dogs, cats, birds, rabbits and exotic pets — with farm-animal consultation when required."
           />
         </div>
+        <figure className="mx-auto mt-10 max-w-2xl overflow-hidden rounded-3xl border border-slate-100 shadow-sm">
+          <img src="/images/doctor/doctor2.jpg" alt="Veterinary doctor at Faizi Pets Health Clinic, 24/7 vet in Bahria Town Rawalpindi" width={1024} height={819} loading="lazy" className="h-56 w-full object-cover object-top sm:h-72" />
+        </figure>
         <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {WHY_CARDS.map((card) => (
             <article
@@ -869,6 +873,9 @@ export function MicrobiologyExpertise() {
           highlight="Faizi Pets"
           description="PhD microbiology-led diagnostics, drug-resistance-aware treatment, and proper deworming — the science behind every Faizi Pets Health Clinic treatment plan in Bahria Town, Rawalpindi."
         />
+        <figure className="mx-auto mt-10 max-w-2xl overflow-hidden rounded-3xl border border-sky-800">
+          <img src={consultationRoom} alt="Consultation room at Faizi Pets Health Clinic, Bahria Town Rawalpindi — microbiology-led diagnosis and deworming guidance" width={657} height={493} loading="lazy" className="h-56 w-full object-cover sm:h-72" />
+        </figure>
         <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {MICRO_CARDS.map((card) => (
             <article key={card.title} className="min-w-0 rounded-3xl border border-sky-800 bg-[#123465] p-6">
