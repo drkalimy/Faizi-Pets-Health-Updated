@@ -49,7 +49,7 @@ export const SERVICES: ServiceSeo[] = [
   {
     id: 'treatment-consultation',
     title: 'Treatment & Consultation',
-    seoTitle: 'Veterinary Consultation & Pet Treatment Rawalpindi | Faizi Pets Clinic',
+    seoTitle: 'Veterinary Consultation & Pet Treatment Rawalpindi | Faizi Pets Health Clinic',
     seoDescription:
       'Veterinary consultation and pet treatment in Bahria Town Phase 8, Rawalpindi, led by Dr. Kalimullah Khan (PhD Microbiology). Laboratory diagnostics, soft tissue surgery and treatment plans for dogs, cats, birds and exotic pets — open 24/7.',
     shortDesc:
@@ -309,7 +309,7 @@ export function injectSeo(shell: string, meta: SeoMeta): string {
     // crawlable content stays in the HTML, visually hidden when JS is on.
     const loading =
       '<div id="app-loading" aria-hidden="true">' +
-      '<img src="/logo.svg" alt="" width="72" height="72" />' +
+      '<img src="/logo.webp" alt="" width="72" height="72" />' +
       '<span>Faizi Pets Health Clinic</span>' +
       '<span class="app-loading-bar"></span></div>';
     const fallback = `<div id="root">${loading}<div id="seo-content">${meta.bodyHtml}</div></div>`;

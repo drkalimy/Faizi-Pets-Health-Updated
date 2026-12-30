@@ -88,11 +88,11 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
         </div>
 
         {/* Services Grid */}
-        <div className="scrollbar-none -mx-4 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 lg:gap-6">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {CLINIC_SERVICES.map((service) => (
             <div
               key={service.id}
-              className="group relative flex w-[85%] max-w-sm shrink-0 snap-start flex-col justify-between overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm transition-all duration-300 hover:border-sky-200 hover:shadow-2xl sm:w-auto sm:max-w-none sm:shrink"
+              className="group relative flex w-full flex-col justify-between overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm transition-all duration-300 hover:border-sky-200 hover:shadow-2xl "
             >
               <div>
                 {/* Card photo */}

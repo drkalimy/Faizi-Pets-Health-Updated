@@ -2,8 +2,8 @@ import { ServiceItem, DoctorInfo, FAQItem, Testimonial } from '../types';
 
 export const CLINIC_INFO = {
   name: "Faizi Pets Health Clinic",
-  shortName: "Faizi Pets Clinic",
-  displayName: "Faizi Pet Health Clinic",
+  shortName: "Faizi Pets Health Clinic",
+  displayName: "Faizi Pets Health Clinic",
   tagline: "Veterinary Medicine & Surgery",
   subTagline: "Microbiology-based diagnostic care, vaccinations, surgery, and pet wellness in Bahria Town Rawalpindi.",
   address: "Commercial Dr, Bahria Safari Valley, Phase 8 Bahria Town, Rawalpindi",
@@ -129,7 +129,7 @@ export const CLINIC_SERVICES: ServiceItem[] = [
       "Puppy, kitten & senior pet care"
     ],
     recommendedFrequency: "Bi-annually or as recommended by the veterinarian",
-    seoTitle: "Veterinary Consultation & Pet Treatment Rawalpindi | Faizi Pets Clinic",
+    seoTitle: "Veterinary Consultation & Pet Treatment Rawalpindi | Faizi Pets Health Clinic",
     seoDescription: "Veterinary consultation and pet treatment in Bahria Town Phase 8, Rawalpindi, led by Dr. Kalimullah Khan (PhD Microbiology). Laboratory diagnostics, soft tissue surgery and treatment plans for dogs, cats, birds and exotic pets — open 24/7.",
     keywords: ["veterinary consultation rawalpindi", "pet treatment bahria town", "dr faizi pet consultation", "dog doctor rawalpindi", "cat treatment bahria town"],
     category: "Veterinary Clinical Services"

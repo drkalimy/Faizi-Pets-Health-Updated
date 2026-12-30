@@ -11,7 +11,7 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = () => {
   return (
-    <footer className="bg-[#0F2C59] text-white pt-16 pb-24 lg:pb-12 border-t-4 border-[#92140C] relative">
+    <footer className="bg-[#0F2C59] text-white pt-16 pb-[calc(7rem+env(safe-area-inset-bottom))] lg:pb-24 border-t-4 border-[#92140C] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
         {/* Top Grid */}

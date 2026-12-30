@@ -18,8 +18,8 @@ export const GallerySection: React.FC<{ teaser?: boolean }> = ({ teaser = false 
             <Camera className="w-3.5 h-3.5" />
             Inside the clinic
           </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 font-outfit tracking-tight">
-            Inside <span className="text-[#92140C]">Dr. Faizi Pets Health Clinic</span>
+          <h2 className="px-1 text-[26px] leading-tight break-words sm:text-4xl md:text-5xl font-black text-slate-900 font-outfit tracking-tight">
+            Inside <span className="text-[#92140C]">Faizi Pets Health Clinic</span>
           </h2>
           <p className="text-slate-600 text-base sm:text-lg">
             A quick look around — consultation rooms, the lab, and the pets who pass through our doors.
@@ -39,14 +39,14 @@ export const GallerySection: React.FC<{ teaser?: boolean }> = ({ teaser = false 
           </div>
         ) : (
           /* Images Grid — responsive 2 / 3 / 4 columns */
-          <div className={teaser ? "scrollbar-none -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4" : "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5"}>
+          <div className={teaser ? "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4" : "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5"}>
             {visibleImages.map((img) => (
               <button
                 type="button"
                 key={img.id}
                 onClick={() => setActiveImage(img)}
                 aria-label={`Expand photo: ${img.title}`}
-                className={`group relative overflow-hidden rounded-3xl border border-slate-200 bg-slate-100 text-left shadow-sm transition-all duration-300 hover:shadow-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92140C] ${teaser ? 'w-[78%] max-w-xs shrink-0 snap-start sm:w-auto sm:max-w-none sm:shrink' : ''}`}
+                className={`group relative overflow-hidden rounded-3xl border border-slate-200 bg-slate-100 text-left shadow-sm transition-all duration-300 hover:shadow-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92140C]`}
               >
                 {/* Fixed aspect ratio prevents layout shift while images load */}
                 <div className="aspect-4/3 overflow-hidden">
@@ -117,7 +117,7 @@ export const GallerySection: React.FC<{ teaser?: boolean }> = ({ teaser = false 
                   {activeImage.category && (
                     <span className="text-xs font-bold text-[#92140C] uppercase tracking-wider">{activeImage.category}</span>
                   )}
-                  <span className="text-xs text-slate-400 font-medium">Dr. Faizi Pets Official Media</span>
+                  <span className="text-xs text-slate-400 font-medium">Faizi Pets Health Clinic — official media</span>
                 </div>
                 <h3 className="text-xl font-black text-slate-900 font-outfit">{activeImage.title}</h3>
                 {activeImage.caption && (

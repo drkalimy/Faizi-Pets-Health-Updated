@@ -27,7 +27,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300 uppercase tracking-wider">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                OPEN 24/7 ALL DAYS
+                OPEN DAY &amp; NIGHT
               </span>
             </div>
 
@@ -39,7 +39,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
 
             {/* Description */}
             <p className="text-slate-700 text-base sm:text-lg leading-relaxed max-w-2xl font-sans">
-              We are <strong className="text-slate-900">{CLINIC_INFO.displayName}</strong> in Bahria Town Phase 8, Rawalpindi — open day and night for consultations, surgery, vaccination, deworming, grooming and boarding. Care is led by veterinary microbiologist <strong className="text-slate-900">{DOCTOR_INFO.name}</strong> ({DOCTOR_INFO.degrees.map(d => d.abbr).join(', ')}), so treatment starts with a proper diagnosis, not a guess.
+              <strong className="text-slate-900">{CLINIC_INFO.displayName}</strong>, Bahria Town Phase 8 — open <strong className="text-slate-900">24/7 for emergencies</strong>, consultations, surgery, vaccination, grooming and boarding. Led by <strong className="text-slate-900">{DOCTOR_INFO.name}</strong> ({DOCTOR_INFO.degrees.map(d => d.abbr).join(', ')}), treatment starts with a proper diagnosis.
             </p>
 
             {/* Feature Bullets */}
@@ -54,7 +54,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
               </div>
               <div className="flex items-center gap-2 bg-white/70 backdrop-blur-xs p-2.5 rounded-xl border border-slate-200/80 shadow-2xs">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Open 24/7 for emergencies</span>
+                <span>Emergency care, day &amp; night</span>
               </div>
               <div className="flex items-center gap-2 bg-white/70 backdrop-blur-xs p-2.5 rounded-xl border border-slate-200/80 shadow-2xs">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
@@ -105,14 +105,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
               
               {/* Doctor Main Presentation Card */}
               <div className="relative bg-white rounded-3xl p-5 shadow-2xl border border-slate-200/90 overflow-hidden">
-                {/* Top Badge Overlay */}
-                <div className="absolute top-4 right-4 bg-amber-500 text-slate-950 font-black text-[10px] tracking-wider uppercase px-3 py-1 rounded-full shadow-sm flex items-center gap-1">
-                  <Sparkles className="w-3 h-3" />
-                  OPEN 24/7
-                </div>
-
                 {/* Doctor Image Showcase */}
                 <div className="relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-200/80 mb-4 group">
+                  <div className="absolute top-3 right-3 z-10 bg-amber-500 text-slate-950 font-black text-[10px] tracking-wider uppercase px-3 py-1.5 rounded-full shadow-md flex items-center gap-1">
+                    <Sparkles className="w-3 h-3" />
+                    EMERGENCY CARE
+                  </div>
                   <img
                     src="/images/webp/doctor-hero.webp"
                     alt="Dr. Kalimullah Khan, PhD Microbiology, at Faizi Pets Health Clinic — 24/7 veterinary clinic in Bahria Town Phase 8, Rawalpindi"
@@ -163,7 +161,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
                 <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-700">
                   <div className="flex items-center gap-2">
                     <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></div>
-                    <span>Clinic status: <strong className="text-emerald-700">Open now — 24/7</strong></span>
+                    <span>Clinic status: <strong className="text-emerald-700">Open now</strong></span>
                   </div>
                   <a href="#doctor" className="inline-flex min-h-11 items-center text-[#92140C] hover:underline text-xs font-bold">Meet our doctors →</a>
                 </div>

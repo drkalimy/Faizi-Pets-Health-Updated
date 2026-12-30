@@ -129,7 +129,7 @@ export default function MediaPage() {
             id="media-alt"
             value={altText}
             onChange={(e) => setAltText(e.target.value)}
-            placeholder="e.g. Veterinarian examining a puppy at Faizi Pets Clinic"
+            placeholder="e.g. Veterinarian examining a puppy at Faizi Pets Health Clinic"
             className={inputCls}
           />
           <p className="mt-1.5 text-xs text-slate-400">

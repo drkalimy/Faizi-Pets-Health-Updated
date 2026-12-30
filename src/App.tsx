@@ -67,14 +67,14 @@ function PublicLayout() {
       if (totalHeight > 0) {
         setScrollProgress((window.scrollY / totalHeight) * 100);
       }
-      setShowScrollTop(window.scrollY > 400);
+      setShowScrollTop(window.scrollY > 800 && window.innerHeight + window.scrollY < document.documentElement.scrollHeight - 240);
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#F8FAFC] text-slate-900 font-sans selection:bg-sky-600 selection:text-white pb-[calc(5.75rem+env(safe-area-inset-bottom))] sm:pb-24 relative">
+    <div className="min-h-screen overflow-x-clip bg-[#F8FAFC] text-slate-900 font-sans selection:bg-sky-600 selection:text-white relative">
       {/* Scroll Progress Bar at Top */}
       <div className="fixed top-0 left-0 right-0 h-1 bg-slate-200/50 z-50 pointer-events-none">
         <div
@@ -92,10 +92,10 @@ function PublicLayout() {
       {showScrollTop && (
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="fixed bottom-24 right-4 sm:right-6 z-40 p-3 rounded-2xl bg-slate-900/90 text-white shadow-xl hover:bg-[#92140C] backdrop-blur-md transition-all duration-300 border border-slate-700/50 hover:scale-110 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          className="fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] right-3 sm:right-6 z-40 p-2 rounded-full bg-slate-900/85 text-white shadow-xl hover:bg-[#92140C] backdrop-blur-md transition-all duration-300 border border-slate-700/50 hover:scale-110 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
           aria-label="Scroll back to top"
         >
-          <ArrowUp className="w-5 h-5" />
+          <ArrowUp className="w-4 h-4" />
         </button>
       )}
 
