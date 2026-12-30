@@ -20,7 +20,9 @@
     "db:seed": "tsx prisma/seed.ts",
     "db:studio": "prisma studio"
   },
-  "prisma": { "seed": "tsx prisma/seed.ts" },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
   "dependencies": {
     "@prisma/client": "^6.19.0",
     "bcryptjs": "^3.0.2",
@@ -58,5 +60,8 @@
     "typescript": "~5.8.2",
     "vite": "^6.2.3",
     "@vitejs/plugin-react": "^5.0.4"
+  },
+  "overrides": {
+    "htmlparser2": "9.1.0"
   }
 }
