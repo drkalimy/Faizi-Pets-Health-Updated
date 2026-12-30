@@ -305,7 +305,14 @@ export function injectSeo(shell: string, meta: SeoMeta): string {
   }
 
   if (meta.bodyHtml) {
-    const fallback = `<div id="root"><div id="seo-content">${meta.bodyHtml}</div></div>`;
+    // Loading state first (styled by the inline FOUC guard in index.html);
+    // crawlable content stays in the HTML, visually hidden when JS is on.
+    const loading =
+      '<div id="app-loading" aria-hidden="true">' +
+      '<img src="/logo.svg" alt="" width="72" height="72" />' +
+      '<span>Faizi Pets Health Clinic</span>' +
+      '<span class="app-loading-bar"></span></div>';
+    const fallback = `<div id="root">${loading}<div id="seo-content">${meta.bodyHtml}</div></div>`;
     if (/<div id="root">[\s\S]*?(?=<noscript>)/i.test(html)) {
       // #root fallback contains nested divs, so replace up to <noscript>.
       html = html.replace(/<div id="root">[\s\S]*?(?=<noscript>)/i, `${fallback}\n    `);
