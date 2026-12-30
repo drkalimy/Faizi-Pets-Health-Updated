@@ -181,7 +181,7 @@ What is implemented:
 
 - Homepage `VeterinaryCare` + `FAQPage` JSON-LD, local geo meta tags,
   canonical, Open Graph/Twitter cards with a real OG image
-  (`/images/og-image.jpg`, 1448×1086).
+  (`/images/doctor/doctor2.jpg`, 1024×819).
 - Crawler-readable semantic fallback content in `index.html` with links to
   the real routes.
 - Dynamic `/sitemap.xml` from the server (static pages + published posts and

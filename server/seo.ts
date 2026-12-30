@@ -266,7 +266,7 @@ function replaceOrInsertMeta(
 
 export function injectSeo(shell: string, meta: SeoMeta): string {
   const canonical = meta.canonicalUrl ? absoluteUrl(meta.canonicalUrl) : absoluteUrl(meta.canonicalPath);
-  const image = meta.image ? absoluteUrl(meta.image) : `${SITE_URL}/images/og-image.jpg`;
+  const image = meta.image ? absoluteUrl(meta.image) : `${SITE_URL}/images/doctor/doctor2.jpg`;
   let html = shell;
 
   html = /<title>[\s\S]*?<\/title>/i.test(html)
