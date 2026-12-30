@@ -5,12 +5,14 @@ import { AppointmentSection } from '../components/AppointmentSection';
 import { ContactSection } from '../components/ContactSection';
 import { DoctorSection } from '../components/DoctorSection';
 import { GallerySection } from '../components/GallerySection';
+import { FaqSection } from '../components/FaqSection';
 import { CLINIC_INFO, CLINIC_SERVICES } from '../data/clinicData';
 import { usePageMeta } from '../lib/seo';
 import { AppointmentCta, PageHero, focusRing } from './shared';
 import {
   EmergencyBand,
   HowVisitWorks,
+  MicrobiologyExpertise,
   PricingTransparency,
   ServiceArea,
   VisitCards,
@@ -74,6 +76,8 @@ export function AboutPage() {
           <AppointmentCta />
         </div>
       </div>
+      <MicrobiologyExpertise />
+      <FaqSection />
     </div>
   );
 }
