@@ -39,7 +39,7 @@ export const Footer: React.FC<FooterProps> = () => {
               <li><Link to="/gallery" className="hover:text-amber-300 transition-colors">Clinic Photo Tour</Link></li>
               <li><Link to="/book-appointment" className="hover:text-amber-300 transition-colors">Book an Appointment</Link></li>
               <li><Link to="/contact" className="hover:text-amber-300 transition-colors">Contact & Location</Link></li>
-              <li><Link to="/#faq" className="hover:text-amber-300 transition-colors">FAQs & Support</Link></li>
+              <li><Link to="/about#faq" className="hover:text-amber-300 transition-colors">FAQs & Support</Link></li>
             </ul>
           </div>
 
