@@ -12,9 +12,11 @@ import { AppointmentSection } from '../components/AppointmentSection';
 import { ContactSection } from '../components/ContactSection';
 import { SeoHead } from '../components/SeoHead';
 import {
+  DiagnosticsAndSurgery,
   EmergencyBand,
   HowVisitWorks,
   PetCareTips,
+  PricingTransparency,
   ServiceArea,
   VisitCards,
   WhyChooseFaizi,
@@ -61,6 +63,7 @@ export default function HomePage() {
         onActiveServiceChange={setActiveServiceForSeo}
         onSelectServiceForBooking={openBookingWithService}
       />
+      <DiagnosticsAndSurgery />
       <HowVisitWorks />
       <DoctorSection onOpenBooking={openBooking} />
       <EmergencyBand />
@@ -70,6 +73,7 @@ export default function HomePage() {
       <PetCareTips />
       <ServiceArea />
       <VisitCards />
+      <PricingTransparency />
       <FaqSection />
       <AppointmentSection preselectedService={preselectedService} />
       <ContactSection />

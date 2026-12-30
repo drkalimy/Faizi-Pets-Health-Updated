@@ -51,12 +51,14 @@ export const SERVICES: ServiceSeo[] = [
     title: 'Treatment & Consultation',
     seoTitle: 'Veterinary Consultation & Pet Treatment Rawalpindi | Faizi Pets Clinic',
     seoDescription:
-      'Veterinary consultation and pet treatment in Bahria Town Phase 8, Rawalpindi, led by Dr. Kalimullah Khan (PhD Microbiology). Diagnostics and treatment plans for dogs, cats, birds and exotic pets — open 24/7.',
+      'Veterinary consultation and pet treatment in Bahria Town Phase 8, Rawalpindi, led by Dr. Kalimullah Khan (PhD Microbiology). Laboratory diagnostics, soft tissue surgery and treatment plans for dogs, cats, birds and exotic pets — open 24/7.',
     shortDesc:
       'Health assessments, diagnostic testing, and medical treatment plans for dogs, cats, birds, and other pets.',
     fullDesc:
-      'Our consultation department provides physical examinations and diagnostic evaluations. With on-site microbiology testing, treatment plans are tailored to target identified pathogens and underlying conditions.',
+      'Our consultation department provides physical examinations, laboratory diagnostics and diagnostic evaluations. With on-site microbiology testing, treatment plans are tailored to target identified pathogens and underlying conditions. Where surgery is needed, soft tissue surgeries are performed at the clinic with post-surgery care and follow-up.',
     features: [
+      'Laboratory diagnostics & pathogen testing',
+      'Soft tissue surgery with post-surgery care',
       'Pathogen testing & targeted treatments',
       'Internal medicine consultations',
       'Vital sign & blood pressure monitoring',
@@ -360,14 +362,32 @@ export function clinicJsonLd() {
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Veterinary Healthcare & Pet Care Services',
-      itemListElement: SERVICES.map((service) => ({
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: service.title,
-          url: `${SITE_URL}/services/${service.id}`,
+      itemListElement: [
+        ...SERVICES.map((service) => ({
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: service.title,
+            url: `${SITE_URL}/services/${service.id}`,
+          },
+        })),
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Laboratory Diagnostics',
+            url: `${SITE_URL}/services/treatment-consultation`,
+          },
         },
-      })),
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Soft Tissue Surgery',
+            url: `${SITE_URL}/services/treatment-consultation`,
+          },
+        },
+      ],
     },
   };
 }

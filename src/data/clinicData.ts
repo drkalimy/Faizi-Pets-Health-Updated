@@ -115,8 +115,10 @@ export const CLINIC_SERVICES: ServiceItem[] = [
     iconName: "Stethoscope",
     badge: "Core Service",
     shortDesc: "Health assessments, diagnostic testing, and medical treatment plans for dogs, cats, birds, and other pets.",
-    fullDesc: "Our consultation department provides physical examinations and diagnostic evaluations. With on-site microbiology testing, treatment plans are tailored to target identified pathogens and underlying conditions.",
+    fullDesc: "Our consultation department provides physical examinations, laboratory diagnostics and diagnostic evaluations. With on-site microbiology testing, treatment plans are tailored to target identified pathogens and underlying conditions. Where surgery is needed, soft tissue surgeries are performed at the clinic with post-surgery care and follow-up.",
     features: [
+      "Laboratory diagnostics & pathogen testing",
+      "Soft tissue surgery with post-surgery care",
       "Pathogen testing & targeted treatments",
       "Internal medicine consultations",
       "Vital sign & blood pressure monitoring",
@@ -125,7 +127,7 @@ export const CLINIC_SERVICES: ServiceItem[] = [
     ],
     recommendedFrequency: "Bi-annually or as recommended by the veterinarian",
     seoTitle: "Veterinary Consultation & Pet Treatment Rawalpindi | Faizi Pets Clinic",
-    seoDescription: "Veterinary consultation and pet treatment in Bahria Town Phase 8, Rawalpindi, led by Dr. Kalimullah Khan (PhD Microbiology). Diagnostics and treatment plans for dogs, cats, birds and exotic pets — open 24/7.",
+    seoDescription: "Veterinary consultation and pet treatment in Bahria Town Phase 8, Rawalpindi, led by Dr. Kalimullah Khan (PhD Microbiology). Laboratory diagnostics, soft tissue surgery and treatment plans for dogs, cats, birds and exotic pets — open 24/7.",
     keywords: ["veterinary consultation rawalpindi", "pet treatment bahria town", "dr faizi pet consultation", "dog doctor rawalpindi", "cat treatment bahria town"],
     category: "Veterinary Clinical Services"
   },

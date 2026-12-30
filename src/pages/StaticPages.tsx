@@ -11,6 +11,7 @@ import { AppointmentCta, PageHero, focusRing } from './shared';
 import {
   EmergencyBand,
   HowVisitWorks,
+  PricingTransparency,
   ServiceArea,
   VisitCards,
   WhyChooseFaizi,
@@ -119,6 +120,7 @@ export function BookAppointmentPage() {
         breadcrumb={[{ label: 'Book Appointment' }]}
       />
       <AppointmentSection preselectedService={service} />
+      <PricingTransparency />
       <HowVisitWorks />
       <VisitCards />
       <EmergencyBand />

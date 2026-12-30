@@ -19,6 +19,8 @@ import {
   Stethoscope,
   Syringe,
   Truck,
+  Wallet,
+  ClipboardCheck,
 } from 'lucide-react';
 import { CLINIC_INFO } from '../data/clinicData';
 
@@ -100,7 +102,7 @@ const WHY_CARDS = [
   {
     icon: FlaskConical,
     title: 'PhD microbiology-led diagnostics',
-    text: 'Led by Dr. Kalimullah Khan (DVM UAF, M.Phil UVAS, PhD Microbiology QAU, 16 years of experience), with Dr. Zabaat Faizi (DVM, MPhil Animal Nutrition).',
+    text: 'Laboratory diagnostics and soft tissue surgery led by Dr. Kalimullah Khan (DVM UAF, M.Phil UVAS, PhD Microbiology QAU, 16 years of experience), with Dr. Zabaat Faizi (DVM, MPhil Animal Nutrition).',
     to: '/services/treatment-consultation',
     linkLabel: 'Treatment & consultation',
   },
@@ -657,6 +659,136 @@ export function BrandCtaBand({ service }: { service?: string }) {
             className={`inline-flex min-h-11 items-center gap-2 rounded-xl border border-sky-300/40 bg-white/10 px-5 py-3 text-sm font-extrabold text-white transition hover:bg-white/20 active:scale-95 ${focusRingLight}`}
           >
             <Phone className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" /> {CLINIC_INFO.phone}
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Laboratory diagnostics & soft tissue surgery                        */
+/* (services stated on the clinic's existing website — no invented    */
+/* procedures beyond laboratory diagnostics / soft tissue surgery)   */
+/* ------------------------------------------------------------------ */
+
+export function DiagnosticsAndSurgery() {
+  const cards = [
+    {
+      icon: FlaskConical,
+      title: 'Laboratory diagnostics',
+      text: 'Laboratory diagnostics and on-site microbiology testing help identify the pathogens and underlying conditions behind your pet\u2019s illness, so treatment targets the real cause — not just the symptoms.',
+    },
+    {
+      icon: HeartPulse,
+      title: 'Soft tissue surgery',
+      text: 'Soft tissue surgeries are performed at the clinic, including spaying surgery, with post-surgery care, medication and follow-up guidance for a safe recovery at home.',
+    },
+  ];
+  return (
+    <section id="diagnostics-and-surgery" aria-labelledby="diagnostics-surgery-heading" className="bg-white py-16 sm:py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div id="diagnostics-surgery-heading">
+          <SectionHeading
+            eyebrow="Diagnostics & surgery"
+            title="Laboratory diagnostics &"
+            highlight="soft tissue surgery"
+            description="Accurate diagnosis first, then the right treatment — the Faizi Pets approach to veterinary medicine and surgery in Bahria Town, Rawalpindi."
+          />
+        </div>
+        <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2">
+          {cards.map((card) => (
+            <article key={card.title} className="flex min-w-0 flex-col rounded-3xl border border-slate-100 bg-[#F8FAFC] p-6 shadow-sm transition hover:shadow-xl sm:p-8">
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0F2C59] text-amber-300">
+                <card.icon className="h-6 w-6" aria-hidden="true" />
+              </span>
+              <h3 className="mt-4 break-words text-xl font-black text-slate-900 font-outfit">{card.title}</h3>
+              <p className="mt-2 flex-1 break-words text-sm leading-relaxed text-slate-600">{card.text}</p>
+              <Link to="/services/treatment-consultation" className={`mt-4 inline-flex min-h-11 items-center gap-1.5 self-start text-xs font-extrabold uppercase tracking-wider text-[#92140C] hover:text-[#7a100a] ${focusRing}`}>
+                Treatment & consultation <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              </Link>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Pricing transparency                                                */
+/* The clinic's existing website lists no numeric prices, so none     */
+/* are invented here: honest/reasonable pricing, exact quote after    */
+/* examination and diagnosis, estimate by call/WhatsApp.              */
+/* ------------------------------------------------------------------ */
+
+export function PricingTransparency({ compact = false }: { compact?: boolean }) {
+  const points = [
+    {
+      icon: Wallet,
+      title: 'Honest, reasonable pricing',
+      text: 'Pet owners consistently describe our charges as reasonable. We explain the cost of care clearly before treatment begins — no surprises afterwards.',
+    },
+    {
+      icon: ClipboardCheck,
+      title: 'Exact quote after examination',
+      text: 'Every pet is different, so the exact cost depends on the examination and diagnosis. Once we know what your pet needs, we confirm the quote with you first.',
+    },
+    {
+      icon: MessageSquare,
+      title: 'Ask for an estimate anytime',
+      text: `Call or WhatsApp ${CLINIC_INFO.phone} and tell us about your pet — we will guide you on the likely cost of the visit, treatment, grooming or boarding.`,
+    },
+  ];
+
+  if (compact) {
+    return (
+      <section aria-label="Faizi Pets pricing — honest, reasonable charges" className="min-w-0">
+        <div className="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm sm:p-8">
+          <h2 className="break-words text-xl font-black text-slate-900 font-outfit sm:text-2xl">
+            Honest, reasonable <span className="text-[#92140C]">pricing</span>
+          </h2>
+          <p className="mt-2 break-words text-sm leading-relaxed text-slate-600">
+            The exact cost is confirmed after examination and diagnosis, before treatment begins. For an estimate,
+            call or WhatsApp{' '}
+            <a href={`tel:${CLINIC_INFO.phoneRaw}`} className={`font-extrabold text-[#0F2C59] hover:text-[#92140C] ${focusRing}`}>
+              {CLINIC_INFO.phone}
+            </a>
+            .
+          </p>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section id="pricing" aria-labelledby="pricing-heading" className="bg-[#F8FAFC] py-16 sm:py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div id="pricing-heading">
+          <SectionHeading
+            eyebrow="Pricing"
+            title="Honest, reasonable"
+            highlight="pricing at Faizi Pets"
+            description="No hidden charges and no guesswork: we examine your pet, explain what is needed, and confirm the cost with you before treatment starts."
+          />
+        </div>
+        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {points.map((point) => (
+            <article key={point.title} className="flex min-w-0 flex-col rounded-3xl border border-slate-100 bg-white p-6 shadow-sm transition hover:shadow-xl sm:p-7">
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0F2C59] text-amber-300">
+                <point.icon className="h-6 w-6" aria-hidden="true" />
+              </span>
+              <h3 className="mt-4 break-words text-lg font-black text-slate-900 font-outfit">{point.title}</h3>
+              <p className="mt-2 flex-1 break-words text-sm leading-relaxed text-slate-600">{point.text}</p>
+            </article>
+          ))}
+        </div>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <a href={`tel:${CLINIC_INFO.phoneRaw}`} className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#92140C] px-5 py-3 text-sm font-extrabold text-white shadow-lg transition hover:bg-[#7a100a] active:scale-95 ${focusRing}`}>
+            <Phone className="h-4 w-4 shrink-0" aria-hidden="true" /> Call {CLINIC_INFO.phone} for an estimate
+          </a>
+          <a href={whatsappHref('Hello Faizi Pets Health Clinic, could you please give me an estimate for my pet?')} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-extrabold text-white shadow-lg transition hover:bg-emerald-500 active:scale-95 ${focusRing}`}>
+            <MessageSquare className="h-4 w-4 shrink-0" aria-hidden="true" /> WhatsApp for an estimate
           </a>
         </div>
       </div>

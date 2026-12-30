@@ -19,7 +19,7 @@ import { CLINIC_INFO, CLINIC_SERVICES } from '../data/clinicData';
 import { injectJsonLd, usePageMeta } from '../lib/seo';
 import { AppointmentCta, Breadcrumb, focusRing } from './shared';
 import NotFoundPage from './NotFoundPage';
-import { WhyChooseFaizi } from '../components/BrandSections';
+import { PricingTransparency, WhyChooseFaizi } from '../components/BrandSections';
 
 const ICONS: Record<string, React.ReactNode> = {
   Stethoscope: <Stethoscope className="h-8 w-8 text-[#92140C]" />,
@@ -230,8 +230,9 @@ export default function ServicePage() {
           </aside>
         </div>
 
-        <div className="mt-14">
+        <div className="mt-14 space-y-6">
           <WhyChooseFaizi compact />
+          <PricingTransparency compact />
         </div>
 
         {/* Related services */}
