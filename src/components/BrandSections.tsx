@@ -741,6 +741,17 @@ export function PricingTransparency({ compact = false }: { compact?: boolean }) 
     },
   ];
 
+  const pricedServices = [
+    { name: 'Consultation & treatment', note: 'Exact quote after examination and diagnosis', to: '/services/treatment-consultation' },
+    { name: 'Laboratory diagnostics', note: 'Quoted with your pet\u2019s treatment plan', to: '/services/treatment-consultation' },
+    { name: 'Soft tissue surgery', note: 'Quoted after examination, before surgery', to: '/services/treatment-consultation' },
+    { name: 'Vaccination & immunization', note: 'Ask for the current vaccine quote on call', to: '/services/vaccination' },
+    { name: 'Deworming & parasite control', note: 'Weight-based quote on call or WhatsApp', to: '/services/deworming' },
+    { name: 'Grooming & hygiene', note: 'Quoted by pet size, coat and service', to: '/services/grooming' },
+    { name: 'Pet boarding (per night)', note: 'Charged per night — ask for the nightly rate', to: '/services/boarding' },
+    { name: 'Home & farm visits', note: 'Quoted by location and care needed', to: '/services/home-farm-visits' },
+  ];
+
   if (compact) {
     return (
       <section aria-label="Faizi Pets pricing — honest, reasonable charges" className="min-w-0">
@@ -754,7 +765,8 @@ export function PricingTransparency({ compact = false }: { compact?: boolean }) 
             <a href={`tel:${CLINIC_INFO.phoneRaw}`} className={`font-extrabold text-[#0F2C59] hover:text-[#92140C] ${focusRing}`}>
               {CLINIC_INFO.phone}
             </a>
-            .
+            . Consultation, laboratory diagnostics, soft tissue surgery, vaccination, deworming, grooming and pet
+            boarding (charged per night) are all quoted honestly before care begins.
           </p>
         </div>
       </section>
@@ -782,6 +794,28 @@ export function PricingTransparency({ compact = false }: { compact?: boolean }) 
               <p className="mt-2 flex-1 break-words text-sm leading-relaxed text-slate-600">{point.text}</p>
             </article>
           ))}
+        </div>
+        <div className="mt-10 rounded-3xl border border-slate-100 bg-white p-6 shadow-sm sm:p-8">
+          <h3 className="break-words text-xl font-black text-slate-900 font-outfit">
+            Services priced by <span className="text-[#92140C]">honest quote</span>
+          </h3>
+          <p className="mt-2 break-words text-sm leading-relaxed text-slate-600">
+            Every service below is quoted exactly after examination — or on call/WhatsApp before your visit. Boarding
+            is charged per night; ask us for the current nightly rate for your pet.
+          </p>
+          <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {pricedServices.map((service) => (
+              <li key={service.name} className="min-w-0 rounded-2xl bg-[#F8FAFC] p-4">
+                <Link to={service.to} className={`block break-words text-sm font-extrabold text-slate-900 hover:text-[#92140C] ${focusRing}`}>
+                  {service.name}
+                </Link>
+                <span className="mt-1 block break-words text-xs leading-relaxed text-slate-600">{service.note}</span>
+                <span className="mt-2 block text-xs font-extrabold uppercase tracking-wider text-[#92140C]">
+                  Price on call / WhatsApp
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <a href={`tel:${CLINIC_INFO.phoneRaw}`} className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#92140C] px-5 py-3 text-sm font-extrabold text-white shadow-lg transition hover:bg-[#7a100a] active:scale-95 ${focusRing}`}>
