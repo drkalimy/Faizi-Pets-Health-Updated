@@ -48,7 +48,9 @@ export const GallerySection: React.FC = () => {
                 <div className="aspect-4/3 overflow-hidden">
                   <img
                     src={img.url}
-                    alt={img.title}
+                    alt={`${img.title} at Faizi Pets Health Clinic, Bahria Town Phase 8 Rawalpindi`}
+                    width={800}
+                    height={600}
                     loading="lazy"
                     decoding="async"
                     referrerPolicy="no-referrer"
@@ -86,7 +88,10 @@ export const GallerySection: React.FC = () => {
               <div className="max-h-[70vh] bg-slate-900 flex items-center justify-center overflow-hidden">
                 <img
                   src={activeImage.url}
-                  alt={activeImage.title}
+                  alt={`${activeImage.title} at Faizi Pets Health Clinic, Bahria Town Phase 8 Rawalpindi`}
+                  width={1200}
+                  height={900}
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="w-full max-h-[70vh] object-contain"
                 />

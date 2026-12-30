@@ -24,7 +24,7 @@ export const DoctorCard: React.FC<DoctorCardProps> = ({ doctor, onOpenBooking })
           {hasImage ? (
             <img
               src={doctor.image}
-              alt={`${doctor.name} - ${doctor.title}`}
+              alt={`${doctor.name}, ${doctor.title} at Faizi Pets Health Clinic, Bahria Town Rawalpindi`}
               width={640}
               height={480}
               loading="lazy"

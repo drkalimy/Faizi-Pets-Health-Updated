@@ -11,6 +11,14 @@ import { FaqSection } from '../components/FaqSection';
 import { AppointmentSection } from '../components/AppointmentSection';
 import { ContactSection } from '../components/ContactSection';
 import { SeoHead } from '../components/SeoHead';
+import {
+  EmergencyBand,
+  HowVisitWorks,
+  PetCareTips,
+  ServiceArea,
+  VisitCards,
+  WhyChooseFaizi,
+} from '../components/BrandSections';
 import { CLINIC_INFO } from '../data/clinicData';
 import { ServiceItem } from '../types';
 import { usePageMeta } from '../lib/seo';
@@ -22,8 +30,9 @@ export default function HomePage() {
   const [activeServiceForSeo, setActiveServiceForSeo] = useState<ServiceItem | null>(null);
 
   usePageMeta({
-    title: `${CLINIC_INFO.name} | 24/7 Veterinary Hospital in Bahria Town Rawalpindi`,
-    description: CLINIC_INFO.subTagline,
+    title: '24/7 Vet in Bahria Town Rawalpindi | Faizi Pets Health Clinic',
+    description:
+      'Faizi Pets Health Clinic is a 24/7 vet clinic in Bahria Safari Valley, Phase 8 Bahria Town, Rawalpindi — emergency care, cold-chain vaccination, grooming, boarding and home & farm visits. Call 0339-7111786.',
     path: '/',
   });
 
@@ -43,6 +52,7 @@ export default function HomePage() {
     <>
       <SeoHead activeService={activeServiceForSeo} />
       <Hero onOpenBooking={openBooking} />
+      <WhyChooseFaizi />
       <div className="py-10 sm:py-12">
         <HomeFarmStrip onOpenBooking={openBooking} />
       </div>
@@ -51,10 +61,15 @@ export default function HomePage() {
         onActiveServiceChange={setActiveServiceForSeo}
         onSelectServiceForBooking={openBookingWithService}
       />
+      <HowVisitWorks />
       <DoctorSection onOpenBooking={openBooking} />
+      <EmergencyBand />
       <VaccineCalculator />
       <GallerySection />
       <TestimonialsSection />
+      <PetCareTips />
+      <ServiceArea />
+      <VisitCards />
       <FaqSection />
       <AppointmentSection preselectedService={preselectedService} />
       <ContactSection />

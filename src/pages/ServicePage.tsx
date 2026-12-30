@@ -19,6 +19,7 @@ import { CLINIC_INFO, CLINIC_SERVICES } from '../data/clinicData';
 import { injectJsonLd, usePageMeta } from '../lib/seo';
 import { AppointmentCta, Breadcrumb, focusRing } from './shared';
 import NotFoundPage from './NotFoundPage';
+import { WhyChooseFaizi } from '../components/BrandSections';
 
 const ICONS: Record<string, React.ReactNode> = {
   Stethoscope: <Stethoscope className="h-8 w-8 text-[#92140C]" />,
@@ -36,7 +37,9 @@ export default function ServicePage() {
 
   usePageMeta({
     title: service?.seoTitle || (service ? `${service.title} | ${CLINIC_INFO.name}` : 'Service not found'),
-    description: service?.seoDescription || service?.shortDesc,
+    description: service
+      ? `${service.seoDescription || service.shortDesc} Open 24/7 in Bahria Town Phase 8, Rawalpindi — call ${CLINIC_INFO.phone}.`
+      : undefined,
     path: service ? `/services/${service.id}` : undefined,
   });
 
@@ -52,9 +55,31 @@ export default function ServicePage() {
         '@type': 'VeterinaryCare',
         name: CLINIC_INFO.name,
         telephone: CLINIC_INFO.phoneRaw,
-        address: CLINIC_INFO.fullAddress,
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: 'Commercial Dr, Bahria Safari Valley, Phase 8 Bahria Town',
+          addressLocality: 'Rawalpindi',
+          addressRegion: 'Punjab',
+          postalCode: CLINIC_INFO.postalCode,
+          addressCountry: 'PK',
+        },
+        openingHoursSpecification: {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+          opens: '00:00',
+          closes: '23:59',
+        },
+        sameAs: [
+          CLINIC_INFO.socialLinks.facebook,
+          CLINIC_INFO.socialLinks.instagram,
+          CLINIC_INFO.socialLinks.whatsapp,
+        ],
       },
-      areaServed: 'Bahria Town Phase 8, Rawalpindi',
+      areaServed: [
+        { '@type': 'Place', name: 'Bahria Town Rawalpindi' },
+        { '@type': 'City', name: 'Rawalpindi' },
+        { '@type': 'City', name: 'Islamabad' },
+      ],
       url: `${window.location.origin}/services/${service.id}`,
     });
   }, [service]);
@@ -203,6 +228,10 @@ export default function ServicePage() {
               </ul>
             </nav>
           </aside>
+        </div>
+
+        <div className="mt-14">
+          <WhyChooseFaizi compact />
         </div>
 
         {/* Related services */}

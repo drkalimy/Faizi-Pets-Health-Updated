@@ -104,7 +104,7 @@ export const CLINIC_SERVICES: ServiceItem[] = [
     ],
     recommendedFrequency: "As required by your pet's health needs",
     seoTitle: "Home & Farm Veterinary Visits Rawalpindi | Faizi Pets Health Clinic",
-    seoDescription: "Professional veterinary consultations, treatment, and vaccination at your home or farm in Bahria Town Phase 8 Rawalpindi.",
+    seoDescription: "Home and farm veterinary visits in Bahria Town and Rawalpindi: on-location consultation, diagnosis, treatment and vaccination for pets and farm animals from Faizi Pets Health Clinic, open 24/7. Call 0339-7111786.",
     keywords: ["home visit vet rawalpindi", "farm vet bahria town", "mobile veterinary service rawalpindi", "livestock treatment bahria town"],
     category: "Mobile Veterinary Services"
   },
@@ -125,7 +125,7 @@ export const CLINIC_SERVICES: ServiceItem[] = [
     ],
     recommendedFrequency: "Bi-annually or as recommended by the veterinarian",
     seoTitle: "Veterinary Consultation & Pet Treatment Rawalpindi | Faizi Pets Clinic",
-    seoDescription: "Veterinary consultations and diagnostic testing in Bahria Town Phase 8 Rawalpindi led by Dr. Kalimullah Khan.",
+    seoDescription: "Veterinary consultation and pet treatment in Bahria Town Phase 8, Rawalpindi, led by Dr. Kalimullah Khan (PhD Microbiology). Diagnostics and treatment plans for dogs, cats, birds and exotic pets — open 24/7.",
     keywords: ["veterinary consultation rawalpindi", "pet treatment bahria town", "dr faizi pet consultation", "dog doctor rawalpindi", "cat treatment bahria town"],
     category: "Veterinary Clinical Services"
   },
@@ -146,7 +146,7 @@ export const CLINIC_SERVICES: ServiceItem[] = [
     ],
     recommendedFrequency: "Annual booster or initial puppy/kitten series",
     seoTitle: "Pet Vaccination & Immunization Rawalpindi | Faizi Pets",
-    seoDescription: "Core pet vaccines and rabies immunization with continuous cold-chain storage in Bahria Town Phase 8 Rawalpindi.",
+    seoDescription: "Dog and cat vaccination in Bahria Town, Rawalpindi with strict 2°C–8°C cold-chain storage: core 7-in-1, Tricat 3-in-1 and rabies vaccines at Faizi Pets Health Clinic, open 24/7. Call 0339-7111786.",
     keywords: ["pet vaccination rawalpindi", "dog rabies vaccine bahria town", "cat tricat vaccine rawalpindi", "pet passport bahria town"],
     category: "Preventive Care & Immunization"
   },
@@ -166,7 +166,7 @@ export const CLINIC_SERVICES: ServiceItem[] = [
     ],
     recommendedFrequency: "Every 3 months for adult dogs and cats",
     seoTitle: "Pet Deworming & Tick Flea Treatment Rawalpindi | Faizi Pets",
-    seoDescription: "Weight-calibrated deworming and topical parasite prevention for dogs and cats in Bahria Town Rawalpindi.",
+    seoDescription: "Pet deworming and flea and tick treatment in Bahria Town, Rawalpindi: weight-calibrated deworming, parasite prevention and ear mite care for dogs and cats at Faizi Pets Health Clinic, open 24/7.",
     keywords: ["dog deworming rawalpindi", "cat flea treatment bahria town", "pet tick prevention rawalpindi"],
     category: "Parasite Control & Wellness"
   },
@@ -186,7 +186,7 @@ export const CLINIC_SERVICES: ServiceItem[] = [
     ],
     recommendedFrequency: "Every 3 to 6 weeks depending on coat type",
     seoTitle: "Pet Grooming & Medicated Baths Rawalpindi | Faizi Pets",
-    seoDescription: "Professional dog and cat grooming, haircuts, medicated baths, and nail trimming in Bahria Town Phase 8 Rawalpindi.",
+    seoDescription: "Dog and cat grooming in Bahria Town Phase 8, Rawalpindi: breed haircuts, medicated and hypoallergenic baths, nail trimming and ear hygiene at Faizi Pets Health Clinic. Book on WhatsApp 0339-7111786.",
     keywords: ["dog grooming bahria town", "cat grooming rawalpindi", "pet bath rawalpindi", "dog haircut bahria town"],
     category: "Grooming & Hygiene"
   },
@@ -207,7 +207,7 @@ export const CLINIC_SERVICES: ServiceItem[] = [
     ],
     recommendedFrequency: "Short-term & extended stay available",
     seoTitle: "24/7 Pet Boarding & Lodging Rawalpindi | Faizi Pets",
-    seoDescription: "Clean, climate-controlled pet boarding with 24/7 veterinary monitoring in Bahria Town Phase 8 Rawalpindi.",
+    seoDescription: "Pet boarding in Bahria Town Phase 8, Rawalpindi: clean, climate-controlled lodging with daily exercise, custom feeding and 24/7 veterinary supervision at Faizi Pets Health Clinic. Call 0339-7111786.",
     keywords: ["pet boarding rawalpindi", "dog hostel bahria town", "cat hotel rawalpindi"],
     category: "Pet Accommodations & Care"
   },
@@ -227,7 +227,7 @@ export const CLINIC_SERVICES: ServiceItem[] = [
     ],
     recommendedFrequency: "Available in-store during clinic hours",
     seoTitle: "Veterinary Medicines & Pet Food Rawalpindi | Faizi Pets",
-    seoDescription: "Prescription pet diets, veterinary medicines, and pet supplies available at Faizi Pets Clinic in Bahria Town Rawalpindi.",
+    seoDescription: "Veterinary pharmacy and pet supplies in Bahria Town, Rawalpindi: prescription medicines and diets, quality pet food, supplements and accessories at Faizi Pets Health Clinic, open 24/7.",
     keywords: ["pet food bahria town", "prescription diet rawalpindi", "veterinary pharmacy rawalpindi"],
     category: "Veterinary Pharmacy & Products"
   }

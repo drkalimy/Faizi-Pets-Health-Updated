@@ -102,9 +102,12 @@ export function PostCard({ post }: { post: BlogPost }) {
         {post.featuredImage ? (
           <img
             src={post.featuredImage}
-            alt={post.featuredImageAlt || post.title}
+            alt={post.featuredImageAlt || `${post.title} — Faizi Pets Health Clinic blog, Bahria Town Rawalpindi`}
+            width={1600}
+            height={900}
             loading="lazy"
-            className="aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            decoding="async"
+            className="aspect-[16/9] w-full max-w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
           <div className="flex aspect-[16/9] w-full items-center justify-center bg-gradient-to-br from-[#0F2C59] to-[#1d4e8f] px-6 text-center">
@@ -165,7 +168,7 @@ export function AppointmentCta({ service }: { service?: string }) {
         <div className="flex flex-wrap gap-3">
           <Link
             to={bookTo}
-            className={`inline-flex items-center gap-2 rounded-xl bg-[#92140C] px-5 py-3 text-sm font-extrabold text-white shadow-lg transition hover:bg-[#7a100a] active:scale-95 ${focusRing}`}
+            className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#92140C] px-5 py-3 text-sm font-extrabold text-white shadow-lg transition hover:bg-[#7a100a] active:scale-95 ${focusRing}`}
           >
             <Calendar className="h-4 w-4" /> Book Appointment
           </Link>
@@ -173,13 +176,13 @@ export function AppointmentCta({ service }: { service?: string }) {
             href={`https://wa.me/${CLINIC_INFO.whatsappNumber}?text=${encodeURIComponent('Hello Faizi Pets Health Clinic, I need assistance with my pet.')}`}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-extrabold text-white shadow-lg transition hover:bg-emerald-500 active:scale-95 ${focusRing}`}
+            className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-extrabold text-white shadow-lg transition hover:bg-emerald-500 active:scale-95 ${focusRing}`}
           >
             <MessageSquare className="h-4 w-4" /> WhatsApp Us
           </a>
           <a
             href={`tel:${CLINIC_INFO.phoneRaw}`}
-            className={`inline-flex items-center gap-2 rounded-xl border border-sky-300/40 bg-white/10 px-5 py-3 text-sm font-extrabold text-white transition hover:bg-white/20 active:scale-95 ${focusRing}`}
+            className={`inline-flex min-h-11 items-center gap-2 rounded-xl border border-sky-300/40 bg-white/10 px-5 py-3 text-sm font-extrabold text-white transition hover:bg-white/20 active:scale-95 ${focusRing}`}
           >
             <Phone className="h-4 w-4 text-amber-300" /> {CLINIC_INFO.phone}
           </a>

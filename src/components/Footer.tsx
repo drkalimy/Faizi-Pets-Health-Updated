@@ -29,7 +29,7 @@ export const Footer: React.FC<FooterProps> = () => {
                 href={CLINIC_INFO.socialLinks.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-blue-900/80 border border-blue-700 hover:bg-white hover:text-[#0F2C59] transition-all flex items-center justify-center text-xs font-bold"
+                className="h-11 w-11 rounded-full bg-blue-900/80 border border-blue-700 hover:bg-white hover:text-[#0F2C59] transition-all flex items-center justify-center text-xs font-bold"
                 aria-label="Facebook"
               >
                 FB
@@ -38,7 +38,7 @@ export const Footer: React.FC<FooterProps> = () => {
                 href={CLINIC_INFO.socialLinks.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-blue-900/80 border border-blue-700 hover:bg-white hover:text-[#0F2C59] transition-all flex items-center justify-center text-xs font-bold"
+                className="h-11 w-11 rounded-full bg-blue-900/80 border border-blue-700 hover:bg-white hover:text-[#0F2C59] transition-all flex items-center justify-center text-xs font-bold"
                 aria-label="Instagram"
               >
                 IG
@@ -47,7 +47,7 @@ export const Footer: React.FC<FooterProps> = () => {
                 href={`https://wa.me/${CLINIC_INFO.whatsappNumber}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-emerald-600/90 border border-emerald-500 hover:bg-emerald-500 transition-all flex items-center justify-center text-white text-xs font-bold"
+                className="h-11 w-11 rounded-full bg-emerald-600/90 border border-emerald-500 hover:bg-emerald-500 transition-all flex items-center justify-center text-white text-xs font-bold"
                 aria-label="WhatsApp"
               >
                 WA

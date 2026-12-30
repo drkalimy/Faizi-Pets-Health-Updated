@@ -33,7 +33,7 @@ export const SERVICES: ServiceSeo[] = [
     title: 'Home & Farm Visits',
     seoTitle: 'Home & Farm Veterinary Visits Rawalpindi | Faizi Pets Health Clinic',
     seoDescription:
-      'Professional veterinary consultations, treatment, and vaccination at your home or farm in Bahria Town Phase 8 Rawalpindi.',
+      'Home and farm veterinary visits in Bahria Town and Rawalpindi: on-location consultation, diagnosis, treatment and vaccination for pets and farm animals from Faizi Pets Health Clinic, open 24/7. Call 0339-7111786.',
     shortDesc:
       'Comprehensive veterinary consultation, treatment, and vaccination delivered directly at your home or farm.',
     fullDesc:
@@ -51,7 +51,7 @@ export const SERVICES: ServiceSeo[] = [
     title: 'Treatment & Consultation',
     seoTitle: 'Veterinary Consultation & Pet Treatment Rawalpindi | Faizi Pets Clinic',
     seoDescription:
-      'Veterinary consultations and diagnostic testing in Bahria Town Phase 8 Rawalpindi led by Dr. Kalimullah Khan.',
+      'Veterinary consultation and pet treatment in Bahria Town Phase 8, Rawalpindi, led by Dr. Kalimullah Khan (PhD Microbiology). Diagnostics and treatment plans for dogs, cats, birds and exotic pets — open 24/7.',
     shortDesc:
       'Health assessments, diagnostic testing, and medical treatment plans for dogs, cats, birds, and other pets.',
     fullDesc:
@@ -69,7 +69,7 @@ export const SERVICES: ServiceSeo[] = [
     title: 'Vaccination & Immunization',
     seoTitle: 'Pet Vaccination & Immunization Rawalpindi | Faizi Pets',
     seoDescription:
-      'Core pet vaccines and rabies immunization with continuous cold-chain storage in Bahria Town Phase 8 Rawalpindi.',
+      'Dog and cat vaccination in Bahria Town, Rawalpindi with strict 2°C–8°C cold-chain storage: core 7-in-1, Tricat 3-in-1 and rabies vaccines at Faizi Pets Health Clinic, open 24/7. Call 0339-7111786.',
     shortDesc:
       'Rabies, DHPPi, Tricat, and core vaccines stored under strict 2°C–8°C temperature control.',
     fullDesc:
@@ -87,7 +87,7 @@ export const SERVICES: ServiceSeo[] = [
     title: 'Deworming & Parasite Control',
     seoTitle: 'Pet Deworming & Tick Flea Treatment Rawalpindi | Faizi Pets',
     seoDescription:
-      'Weight-calibrated deworming and topical parasite prevention for dogs and cats in Bahria Town Rawalpindi.',
+      'Pet deworming and flea and tick treatment in Bahria Town, Rawalpindi: weight-calibrated deworming, parasite prevention and ear mite care for dogs and cats at Faizi Pets Health Clinic, open 24/7.',
     shortDesc: 'Weight-calibrated deworming, flea and tick treatments, and ear mite management.',
     fullDesc:
       'Parasites can affect your pet’s health and comfort. We provide bodyweight-calibrated treatments for internal worms, fleas, ticks, and ear mites.',
@@ -104,7 +104,7 @@ export const SERVICES: ServiceSeo[] = [
     title: 'Grooming & Hygiene',
     seoTitle: 'Pet Grooming & Medicated Baths Rawalpindi | Faizi Pets',
     seoDescription:
-      'Professional dog and cat grooming, haircuts, medicated baths, and nail trimming in Bahria Town Phase 8 Rawalpindi.',
+      'Dog and cat grooming in Bahria Town Phase 8, Rawalpindi: breed haircuts, medicated and hypoallergenic baths, nail trimming and ear hygiene at Faizi Pets Health Clinic. Book on WhatsApp 0339-7111786.',
     shortDesc: 'Haircuts, medicated baths, nail trimming, and ear hygiene for dogs and cats.',
     fullDesc:
       'Our grooming service provides gentle bathing and grooming using suitable, medicated, or hypoallergenic shampoos tailored to your pet’s skin condition.',
@@ -121,7 +121,7 @@ export const SERVICES: ServiceSeo[] = [
     title: 'Pet Boarding & Care',
     seoTitle: '24/7 Pet Boarding & Lodging Rawalpindi | Faizi Pets',
     seoDescription:
-      'Clean, climate-controlled pet boarding with 24/7 veterinary monitoring in Bahria Town Phase 8 Rawalpindi.',
+      'Pet boarding in Bahria Town Phase 8, Rawalpindi: clean, climate-controlled lodging with daily exercise, custom feeding and 24/7 veterinary supervision at Faizi Pets Health Clinic. Call 0339-7111786.',
     shortDesc: 'Climate-controlled lodging with daily exercise and 24/7 veterinary supervision.',
     fullDesc:
       'When traveling or away, pets stay in clean, individual climate-controlled rooms with daily exercise on our outdoor lawn and continuous staff supervision.',
@@ -138,7 +138,7 @@ export const SERVICES: ServiceSeo[] = [
     title: 'Pharmacy & Pet Care Products',
     seoTitle: 'Veterinary Medicines & Pet Food Rawalpindi | Faizi Pets',
     seoDescription:
-      'Prescription pet diets, veterinary medicines, and pet supplies available at Faizi Pets Clinic in Bahria Town Rawalpindi.',
+      'Veterinary pharmacy and pet supplies in Bahria Town, Rawalpindi: prescription medicines and diets, quality pet food, supplements and accessories at Faizi Pets Health Clinic, open 24/7.',
     shortDesc:
       'Veterinary medicines, prescription diets, quality pet food, and accessories in stock.',
     fullDesc:
@@ -304,7 +304,10 @@ export function injectSeo(shell: string, meta: SeoMeta): string {
 
   if (meta.bodyHtml) {
     const fallback = `<div id="root"><div id="seo-content">${meta.bodyHtml}</div></div>`;
-    if (/<div id="root">[\s\S]*?<\/div>/i.test(html)) {
+    if (/<div id="root">[\s\S]*?(?=<noscript>)/i.test(html)) {
+      // #root fallback contains nested divs, so replace up to <noscript>.
+      html = html.replace(/<div id="root">[\s\S]*?(?=<noscript>)/i, `${fallback}\n    `);
+    } else if (/<div id="root">[\s\S]*?<\/div>/i.test(html)) {
       html = html.replace(/<div id="root">[\s\S]*?<\/div>/i, fallback);
     } else if (/<div id="root"\s*\/>/i.test(html)) {
       html = html.replace(/<div id="root"\s*\/>/i, fallback);
@@ -314,6 +317,59 @@ export function injectSeo(shell: string, meta: SeoMeta): string {
   }
 
   return html;
+}
+
+/**
+ * VeterinaryCare schema shared by server-rendered routes. Mirrors the
+ * JSON-LD in index.html and src/components/SeoHead.tsx. Facts only:
+ * no geo coordinates, no ratings, no prices.
+ */
+export function clinicJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'VeterinaryCare',
+    '@id': `${SITE_URL}/#clinic`,
+    name: CLINIC_NAME,
+    url: `${SITE_URL}/`,
+    telephone: '+923397111786',
+    email: 'info@drfaizipets.pk',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Commercial Dr, Bahria Safari Valley, Phase 8 Bahria Town',
+      addressLocality: 'Rawalpindi',
+      addressRegion: 'Punjab',
+      postalCode: '46300',
+      addressCountry: 'PK',
+    },
+    openingHoursSpecification: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      opens: '00:00',
+      closes: '23:59',
+    },
+    areaServed: [
+      { '@type': 'Place', name: 'Bahria Town Rawalpindi' },
+      { '@type': 'City', name: 'Rawalpindi' },
+      { '@type': 'City', name: 'Islamabad' },
+    ],
+    sameAs: [
+      'https://facebook.com/DrFaiziPetsClinic',
+      'https://instagram.com/DrFaiziPetsClinic',
+      'https://wa.me/923397111786',
+    ],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Veterinary Healthcare & Pet Care Services',
+      itemListElement: SERVICES.map((service) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: service.title,
+          url: `${SITE_URL}/services/${service.id}`,
+        },
+      })),
+    },
+  };
 }
 
 export function breadcrumbJsonLd(items: { name: string; path: string }[]) {

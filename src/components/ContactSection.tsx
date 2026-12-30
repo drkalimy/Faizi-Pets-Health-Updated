@@ -41,7 +41,7 @@ export const ContactSection: React.FC = () => {
                 href={CLINIC_INFO.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-xs font-bold text-[#92140C] hover:underline pt-2"
+                className="inline-flex min-h-11 items-center gap-2 text-xs font-bold text-[#92140C] hover:underline"
               >
                 <Navigation className="w-3.5 h-3.5" />
                 <span>Get Directions on Google Maps</span>
@@ -59,7 +59,7 @@ export const ContactSection: React.FC = () => {
                 <div className="flex flex-wrap gap-2 mt-2">
                   <a
                     href={`tel:${CLINIC_INFO.phoneRaw}`}
-                    className="px-4 py-2 rounded-xl bg-[#0F2C59] text-white font-bold text-xs hover:bg-slate-900 transition-all flex items-center gap-1.5"
+                    className="inline-flex min-h-11 items-center px-4 py-2.5 rounded-xl bg-[#0F2C59] text-white font-bold text-xs hover:bg-slate-900 transition-all flex items-center gap-1.5"
                   >
                     <Phone className="w-3.5 h-3.5" />
                     <span>Call {CLINIC_INFO.phone}</span>
@@ -68,7 +68,7 @@ export const ContactSection: React.FC = () => {
                     href={`https://wa.me/${CLINIC_INFO.whatsappNumber}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold text-xs hover:bg-emerald-700 transition-all flex items-center gap-1.5"
+                    className="inline-flex min-h-11 items-center px-4 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs hover:bg-emerald-700 transition-all flex items-center gap-1.5"
                   >
                     <MessageSquare className="w-3.5 h-3.5" />
                     <span>WhatsApp Chat</span>
@@ -93,9 +93,9 @@ export const ContactSection: React.FC = () => {
                     <span>Emergency & Trauma</span>
                     <span>Always Open</span>
                   </div>
-                  <div className="flex justify-between text-slate-500">
-                    <span>Routine OPD & Surgeries</span>
-                    <span>09:00 AM - 10:00 PM</span>
+                  <div className="flex justify-between gap-3 text-slate-500">
+                    <span>Phone & WhatsApp</span>
+                    <span>{CLINIC_INFO.phone}</span>
                   </div>
                 </div>
               </div>
@@ -137,7 +137,7 @@ export const ContactSection: React.FC = () => {
                 href={CLINIC_INFO.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2 rounded-xl bg-[#92140C] text-white font-bold text-xs hover:bg-[#7a100a] transition-all flex items-center gap-1.5 shadow-xs"
+                className="inline-flex min-h-11 items-center px-4 py-2.5 rounded-xl bg-[#92140C] text-white font-bold text-xs hover:bg-[#7a100a] transition-all flex items-center gap-1.5 shadow-xs"
               >
                 <Navigation className="w-3.5 h-3.5" />
                 <span>OPEN IN GOOGLE MAPS APP</span>

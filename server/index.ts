@@ -13,6 +13,7 @@ import { adminRouter } from './routes/admin.js';
 import {
   SERVICES,
   breadcrumbJsonLd,
+  clinicJsonLd,
   buildRobotsTxt,
   buildSitemapXml,
   findDistDir,
@@ -146,9 +147,44 @@ function devHint(res: Response): void {
   });
 }
 
-const BLOG_TITLE = `Pet Care Blog | ${CLINIC_NAME} Bahria Town Rawalpindi`;
+const BLOG_TITLE = `Pet Care Blog — Vet Advice from Bahria Town Rawalpindi | ${CLINIC_NAME}`;
 const BLOG_DESCRIPTION =
-  'Pet health, vaccination, nutrition and grooming guidance from Faizi Pets Health Clinic in Bahria Town Phase 8, Rawalpindi.';
+  'Pet health guides, vaccination advice, nutrition and grooming tips from the veterinary team at Faizi Pets Health Clinic, a 24/7 vet clinic in Bahria Town Phase 8, Rawalpindi.';
+
+// Static public routes: server-side meta mirrors the React usePageMeta
+// values so crawlers/link previews see the right title per page.
+const STATIC_META: Record<string, { title: string; description: string; heading: string }> = {
+  '/': {
+    title: '24/7 Vet in Bahria Town Rawalpindi | Faizi Pets Health Clinic',
+    description:
+      'Faizi Pets Health Clinic is a 24/7 vet clinic in Bahria Safari Valley, Phase 8 Bahria Town, Rawalpindi — emergency care, cold-chain vaccination, grooming, boarding and home & farm visits. Call 0339-7111786.',
+    heading: '24/7 Vet in Bahria Town Rawalpindi',
+  },
+  '/about': {
+    title: `About Our Vet Clinic in Bahria Town Rawalpindi | ${CLINIC_NAME}`,
+    description:
+      'Meet Dr. Kalimullah Khan and Dr. Zabaat Faizi at Faizi Pets Health Clinic, a 24/7 vet clinic in Bahria Town Phase 8, Rawalpindi for dogs, cats, birds, rabbits and exotic pets.',
+    heading: 'About Faizi Pets Health Clinic',
+  },
+  '/gallery': {
+    title: `Clinic Gallery — Vet Clinic in Bahria Town Rawalpindi | ${CLINIC_NAME}`,
+    description:
+      'Take a photo tour of Faizi Pets Health Clinic, our 24/7 pet clinic in Bahria Safari Valley, Phase 8 Bahria Town, Rawalpindi.',
+    heading: 'Inside Faizi Pets Health Clinic',
+  },
+  '/book-appointment': {
+    title: `Book a Vet Appointment in Bahria Town Rawalpindi | ${CLINIC_NAME}`,
+    description:
+      'Book a veterinary appointment at Faizi Pets Health Clinic in Bahria Town Phase 8, Rawalpindi. Open 24/7 for routine and emergency pet care — confirm on WhatsApp 0339-7111786.',
+    heading: 'Book a Veterinary Appointment',
+  },
+  '/contact': {
+    title: `Contact Our 24/7 Vet Clinic in Bahria Town Rawalpindi | ${CLINIC_NAME}`,
+    description:
+      'Visit Faizi Pets Health Clinic at Commercial Dr, Bahria Safari Valley, Phase 8 Bahria Town, Rawalpindi, opposite Dominion Mall. Call or WhatsApp +92 339 7111786 — open 24/7.',
+    heading: 'Contact & Location',
+  },
+};
 
 app.get(
   '/blog',
@@ -394,20 +430,12 @@ app.get('/services/:slug', (req, res) => {
         name: service.title,
         description: service.seoDescription,
         url: `${SITE_URL}/services/${service.id}`,
-        provider: {
-          '@type': 'VeterinaryCare',
-          name: CLINIC_NAME,
-          url: SITE_URL,
-          telephone: '+923397111786',
-          address: {
-            '@type': 'PostalAddress',
-            streetAddress: 'Commercial Dr, Bahria Safari Valley, Phase 8 Bahria Town',
-            addressLocality: 'Rawalpindi',
-            postalCode: '46300',
-            addressCountry: 'PK',
-          },
-        },
-        areaServed: 'Bahria Town, Rawalpindi',
+        provider: clinicJsonLd(),
+        areaServed: [
+          { '@type': 'Place', name: 'Bahria Town Rawalpindi' },
+          { '@type': 'City', name: 'Rawalpindi' },
+          { '@type': 'City', name: 'Islamabad' },
+        ],
       },
       breadcrumbJsonLd([
         { name: 'Home', path: '/' },
@@ -466,6 +494,33 @@ app.get('*', (req, res) => {
           noindex: true,
         }),
       );
+    return;
+  }
+  const staticMeta = STATIC_META[req.path];
+  if (staticMeta) {
+    // Homepage keeps the shell's rich crawler fallback body; other static
+    // pages get a concise branded fallback plus correct meta/schema.
+    const isHome = req.path === '/';
+    res.type('html').send(
+      injectSeo(shell, {
+        title: staticMeta.title,
+        description: staticMeta.description,
+        canonicalPath: req.path,
+        ...(isHome
+          ? {}
+          : {
+              bodyHtml:
+                `<main><h1>${escapeHtml(staticMeta.heading)}</h1>` +
+                `<p>${escapeHtml(staticMeta.description)}</p>` +
+                '<p>Faizi Pets Health Clinic, Commercial Dr, Bahria Safari Valley, Phase 8 Bahria Town, Rawalpindi — open 24/7. ' +
+                'Call <a href="tel:+923397111786">0339-7111786</a> or message us on ' +
+                '<a href="https://wa.me/923397111786">WhatsApp</a>.</p>' +
+                '<nav><a href="/">Home</a> · <a href="/about">About</a> · <a href="/gallery">Gallery</a> · ' +
+                '<a href="/blog">Pet care blog</a> · <a href="/book-appointment">Book appointment</a> · ' +
+                '<a href="/contact">Contact</a></nav></main>',
+            }),
+      }),
+    );
     return;
   }
   res.type('html').send(shell);

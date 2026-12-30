@@ -43,7 +43,8 @@ export function renderInline(text: string): React.ReactNode[] {
             src={src}
             alt={match[2] || ''}
             loading="lazy"
-            className="my-4 w-full rounded-2xl border border-slate-200 object-cover"
+            decoding="async"
+            className="my-4 w-full max-w-full rounded-2xl border border-slate-200 object-cover"
           />,
         );
       } else if (match[2]) {

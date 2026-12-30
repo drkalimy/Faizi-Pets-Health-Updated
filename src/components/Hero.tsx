@@ -115,7 +115,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
                 <div className="relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-200/80 mb-4 group">
                   <img
                     src={DOCTOR_INFO.image || "/doctor.jpeg"}
-                    alt="Dr. Kalimullah Khan - Lead Veterinary Microbiologist at Faizi Pets Health Clinic"
+                    alt="Dr. Kalimullah Khan, Lead Veterinary Microbiologist at Faizi Pets Health Clinic in Bahria Town Rawalpindi"
                     width={640}
                     height={480}
                     fetchPriority="high"

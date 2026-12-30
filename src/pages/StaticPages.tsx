@@ -8,12 +8,19 @@ import { GallerySection } from '../components/GallerySection';
 import { CLINIC_INFO, CLINIC_SERVICES } from '../data/clinicData';
 import { usePageMeta } from '../lib/seo';
 import { AppointmentCta, PageHero, focusRing } from './shared';
+import {
+  EmergencyBand,
+  HowVisitWorks,
+  ServiceArea,
+  VisitCards,
+  WhyChooseFaizi,
+} from '../components/BrandSections';
 
 export function AboutPage() {
   const navigate = useNavigate();
   usePageMeta({
-    title: `About Us & Our Doctors | ${CLINIC_INFO.name}`,
-    description: `${CLINIC_INFO.subTagline} Meet the veterinary team at ${CLINIC_INFO.name} in Bahria Town Phase 8, Rawalpindi.`,
+    title: `About Our Vet Clinic in Bahria Town Rawalpindi | ${CLINIC_INFO.name}`,
+    description: `Meet Dr. Kalimullah Khan and Dr. Zabaat Faizi at ${CLINIC_INFO.name}, a 24/7 vet clinic in Bahria Town Phase 8, Rawalpindi for dogs, cats, birds, rabbits and exotic pets.`,
     path: '/about',
   });
   return (
@@ -60,6 +67,9 @@ export function AboutPage() {
           </div>
         </section>
         <div className="mt-10">
+          <WhyChooseFaizi compact />
+        </div>
+        <div className="mt-10">
           <AppointmentCta />
         </div>
       </div>
@@ -69,8 +79,8 @@ export function AboutPage() {
 
 export function GalleryPage() {
   usePageMeta({
-    title: `Clinic Gallery | ${CLINIC_INFO.name}`,
-    description: `Take a photo tour of ${CLINIC_INFO.name} in Bahria Town Phase 8, Rawalpindi.`,
+    title: `Clinic Gallery — Vet Clinic in Bahria Town Rawalpindi | ${CLINIC_INFO.name}`,
+    description: `Take a photo tour of ${CLINIC_INFO.name}, our 24/7 pet clinic in Bahria Safari Valley, Phase 8 Bahria Town, Rawalpindi.`,
     path: '/gallery',
   });
   return (
@@ -83,7 +93,8 @@ export function GalleryPage() {
         breadcrumb={[{ label: 'Gallery' }]}
       />
       <GallerySection />
-      <div className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl space-y-10 px-4 pb-16 sm:px-6 lg:px-8">
+        <WhyChooseFaizi compact />
         <AppointmentCta />
       </div>
     </div>
@@ -94,8 +105,8 @@ export function BookAppointmentPage() {
   const [searchParams] = useSearchParams();
   const service = searchParams.get('service') || undefined;
   usePageMeta({
-    title: `Book an Appointment | ${CLINIC_INFO.name}`,
-    description: `Book a veterinary appointment at ${CLINIC_INFO.name}, Bahria Town Phase 8 Rawalpindi. Open 24/7 — confirm instantly on WhatsApp.`,
+    title: `Book a Vet Appointment in Bahria Town Rawalpindi | ${CLINIC_INFO.name}`,
+    description: `Book a veterinary appointment at ${CLINIC_INFO.name} in Bahria Town Phase 8, Rawalpindi. Open 24/7 for routine and emergency pet care — confirm on WhatsApp ${CLINIC_INFO.phone}.`,
     path: '/book-appointment',
   });
   return (
@@ -108,14 +119,17 @@ export function BookAppointmentPage() {
         breadcrumb={[{ label: 'Book Appointment' }]}
       />
       <AppointmentSection preselectedService={service} />
+      <HowVisitWorks />
+      <VisitCards />
+      <EmergencyBand />
     </div>
   );
 }
 
 export function ContactPage() {
   usePageMeta({
-    title: `Contact & Location | ${CLINIC_INFO.name}`,
-    description: `Contact ${CLINIC_INFO.name} at ${CLINIC_INFO.address}. Call or WhatsApp ${CLINIC_INFO.phoneFormatted} — open 24/7.`,
+    title: `Contact Our 24/7 Vet Clinic in Bahria Town Rawalpindi | ${CLINIC_INFO.name}`,
+    description: `Visit ${CLINIC_INFO.name} at ${CLINIC_INFO.address}, opposite Dominion Mall. Call or WhatsApp ${CLINIC_INFO.phoneFormatted} — our Bahria Town pet clinic is open 24/7.`,
     path: '/contact',
   });
   return (
@@ -128,6 +142,8 @@ export function ContactPage() {
         breadcrumb={[{ label: 'Contact' }]}
       />
       <ContactSection />
+      <ServiceArea />
+      <EmergencyBand />
     </div>
   );
 }

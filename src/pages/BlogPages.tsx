@@ -28,7 +28,8 @@ import { MarkdownContent } from '../lib/markdown';
 import { injectJsonLd, usePageMeta } from '../lib/seo';
 import { formatDate, readingTime } from '../lib/utils';
 import { CLINIC_INFO } from '../data/clinicData';
-import { AppointmentCta, Breadcrumb, ErrorState, LoadingState, PageHero, PostCard, focusRing } from './shared';
+import { Breadcrumb, ErrorState, LoadingState, PageHero, PostCard, focusRing } from './shared';
+import { BrandCtaBand } from '../components/BrandSections';
 
 function CategoryChips({ categories, activeSlug }: { categories: CategoryRef[]; activeSlug?: string }) {
   if (!categories.length) return null;
@@ -119,8 +120,8 @@ export function BlogPage() {
   const [error, setError] = useState('');
 
   usePageMeta({
-    title: `Pet Care Blog | ${CLINIC_INFO.name}`,
-    description: `Pet health guides, vaccination advice and care tips from the veterinary team at ${CLINIC_INFO.name}, Bahria Town Phase 8 Rawalpindi.`,
+    title: `Pet Care Blog — Vet Advice from Bahria Town Rawalpindi | ${CLINIC_INFO.name}`,
+    description: `Pet health guides, vaccination advice, nutrition and grooming tips from the veterinary team at ${CLINIC_INFO.name}, a 24/7 vet clinic in Bahria Town Phase 8, Rawalpindi.`,
     path: '/blog',
   });
 
@@ -238,7 +239,7 @@ export function BlogPage() {
         </div>
 
         <div className="mt-16">
-          <AppointmentCta />
+          <BrandCtaBand />
         </div>
       </div>
     </div>
@@ -256,7 +257,7 @@ export function BlogCategoryPage() {
 
   usePageMeta({
     title: category
-      ? `${category.name} Articles | ${CLINIC_INFO.name} Blog`
+      ? `${category.name} Pet Care Articles | ${CLINIC_INFO.name} Blog, Bahria Town Rawalpindi`
       : `Blog Category | ${CLINIC_INFO.name}`,
     description:
       category?.description ||
@@ -325,7 +326,7 @@ export function BlogCategoryPage() {
           )}
         </div>
         <div className="mt-16">
-          <AppointmentCta />
+          <BrandCtaBand />
         </div>
       </div>
     </div>
@@ -498,8 +499,12 @@ export function BlogPostPage() {
         {post.featuredImage && (
           <img
             src={post.featuredImage}
-            alt={post.featuredImageAlt || post.title}
-            className="mt-8 aspect-[16/9] w-full rounded-3xl border border-slate-100 object-cover shadow-lg"
+            alt={post.featuredImageAlt || `${post.title} — ${CLINIC_INFO.name} blog, Bahria Town Rawalpindi`}
+            width={1600}
+            height={900}
+            loading="lazy"
+            decoding="async"
+            className="mt-8 aspect-[16/9] w-full max-w-full rounded-3xl border border-slate-100 object-cover shadow-lg"
           />
         )}
 
@@ -555,7 +560,7 @@ export function BlogPostPage() {
         </div>
 
         <div className="mt-10">
-          <AppointmentCta />
+          <BrandCtaBand />
         </div>
       </article>
 

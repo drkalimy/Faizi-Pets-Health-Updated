@@ -74,7 +74,7 @@ function PublicLayout() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 font-sans selection:bg-sky-600 selection:text-white pb-16 relative">
+    <div className="min-h-screen overflow-x-clip bg-[#F8FAFC] text-slate-900 font-sans selection:bg-sky-600 selection:text-white pb-16 relative">
       {/* Scroll Progress Bar at Top */}
       <div className="fixed top-0 left-0 right-0 h-1 bg-slate-200/50 z-50 pointer-events-none">
         <div
