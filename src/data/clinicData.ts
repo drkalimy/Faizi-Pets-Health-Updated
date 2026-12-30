@@ -67,6 +67,9 @@ export const DOCTOR_INFO: DoctorInfo = {
 export const DOCTORS_INFO: DoctorInfo[] = [
   {
     ...DOCTOR_INFO,
+    // Tighter crop of the same photo used in the homepage hero, so the
+    // doctors card is not an exact duplicate of the hero image.
+    image: "/images/webp/doctor-kalim-card.webp",
     bookingCtaLabel: "BOOK CONSULTATION WITH DR. KALIMULLAH"
   },
   {

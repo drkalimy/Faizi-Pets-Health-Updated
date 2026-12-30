@@ -114,10 +114,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
                 {/* Doctor Image Showcase */}
                 <div className="relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-200/80 mb-4 group">
                   <img
-                    src="/images/webp/hero.webp"
-                    alt="Faizi Pets Health Clinic — 24/7 veterinary clinic in Bahria Town Phase 8, Rawalpindi"
-                    width={1200}
-                    height={900}
+                    src="/images/webp/doctor-hero.webp"
+                    alt="Dr. Kalimullah Khan, PhD Microbiology, at Faizi Pets Health Clinic — 24/7 veterinary clinic in Bahria Town Phase 8, Rawalpindi"
+                    width={800}
+                    height={600}
                     fetchPriority="high"
                     decoding="async"
                     className="w-full h-72 object-cover object-center group-hover:scale-105 transition-transform duration-500"
