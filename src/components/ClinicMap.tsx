@@ -12,7 +12,7 @@ export const ClinicMap: React.FC<{ className?: string }> = ({ className = 'h-80 
   return (
     <div className={`relative w-full overflow-hidden rounded-2xl border border-slate-200 bg-[#0F2C59] ${className}`}>
       {!loaded && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center text-white" aria-hidden="true">
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 pb-20 text-center text-white" aria-hidden="true">
           <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#92140C] shadow-lg">
             <MapPin className="h-7 w-7" />
           </span>
