@@ -51,6 +51,11 @@ export function AboutPage() {
           ))}
         </div>
       </div>
+      <div className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
+        <figure className="overflow-hidden rounded-3xl shadow-xl">
+          <img src="/images/webp/gmb-reception-counter.webp" alt="Reception counter and pet supplies at Faizi Pets Health Clinic, Bahria Town Phase 8 Rawalpindi" width={800} height={600} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover sm:aspect-[16/9]" />
+        </figure>
+      </div>
       <DoctorSection onOpenBooking={() => navigate('/book-appointment')} />
       <div className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
         <section aria-labelledby="about-services" className="brand-card rounded-3xl border border-slate-100 bg-white p-7 shadow-sm sm:p-9">
@@ -174,6 +179,11 @@ export function PricingPage() {
         description="No exact treatment prices are listed because the right cost depends on examining your pet. We explain the problem and the cost first, and start treatment only after your approval. Our charges are among the most reasonable in the area."
         breadcrumb={[{ label: 'Pricing' }]}
       />
+      <div className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8">
+        <figure className="overflow-hidden rounded-3xl shadow-xl">
+          <img src="/images/webp/gmb-reception-shop.webp" alt="Reception desk and pet food and accessories shop at Faizi Pets Health Clinic, Rawalpindi" width={800} height={600} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover sm:aspect-[16/9]" />
+        </figure>
+      </div>
       <PricingTransparency />
       <div className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
         <AppointmentCta />

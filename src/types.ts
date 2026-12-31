@@ -68,6 +68,7 @@ export interface GalleryImage {
   /** Optional category/caption — auto-discovered gallery images derive title from filename only. */
   category?: string;
   caption?: string;
+  alt?: string;
 }
 
 export interface AppointmentFormData {
