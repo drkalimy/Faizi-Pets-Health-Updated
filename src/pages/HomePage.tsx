@@ -48,10 +48,10 @@ const SERVICE_LINES: Record<string, string> = {
 };
 
 const WHY_POINTS = [
-  { icon: Clock, title: 'Open 24/7', text: 'Day and night, every day' },
-  { icon: FlaskConical, title: 'In-house lab diagnostics', text: 'Diagnosis before treatment' },
-  { icon: Syringe, title: 'Cold-chain vaccines', text: 'Kept at 2–8°C, always' },
-  { icon: Truck, title: 'Home & farm visits', text: 'Care at your doorstep' },
+  { icon: Clock, title: 'Open 24/7', text: 'Day and night, every day', image: '/images/webp/clinic-location.webp', alt: 'Faizi Pets Health Clinic in Bahria Town Phase 8, open day and night' },
+  { icon: FlaskConical, title: 'In-house lab diagnostics', text: 'Diagnosis before treatment', image: '/images/webp/lab-diagnostics.webp', alt: 'Laboratory diagnostics with pet samples at Faizi Pets Health Clinic' },
+  { icon: Syringe, title: 'Cold-chain vaccines', text: 'Kept at 2–8°C, always', image: '/images/webp/cold-chain.webp', alt: 'Cold-chain vaccine fridge keeping pet vaccines at 2 to 8 degrees' },
+  { icon: Truck, title: 'Home & farm visits', text: 'Care at your doorstep', image: '/images/webp/farm-visit.webp', alt: 'Veterinarian examining a goat during a farm visit' },
 ];
 
 const focusRing =
@@ -245,8 +245,10 @@ export default function HomePage() {
             {WHY_POINTS.map((point) => (
               <li
                 key={point.title}
-                className="flex min-w-0 items-start gap-2.5 rounded-2xl bg-white/10 p-3.5"
+                className="min-w-0 overflow-hidden rounded-2xl bg-white/10"
               >
+                <img src={point.image} alt={point.alt} width={800} height={600} loading="lazy" decoding="async" className="aspect-[16/9] w-full object-cover" />
+                <span className="flex items-start gap-2.5 p-3.5">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 text-amber-300">
                   <point.icon className="h-5 w-5" aria-hidden="true" />
                 </span>
@@ -257,6 +259,7 @@ export default function HomePage() {
                   <span className="mt-0.5 block break-words text-xs leading-snug text-sky-200">
                     {point.text}
                   </span>
+                </span>
                 </span>
               </li>
             ))}
