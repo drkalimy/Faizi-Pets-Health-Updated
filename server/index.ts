@@ -476,7 +476,7 @@ if (distDir) {
       index: false,
       setHeaders(res, filePath) {
         // Only Vite's hashed build assets are immutable; public/ files
-        // (doctor.jpeg, logo.svg, …) keep stable names and must revalidate.
+        // (logo.webp, images/webp/…, …) keep stable names and must revalidate.
         if (filePath.includes(`${path.sep}assets${path.sep}`)) {
           res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
         } else if (/\.(png|jpe?g|webp|svg|ico|woff2?)$/i.test(filePath)) {
