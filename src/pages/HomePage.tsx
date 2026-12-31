@@ -128,8 +128,8 @@ export default function HomePage() {
             </div>
           </div>
           <img
-            src="/images/webp/gmb-hero-reception-staff.webp"
-            alt="Reception and pet supplies shop inside Faizi Pets Health Clinic, Bahria Town Phase 8, Rawalpindi"
+            src="/images/webp/clinic-exterior-day.webp"
+            alt="Faizi Pets Health Clinic Phase 8 Branch exterior with clinic sign board in Bahria Town Rawalpindi"
             width={1200}
             height={900}
             fetchPriority="high"

@@ -12,6 +12,18 @@ const modules = import.meta.glob('../assets/gallery/gmb-*.webp', {
 }) as Record<string, string>;
 
 const META: Record<string, { title: string; alt: string }> = {
+  'gmb-cat-treatment-owner': {
+    title: 'Cat Treatment',
+    alt: 'Veterinarian treating a cat on the examination table at Faizi Pets Health Clinic, Bahria Town Rawalpindi',
+  },
+  'gmb-cat-examination': {
+    title: 'Cat Examination',
+    alt: 'Cat being examined by the veterinary team inside Faizi Pets Health Clinic, Phase 8 Rawalpindi',
+  },
+  'gmb-reception-staff': {
+    title: 'Reception',
+    alt: 'Reception and pet supplies shop inside Faizi Pets Health Clinic, Bahria Town Phase 8, Rawalpindi',
+  },
   'gmb-opd-interior': {
     title: 'OPD & Pet Supplies',
     alt: 'OPD entrance and pet supplies shelves inside Faizi Pets Health Clinic, Bahria Town Rawalpindi',
