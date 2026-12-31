@@ -14,6 +14,7 @@ import {
   SERVICES,
   breadcrumbJsonLd,
   clinicJsonLd,
+  buildLlmsTxt,
   buildRobotsTxt,
   buildSitemapXml,
   findDistDir,
@@ -117,6 +118,10 @@ app.use('/api', (_req, res) => {
 // robots.txt / sitemap.xml (before static so dynamic versions win over
 // any copies Vite copied from public/ into dist/)
 // ---------------------------------------------------------------------------
+app.get('/llms.txt', (_req, res) => {
+  res.type('text/plain').set('Cache-Control', 'public, max-age=86400').send(buildLlmsTxt());
+});
+
 app.get('/robots.txt', (_req, res) => {
   res.type('text/plain').send(buildRobotsTxt());
 });
@@ -124,7 +129,7 @@ app.get('/robots.txt', (_req, res) => {
 app.get(
   '/sitemap.xml',
   asyncHandler(async (_req, res) => {
-    res.type('application/xml').send(await buildSitemapXml());
+    res.type('application/xml').set('Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400').send(await buildSitemapXml());
   }),
 );
 
@@ -187,7 +192,7 @@ const STATIC_META: Record<string, { title: string; description: string; heading:
   '/contact': {
     title: `Contact Our 24/7 Vet Clinic in Bahria Town Rawalpindi | ${CLINIC_NAME}`,
     description:
-      'Visit Faizi Pets Health Clinic at Commercial Dr, Bahria Safari Valley, Phase 8 Bahria Town, Rawalpindi, opposite Dominion Mall. Call or WhatsApp +92 339 7111786 — open 24/7.',
+      'Visit Faizi Pets Health Clinic at PLOT012-F1-A01, Service Road 2, Main Rafi Commercial, Phase 8 Bahria Town, Rawalpindi 46300. Call or WhatsApp +92 339 7111786 — open 24/7.',
     heading: 'Contact & Location',
   },
 };
@@ -471,7 +476,7 @@ if (distDir) {
       index: false,
       setHeaders(res, filePath) {
         // Only Vite's hashed build assets are immutable; public/ files
-        // (doctor.jpeg, logo.svg, …) keep stable names and must revalidate.
+        // (logo.webp, images/webp/…, …) keep stable names and must revalidate.
         if (filePath.includes(`${path.sep}assets${path.sep}`)) {
           res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
         } else if (/\.(png|jpe?g|webp|svg|ico|woff2?)$/i.test(filePath)) {
@@ -512,13 +517,14 @@ app.get('*', (req, res) => {
         title: staticMeta.title,
         description: staticMeta.description,
         canonicalPath: req.path,
+        faq: req.path === '/about',
         ...(isHome
           ? {}
           : {
               bodyHtml:
                 `<main><h1>${escapeHtml(staticMeta.heading)}</h1>` +
                 `<p>${escapeHtml(staticMeta.description)}</p>` +
-                '<p>Faizi Pets Health Clinic, Commercial Dr, Bahria Safari Valley, Phase 8 Bahria Town, Rawalpindi — open 24/7. ' +
+                '<p>Faizi Pets Health Clinic, PLOT012-F1-A01, Service Road 2, Main Rafi Commercial, Phase 8 Bahria Town, Rawalpindi 46300 — open 24/7. ' +
                 'Call <a href="tel:+923397111786">0339-7111786</a> or message us on ' +
                 '<a href="https://wa.me/923397111786">WhatsApp</a>.</p>' +
                 '<nav><a href="/">Home</a> · <a href="/about">About</a> · <a href="/gallery">Gallery</a> · ' +
@@ -529,7 +535,16 @@ app.get('*', (req, res) => {
     );
     return;
   }
-  res.type('html').send(shell);
+  // Real 404 for unknown routes (was soft-404 serving homepage shell).
+  res.status(404).type('html').send(
+    injectSeo(shell, {
+      title: `Page Not Found | ${CLINIC_NAME}`,
+      description: 'The page you are looking for could not be found at Faizi Pets Health Clinic, Bahria Town Phase 8, Rawalpindi. Open 24/7 — call 0339-7111786.',
+      canonicalPath: req.path,
+      noindex: true,
+      bodyHtml: '<main><h1>Page Not Found</h1><p>This page could not be found. <a href="/">Go to homepage</a> or call <a href="tel:+923397111786">0339-7111786</a>.</p></main>',
+    }),
+  );
 });
 
 // ---------------------------------------------------------------------------

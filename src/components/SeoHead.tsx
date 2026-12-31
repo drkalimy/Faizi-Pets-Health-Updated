@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { CLINIC_INFO, FAQS, CLINIC_SERVICES } from '../data/clinicData';
+import { CLINIC_INFO, CLINIC_SERVICES } from '../data/clinicData';
 import { ServiceItem } from '../types';
 
 interface SeoHeadProps {
@@ -77,20 +77,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ activeService }) => {
     setMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', title);
     setMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', description);
 
-    // 2. Inject or update FAQ Schema JSON-LD
-    const faqSchema = {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": FAQS.map(faq => ({
-        "@type": "Question",
-        "name": faq.question,
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": faq.answer
-        }
-      }))
-    };
-
+    // FAQ schema lives only on /about where FAQ is visible (server-injected).
     // 3. Dynamic Breadcrumb Schema
     const breadcrumbItems = [
       {
@@ -149,7 +136,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ activeService }) => {
       "email": CLINIC_INFO.email,
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Commercial Dr, Bahria Safari Valley, Phase 8 Bahria Town",
+        "streetAddress": "PLOT012-F1-A01, Service Road 2, Main Rafi Commercial, Phase 8 Bahria Town",
         "addressLocality": "Rawalpindi",
         "addressRegion": "Punjab",
         "postalCode": CLINIC_INFO.postalCode,
@@ -161,6 +148,9 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ activeService }) => {
         "opens": "00:00",
         "closes": "23:59"
       },
+      "geo": { "@type": "GeoCoordinates", "latitude": 33.5037419, "longitude": 73.094624 },
+      "aggregateRating": { "@type": "AggregateRating", "ratingValue": "5.0", "reviewCount": 48 },
+      "hasMap": CLINIC_INFO.googleMapsUrl,
       "areaServed": [
         { "@type": "Place", "name": "Bahria Town Rawalpindi" },
         { "@type": "City", "name": "Rawalpindi" },
@@ -201,7 +191,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ activeService }) => {
       script.text = JSON.stringify(schemaObj);
     };
 
-    updateJsonLd('faq-schema', faqSchema);
+    document.getElementById('faq-schema')?.remove();
     updateJsonLd('breadcrumb-schema', breadcrumbSchema);
     updateJsonLd('catalog-schema', catalogSchema);
 
@@ -228,7 +218,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ activeService }) => {
           },
           "address": {
             "@type": "PostalAddress",
-            "streetAddress": "Commercial Dr, Bahria Safari Valley, Phase 8 Bahria Town",
+            "streetAddress": "PLOT012-F1-A01, Service Road 2, Main Rafi Commercial, Phase 8 Bahria Town",
             "addressLocality": "Rawalpindi",
             "addressRegion": "Punjab",
             "postalCode": "46300",

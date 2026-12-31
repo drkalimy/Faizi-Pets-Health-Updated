@@ -135,7 +135,7 @@ export function BookAppointmentPage() {
 export function ContactPage() {
   usePageMeta({
     title: `Contact Our 24/7 Vet Clinic in Bahria Town Rawalpindi | ${CLINIC_INFO.name}`,
-    description: `Visit ${CLINIC_INFO.name} at ${CLINIC_INFO.address}, opposite Dominion Mall. Call or WhatsApp ${CLINIC_INFO.phoneFormatted} — our Bahria Town pet clinic is open 24/7.`,
+    description: `Visit ${CLINIC_INFO.name} at ${CLINIC_INFO.address}. Call or WhatsApp ${CLINIC_INFO.phoneFormatted} — our Bahria Town pet clinic is open 24/7.`,
     path: '/contact',
   });
   return (

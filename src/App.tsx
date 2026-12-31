@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { Navigate, Outlet, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowUp } from 'lucide-react';
 import { Navbar } from './components/Navbar';
@@ -15,15 +15,15 @@ import ServicePage from './pages/ServicePage';
 import { AboutPage, BookAppointmentPage, ContactPage, GalleryPage, PricingPage } from './pages/StaticPages';
 import { BlogCategoryPage, BlogPage, BlogPostPage } from './pages/BlogPages';
 import NotFoundPage from './pages/NotFoundPage';
-import AdminLayout from './pages/admin/AdminLayout';
-import LoginPage from './pages/admin/LoginPage';
-import DashboardPage from './pages/admin/DashboardPage';
-import PostsPage from './pages/admin/PostsPage';
-import PostEditorPage from './pages/admin/PostEditorPage';
-import PreviewPage from './pages/admin/PreviewPage';
-import TaxonomyPage from './pages/admin/TaxonomyPage';
-import AppointmentsPage from './pages/admin/AppointmentsPage';
-import MediaPage from './pages/admin/MediaPage';
+const AdminLayout = lazy(() => import('./pages/admin/AdminLayout'));
+const LoginPage = lazy(() => import('./pages/admin/LoginPage'));
+const DashboardPage = lazy(() => import('./pages/admin/DashboardPage'));
+const PostsPage = lazy(() => import('./pages/admin/PostsPage'));
+const PostEditorPage = lazy(() => import('./pages/admin/PostEditorPage'));
+const PreviewPage = lazy(() => import('./pages/admin/PreviewPage'));
+const TaxonomyPage = lazy(() => import('./pages/admin/TaxonomyPage'));
+const AppointmentsPage = lazy(() => import('./pages/admin/AppointmentsPage'));
+const MediaPage = lazy(() => import('./pages/admin/MediaPage'));
 
 /** Scroll to top on route change, honour in-page hashes, redirect legacy #service/<id> links. */
 function ScrollManager() {
@@ -108,6 +108,7 @@ export default function App() {
   return (
     <>
       <ScrollManager />
+      <Suspense fallback={<div className="min-h-screen bg-[#F8FAFC]" aria-label="Loading" />}>
       <Routes>
         {/* Public site */}
         <Route element={<PublicLayout />}>
@@ -153,6 +154,7 @@ export default function App() {
           <Route path="*" element={<Navigate to="/admin" replace />} />
         </Route>
       </Routes>
+      </Suspense>
     </>
   );
 }

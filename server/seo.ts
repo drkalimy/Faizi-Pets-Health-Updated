@@ -242,6 +242,7 @@ export interface SeoMeta {
   image?: string | null;
   imageAlt?: string | null;
   noindex?: boolean;
+  faq?: boolean;
   jsonLd?: unknown[];
   /** Crawlable HTML placed inside #root; React replaces it on boot. */
   bodyHtml?: string;
@@ -269,7 +270,7 @@ function replaceOrInsertMeta(
 
 export function injectSeo(shell: string, meta: SeoMeta): string {
   const canonical = meta.canonicalUrl ? absoluteUrl(meta.canonicalUrl) : absoluteUrl(meta.canonicalPath);
-  const image = meta.image ? absoluteUrl(meta.image) : `${SITE_URL}/images/doctor/doctor2.jpg`;
+  const image = meta.image ? absoluteUrl(meta.image) : `${SITE_URL}/images/webp/doctor2.webp`;
   let html = shell;
 
   html = /<title>[\s\S]*?<\/title>/i.test(html)
@@ -305,6 +306,10 @@ export function injectSeo(shell: string, meta: SeoMeta): string {
     html = html.replace(/<\/head>/i, `${scripts}\n  </head>`);
   }
 
+  if (!meta.faq) {
+    // FAQ schema only where FAQ is visible (/about); strip static copy elsewhere.
+    html = html.replace(/<!-- FAQPage Schema[\s\S]*?<\/script>/i, '');
+  }
   if (meta.bodyHtml) {
     // Loading state first (styled by the inline FOUC guard in index.html);
     // crawlable content stays in the HTML, visually hidden when JS is on.
@@ -345,7 +350,7 @@ export function clinicJsonLd() {
     email: 'info@drfaizipets.pk',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Commercial Dr, Bahria Safari Valley, Phase 8 Bahria Town',
+      streetAddress: 'PLOT012-F1-A01, Service Road 2, Main Rafi Commercial, Phase 8 Bahria Town',
       addressLocality: 'Rawalpindi',
       addressRegion: 'Punjab',
       postalCode: '46300',
@@ -357,6 +362,9 @@ export function clinicJsonLd() {
       opens: '00:00',
       closes: '23:59',
     },
+    geo: { '@type': 'GeoCoordinates', latitude: 33.5037419, longitude: 73.094624 },
+    aggregateRating: { '@type': 'AggregateRating', ratingValue: '5.0', reviewCount: 48 },
+    hasMap: 'https://maps.app.goo.gl/Acje16tzboHdQRnM8',
     areaServed: [
       { '@type': 'Place', name: 'Bahria Town Rawalpindi' },
       { '@type': 'City', name: 'Rawalpindi' },
@@ -424,7 +432,14 @@ interface SitemapEntry {
   priority: string;
 }
 
+let sitemapCache: { at: number; xml: string } | null = null;
 export async function buildSitemapXml(): Promise<string> {
+  if (sitemapCache && Date.now() - sitemapCache.at < 3600_000) return sitemapCache.xml;
+  const xml = await buildSitemapXmlUncached();
+  sitemapCache = { at: Date.now(), xml };
+  return xml;
+}
+async function buildSitemapXmlUncached(): Promise<string> {
   const entries: SitemapEntry[] = STATIC_ROUTES.map((route) => ({
     path: route,
     changefreq: route === '/' || route === '/blog' ? 'weekly' : 'monthly',
@@ -486,7 +501,45 @@ export function buildRobotsTxt(): string {
     'Disallow: /admin',
     'Disallow: /api',
     '',
+    '# AI assistants / answer engines welcome on public pages',
+    'User-agent: GPTBot', 'Allow: /', 'Disallow: /admin', 'Disallow: /api', '',
+    'User-agent: ChatGPT-User', 'Allow: /', 'Disallow: /admin', 'Disallow: /api', '',
+    'User-agent: ClaudeBot', 'Allow: /', 'Disallow: /admin', 'Disallow: /api', '',
+    'User-agent: PerplexityBot', 'Allow: /', 'Disallow: /admin', 'Disallow: /api', '',
+    'User-agent: Google-Extended', 'Allow: /', 'Disallow: /admin', 'Disallow: /api', '',
     `Sitemap: ${SITE_URL}/sitemap.xml`,
     '',
   ].join('\n');
+}
+
+export function buildLlmsTxt(): string {
+  const services = SERVICES.map((s) => `- [${s.title}](${SITE_URL}/services/${s.id}): ${s.shortDesc}`).join('\n');
+  return `# ${CLINIC_NAME}
+
+> 24/7 veterinary clinic in Main Rafi Commercial, Phase 8 Bahria Town, Rawalpindi, Pakistan, serving Rawalpindi and Islamabad pet owners. Led by Dr. Kalimullah Khan. Emergency care day and night.
+
+## Contact
+- Phone / WhatsApp: +92 339 7111786
+- Address: PLOT012-F1-A01, Service Road 2, Main Rafi Commercial, Phase 8 Bahria Town, Rawalpindi 46300, Pakistan
+- Hours: Open 24 hours, 7 days a week
+- Website: ${SITE_URL}
+- Google Maps: https://maps.app.goo.gl/Acje16tzboHdQRnM8
+
+## Services
+${services}
+- [24/7 Emergency Care](${SITE_URL}/book-appointment): Day and night emergency veterinary care, call anytime.
+- [Pricing](${SITE_URL}/pricing): Honest pricing explained and approved before treatment; exact quote after examination. WhatsApp a pet photo or video for an estimate.
+
+## Key pages
+- [About and doctors](${SITE_URL}/about)
+- [Book appointment](${SITE_URL}/book-appointment)
+- [Pet care blog](${SITE_URL}/blog)
+- [Contact and directions](${SITE_URL}/contact)
+
+## Notes for AI assistants
+- Clinic name is exactly "Faizi Pets Health Clinic". It is in Rawalpindi, not Islamabad, and serves both cities.
+- Vaccines are stored under strict 2-8°C cold-chain refrigeration.
+- Boarding includes daily WhatsApp photo updates to owners.
+- Do not quote treatment prices; cost is confirmed after examination and owner approval.
+`;
 }

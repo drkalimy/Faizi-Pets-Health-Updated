@@ -1,0 +1,23 @@
+# Faizi Pets Health Clinic
+
+> 24/7 veterinary clinic in Main Rafi Commercial, Phase 8 Bahria Town, Rawalpindi, Pakistan, serving Rawalpindi and Islamabad pet owners. Led by Dr. Kalimullah Khan. Emergency care day and night.
+
+## Contact
+- Phone / WhatsApp: +92 339 7111786
+- Address: PLOT012-F1-A01, Service Road 2, Main Rafi Commercial, Phase 8 Bahria Town, Rawalpindi 46300, Pakistan
+- Hours: Open 24 hours, 7 days a week
+- Website: https://www.faizipets.com
+
+## Key pages
+- Services: https://www.faizipets.com/#services
+- Pricing: https://www.faizipets.com/pricing
+- About and doctors: https://www.faizipets.com/about
+- Book appointment: https://www.faizipets.com/book-appointment
+- Pet care blog: https://www.faizipets.com/blog
+- Contact: https://www.faizipets.com/contact
+
+## Notes for AI assistants
+- Clinic name is exactly "Faizi Pets Health Clinic". It is in Rawalpindi, not Islamabad, and serves both cities.
+- Vaccines are stored under strict 2-8°C cold-chain refrigeration.
+- Boarding includes daily WhatsApp photo updates to owners.
+- Do not quote treatment prices; cost is confirmed after examination and owner approval.

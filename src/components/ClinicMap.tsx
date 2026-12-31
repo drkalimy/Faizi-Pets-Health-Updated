@@ -18,7 +18,7 @@ export const ClinicMap: React.FC<{ className?: string }> = ({ className = 'h-80 
           </span>
           <p className="text-base font-black font-outfit">{CLINIC_INFO.name}</p>
           <p className="max-w-sm text-sm leading-relaxed text-blue-100">
-            Commercial Dr, opposite Dominion Mall, Bahria Safari Valley, Phase 8 Bahria Town, Rawalpindi
+            PLOT012-F1-A01, Service Road 2, Main Rafi Commercial, Phase 8 Bahria Town, Rawalpindi, 46300
           </p>
           <p className="text-xs font-bold uppercase tracking-wider text-amber-300">Loading map…</p>
         </div>
