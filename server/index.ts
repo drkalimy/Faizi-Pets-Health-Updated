@@ -212,7 +212,7 @@ const STATIC_META: Record<string, { title: string; description: string; heading:
     title: `Our Doctors — Vets in Bahria Town Rawalpindi | ${CLINIC_NAME}`,
     description:
       'Meet Dr. Kalimullah Khan (DVM, M.Phil Physiology, PhD in Microbiology) and Dr. Zabaat Faizi (DVM, MPhil Animal Nutrition) at Faizi Pets Health Clinic, Bahria Town Phase 8, Rawalpindi — open 24/7.',
-    heading: 'Meet Our Doctors',
+    heading: 'Director of Faizi Pets',
   },
   '/contact': {
     title: `Contact Our 24/7 Vet Clinic in Bahria Town Rawalpindi | ${CLINIC_NAME}`,
