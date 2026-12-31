@@ -306,7 +306,7 @@ function replaceOrInsertMeta(
 
 export function injectSeo(shell: string, meta: SeoMeta): string {
   const canonical = meta.canonicalUrl ? absoluteUrl(meta.canonicalUrl) : absoluteUrl(meta.canonicalPath);
-  const image = meta.image ? absoluteUrl(meta.image) : `${SITE_URL}/images/webp/doctor2.webp`;
+  const image = meta.image ? absoluteUrl(meta.image) : `${SITE_URL}/images/og-image.jpg`;
   let html = shell;
 
   html = /<title>[\s\S]*?<\/title>/i.test(html)
@@ -321,6 +321,11 @@ export function injectSeo(shell: string, meta: SeoMeta): string {
   html = replaceOrInsertMeta(html, 'property', 'og:description', meta.description);
   html = replaceOrInsertMeta(html, 'property', 'og:url', canonical);
   html = replaceOrInsertMeta(html, 'property', 'og:image', image);
+  if (!meta.image) {
+    html = replaceOrInsertMeta(html, 'property', 'og:image:type', 'image/jpeg');
+    html = replaceOrInsertMeta(html, 'property', 'og:image:width', '1200');
+    html = replaceOrInsertMeta(html, 'property', 'og:image:height', '630');
+  }
   if (meta.imageAlt) html = replaceOrInsertMeta(html, 'property', 'og:image:alt', meta.imageAlt);
   html = replaceOrInsertMeta(html, 'name', 'twitter:card', 'summary_large_image');
   html = replaceOrInsertMeta(html, 'name', 'twitter:title', meta.title);

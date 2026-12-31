@@ -39,10 +39,9 @@ export function setPageMeta(meta: PageMeta) {
   upsertMeta('meta[name="twitter:title"]', { name: 'twitter:title', content: meta.title });
   upsertMeta('meta[property="og:type"]', { property: 'og:type', content: meta.type || 'website' });
   upsertMeta('meta[property="og:url"]', { property: 'og:url', content: url });
-  if (meta.image) {
-    upsertMeta('meta[property="og:image"]', { property: 'og:image', content: meta.image });
-    upsertMeta('meta[name="twitter:image"]', { name: 'twitter:image', content: meta.image });
-  }
+  const image = meta.image || `${window.location.origin}/images/og-image.jpg`;
+  upsertMeta('meta[property="og:image"]', { property: 'og:image', content: image });
+  upsertMeta('meta[name="twitter:image"]', { name: 'twitter:image', content: image });
 
   let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
   if (!canonical) {
