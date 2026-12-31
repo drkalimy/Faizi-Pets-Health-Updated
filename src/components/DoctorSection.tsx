@@ -14,7 +14,7 @@ export const DoctorSection: React.FC<DoctorSectionProps> = ({ onOpenBooking }) =
 
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-10 space-y-3">
-          <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-extrabold bg-sky-100 text-sky-700 uppercase tracking-wider border border-sky-200">
+          <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-extrabold bg-brand-50 text-brand-800 uppercase tracking-wider border border-brand-200">
             <Award className="w-3.5 h-3.5" />
             Meet the vets
           </span>

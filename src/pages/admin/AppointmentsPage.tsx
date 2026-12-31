@@ -160,7 +160,7 @@ export default function AppointmentsPage() {
                   href={whatsappLink(appt)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-bold text-white hover:bg-emerald-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#25D366] px-3 py-2 text-xs font-bold text-[#0b2145] hover:bg-amber-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#128C4B]"
                 >
                   <MessageSquare className="h-3.5 w-3.5" /> WhatsApp
                 </a>

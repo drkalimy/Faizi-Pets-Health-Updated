@@ -1,8 +1,8 @@
 import React from 'react';
 import { ClinicMap } from './ClinicMap';
 import { CLINIC_INFO } from '../data/clinicData';
-import { SocialButtons } from './SocialButtons';
-import { MapPin, Phone, MessageSquare, Clock, Navigation, Mail, ExternalLink, ShieldCheck } from 'lucide-react';
+import { SocialButtons, WhatsAppIcon } from './SocialButtons';
+import { MapPin, Phone, Clock, Navigation, Mail, ExternalLink, ShieldCheck } from 'lucide-react';
 
 export const ContactSection: React.FC = () => {
   return (
@@ -11,7 +11,7 @@ export const ContactSection: React.FC = () => {
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-          <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-extrabold bg-sky-100 text-sky-700 uppercase tracking-widest border border-sky-200">
+          <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-extrabold bg-brand-50 text-brand-800 uppercase tracking-widest border border-brand-200">
             <MapPin className="w-3.5 h-3.5" />
             Find Us in Rawalpindi
           </span>
@@ -29,7 +29,7 @@ export const ContactSection: React.FC = () => {
           <div className="lg:col-span-5 space-y-4">
             
             {/* Address Card */}
-            <div className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm space-y-3">
+            <div className="brand-card bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm space-y-3">
               <div className="w-10 h-10 rounded-xl bg-red-50 text-[#92140C] flex items-center justify-center font-bold">
                 <MapPin className="w-5 h-5" />
               </div>
@@ -52,8 +52,8 @@ export const ContactSection: React.FC = () => {
             </div>
 
             {/* Phone & WhatsApp Card */}
-            <div className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#0F2C59] flex items-center justify-center font-bold">
+            <div className="brand-card bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-brand-50 text-[#0F2C59] flex items-center justify-center font-bold">
                 <Phone className="w-5 h-5" />
               </div>
               <div>
@@ -70,9 +70,9 @@ export const ContactSection: React.FC = () => {
                     href={`https://wa.me/${CLINIC_INFO.whatsappNumber}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center px-4 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs hover:bg-emerald-700 transition-all flex items-center gap-1.5"
+                    className="inline-flex min-h-11 items-center px-4 py-2.5 rounded-xl bg-[#25D366] text-[#0b2145] font-bold text-xs hover:brightness-95 transition-all flex items-center gap-1.5"
                   >
-                    <MessageSquare className="w-3.5 h-3.5" />
+                    <WhatsAppIcon className="w-3.5 h-3.5" />
                     <span>WhatsApp Chat</span>
                   </a>
                 </div>
@@ -80,21 +80,21 @@ export const ContactSection: React.FC = () => {
             </div>
 
             {/* Social Card */}
-            <div className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm space-y-3">
+            <div className="brand-card bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm space-y-3">
               <h3 className="font-bold text-slate-900 text-lg font-outfit">Follow Faizi Pets Health Clinic</h3>
               <p className="text-slate-600 text-sm">Pet care updates, clinic news and quick WhatsApp chat.</p>
               <SocialButtons />
             </div>
 
             {/* Hours Card */}
-            <div className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold">
+            <div className="brand-card bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-800 flex items-center justify-center font-bold">
                 <Clock className="w-5 h-5" />
               </div>
               <div>
                 <h3 className="font-bold text-slate-900 text-lg font-outfit">Operating Hours</h3>
                 <div className="mt-2 text-xs space-y-1">
-                  <div className="flex justify-between font-bold text-emerald-700">
+                  <div className="flex justify-between font-bold text-amber-800">
                     <span>Monday - Sunday (All Days)</span>
                     <span>24 Hours Open</span>
                   </div>
@@ -113,13 +113,13 @@ export const ContactSection: React.FC = () => {
           </div>
 
           {/* Right Column: Google Maps Embed */}
-          <div className="lg:col-span-7 bg-white rounded-3xl p-4 sm:p-6 border border-slate-200 shadow-xl space-y-4">
+          <div className="brand-card lg:col-span-7 bg-white rounded-3xl p-4 sm:p-6 border border-slate-200 shadow-xl space-y-4">
             <div className="flex items-center justify-between px-2">
               <span className="text-xs font-black text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
                 <Navigation className="w-4 h-4 text-[#92140C]" />
                 <span>Google Maps Location</span>
               </span>
-              <span className="text-[10px] bg-emerald-100 text-emerald-800 font-extrabold px-2.5 py-0.5 rounded-full">
+              <span className="text-[10px] bg-amber-100 text-amber-900 font-extrabold px-2.5 py-0.5 rounded-full">
                 Bahria Safari Valley Phase 8
               </span>
             </div>

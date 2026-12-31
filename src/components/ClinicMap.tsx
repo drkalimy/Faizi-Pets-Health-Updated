@@ -17,7 +17,7 @@ export const ClinicMap: React.FC<{ className?: string }> = ({ className = 'h-80 
             <MapPin className="h-7 w-7" />
           </span>
           <p className="text-base font-black font-outfit">{CLINIC_INFO.name}</p>
-          <p className="max-w-sm text-sm leading-relaxed text-blue-100">
+          <p className="max-w-sm text-sm leading-relaxed text-slate-200">
             PLOT012-F1-A01, Service Road 2, Main Rafi Commercial, Phase 8 Bahria Town, Rawalpindi, 46300
           </p>
           <p className="text-xs font-bold uppercase tracking-wider text-amber-300">Loading map…</p>

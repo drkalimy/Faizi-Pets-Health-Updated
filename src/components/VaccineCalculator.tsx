@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { CLINIC_INFO } from '../data/clinicData';
-import { Syringe, Calendar, CheckCircle2, ShieldAlert, MessageSquare, Calculator } from 'lucide-react';
+import { WhatsAppIcon } from './SocialButtons';
+import { Syringe, Calendar, CheckCircle2, ShieldAlert, Calculator } from 'lucide-react';
 
 export const VaccineCalculator: React.FC = () => {
   const [petCategory, setPetCategory] = useState<'puppy' | 'kitten' | 'adult_dog' | 'adult_cat'>('puppy');
@@ -44,12 +45,12 @@ export const VaccineCalculator: React.FC = () => {
     <section id="vaccine-calculator" className="scroll-mt-24 py-16 bg-[#F8FAFC] border-y border-slate-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="bg-white rounded-[32px] p-6 sm:p-10 shadow-xl border border-slate-100">
+        <div className="brand-card bg-white rounded-[32px] p-6 sm:p-10 shadow-xl border border-slate-100">
           <div className="grid lg:grid-cols-12 gap-8 items-center">
             
             {/* Left Column: Intro */}
             <div className="lg:col-span-5 space-y-4">
-              <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-extrabold bg-sky-100 text-sky-700 uppercase tracking-widest border border-sky-200">
+              <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-extrabold bg-brand-50 text-brand-800 uppercase tracking-widest border border-brand-200">
                 <Calculator className="w-3.5 h-3.5" />
                 Interactive Pet Health Tool
               </span>
@@ -64,7 +65,7 @@ export const VaccineCalculator: React.FC = () => {
               <div className="grid grid-cols-2 gap-2 pt-2">
                 <button
                   onClick={() => setPetCategory('puppy')}
-                  className={`p-3 rounded-xl border text-xs font-bold transition-all ${
+                  className={`min-h-11 p-3 rounded-xl border text-xs font-bold transition ${
                     petCategory === 'puppy'
                       ? 'bg-[#92140C] text-white border-[#92140C] shadow-md'
                       : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
@@ -74,7 +75,7 @@ export const VaccineCalculator: React.FC = () => {
                 </button>
                 <button
                   onClick={() => setPetCategory('kitten')}
-                  className={`p-3 rounded-xl border text-xs font-bold transition-all ${
+                  className={`min-h-11 p-3 rounded-xl border text-xs font-bold transition ${
                     petCategory === 'kitten'
                       ? 'bg-[#92140C] text-white border-[#92140C] shadow-md'
                       : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
@@ -84,7 +85,7 @@ export const VaccineCalculator: React.FC = () => {
                 </button>
                 <button
                   onClick={() => setPetCategory('adult_dog')}
-                  className={`p-3 rounded-xl border text-xs font-bold transition-all ${
+                  className={`min-h-11 p-3 rounded-xl border text-xs font-bold transition ${
                     petCategory === 'adult_dog'
                       ? 'bg-[#0F2C59] text-white border-[#0F2C59] shadow-md'
                       : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
@@ -94,7 +95,7 @@ export const VaccineCalculator: React.FC = () => {
                 </button>
                 <button
                   onClick={() => setPetCategory('adult_cat')}
-                  className={`p-3 rounded-xl border text-xs font-bold transition-all ${
+                  className={`min-h-11 p-3 rounded-xl border text-xs font-bold transition ${
                     petCategory === 'adult_cat'
                       ? 'bg-[#0F2C59] text-white border-[#0F2C59] shadow-md'
                       : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
@@ -116,20 +117,20 @@ export const VaccineCalculator: React.FC = () => {
                     max="24"
                     value={ageWeeks}
                     onChange={(e) => setAgeWeeks(parseInt(e.target.value))}
-                    className="w-full accent-[#92140C]"
+                    className="h-11 w-full accent-[#92140C]"
                   />
                 </div>
               )}
             </div>
 
             {/* Right Column: Dynamic Schedule Output */}
-            <div className="lg:col-span-7 bg-[#FDFBF7] p-6 rounded-2xl border border-slate-200 space-y-4">
+            <div className="brand-card lg:col-span-7 bg-[#FDFBF7] p-6 rounded-2xl border border-slate-200 space-y-4">
               <div className="flex items-center justify-between border-b border-slate-200 pb-3">
                 <span className="text-xs font-black text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
                   <Syringe className="w-4 h-4 text-[#92140C]" />
                   <span>Calculated Vaccine Milestones</span>
                 </span>
-                <span className="text-[10px] bg-emerald-100 text-emerald-800 font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-200">
+                <span className="text-[10px] bg-amber-100 text-amber-900 font-extrabold px-2.5 py-0.5 rounded-full border border-amber-200">
                   100% Cold-Chain Preserved
                 </span>
               </div>
@@ -144,7 +145,7 @@ export const VaccineCalculator: React.FC = () => {
                     <span className={`px-2.5 py-1 rounded-full text-[10px] font-black shrink-0 ${
                       item.status.includes('Due')
                         ? 'bg-red-100 text-[#92140C]'
-                        : 'bg-blue-100 text-[#0F2C59]'
+                        : 'bg-brand-100 text-[#0F2C59]'
                     }`}>
                       {item.status}
                     </span>
@@ -157,9 +158,9 @@ export const VaccineCalculator: React.FC = () => {
                   href={`https://wa.me/${CLINIC_INFO.whatsappNumber}?text=Hello%20Dr.%20Faizi%20Pets%20Clinic,%20I%20used%20your%20online%20vaccine%20calculator%20for%20my%20${petCategory}%20and%20would%20like%20to%20book%20a%20vaccination%20appointment.`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3 rounded-xl bg-[#92140C] text-white text-xs font-bold flex items-center justify-center gap-2 hover:bg-[#7a100a] transition-all"
+                  className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-3 text-xs font-extrabold text-[#0b2145] transition hover:brightness-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92140C] focus-visible:ring-offset-2"
                 >
-                  <MessageSquare className="w-4 h-4" />
+                  <WhatsAppIcon className="w-4 h-4" />
                   <span>BOOK THIS VACCINE DOSE ON WHATSAPP</span>
                 </a>
               </div>

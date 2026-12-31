@@ -1,6 +1,7 @@
 import React from 'react';
 import { CLINIC_INFO, DOCTOR_INFO } from '../data/clinicData';
-import { Calendar, Phone, MessageSquare, ShieldCheck, MapPin, Sparkles, CheckCircle2 } from 'lucide-react';
+import { Calendar, Phone, ShieldCheck, MapPin, Sparkles, CheckCircle2 } from 'lucide-react';
+import { WhatsAppIcon } from './SocialButtons';
 
 interface HeroProps {
   onOpenBooking: () => void;
@@ -10,8 +11,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
   return (
     <section id="home" className="relative pt-4 pb-10 lg:pt-8 lg:pb-14 overflow-hidden bg-gradient-to-b from-[#F8FAFC] via-[#F1F5F9] to-[#F8FAFC]">
       {/* Decorative subtle background accents */}
-      <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-sky-100/40 rounded-full blur-3xl pointer-events-none"></div>
-      <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-96 h-96 bg-blue-100/40 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-brand-50/40 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-96 h-96 bg-brand-100/40 rounded-full blur-3xl pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
@@ -21,12 +22,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
             
             {/* Top Pill Tags */}
             <div className="inline-flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-extrabold bg-sky-100 text-sky-800 uppercase tracking-wider border border-sky-200">
-                <ShieldCheck className="w-3.5 h-3.5 text-sky-700" />
+              <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-extrabold bg-brand-50 text-brand-900 uppercase tracking-wider border border-brand-200">
+                <ShieldCheck className="w-3.5 h-3.5 text-brand-800" />
                 Microbiology-led pet clinic
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300 uppercase tracking-wider">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900 border border-amber-300 uppercase tracking-wider">
+                <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
                 OPEN DAY &amp; NIGHT
               </span>
             </div>
@@ -45,19 +46,19 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
             {/* Feature Bullets */}
             <div className="grid sm:grid-cols-2 gap-2.5 py-1 text-sm text-slate-800 font-medium">
               <div className="flex items-center gap-2 bg-white/70 backdrop-blur-xs p-2.5 rounded-xl border border-slate-200/80 shadow-2xs">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-[#92140C] shrink-0" />
                 <span>Vaccines kept cold, 2°C–8°C</span>
               </div>
               <div className="flex items-center gap-2 bg-white/70 backdrop-blur-xs p-2.5 rounded-xl border border-slate-200/80 shadow-2xs">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-[#92140C] shrink-0" />
                 <span>Clean, fresh-air clinic</span>
               </div>
               <div className="flex items-center gap-2 bg-white/70 backdrop-blur-xs p-2.5 rounded-xl border border-slate-200/80 shadow-2xs">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-[#92140C] shrink-0" />
                 <span>Emergency care, day &amp; night</span>
               </div>
               <div className="flex items-center gap-2 bg-white/70 backdrop-blur-xs p-2.5 rounded-xl border border-slate-200/80 shadow-2xs">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-[#92140C] shrink-0" />
                 <span>Grass play lawn for boarders</span>
               </div>
             </div>
@@ -76,9 +77,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
                 href={`https://wa.me/${CLINIC_INFO.whatsappNumber}?text=Hello%20Faizi%20Pets%20Health%20Clinic,%20I%20would%20like%20to%20book%20an%20appointment%20or%20inquire%20about%20services.`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-11 px-5 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md hover:shadow-lg transition-all duration-200 flex items-center gap-2 active:scale-95"
+                className="min-h-11 px-5 py-3.5 rounded-xl bg-[#25D366] hover:brightness-95 text-[#0b2145] font-bold text-sm shadow-md hover:shadow-lg transition-all duration-200 flex items-center gap-2 active:scale-95"
               >
-                <MessageSquare className="w-4 h-4" />
+                <WhatsAppIcon className="w-4 h-4" />
                 <span>WhatsApp us</span>
               </a>
 
@@ -118,7 +119,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
                     height={600}
                     fetchPriority="high"
                     decoding="async"
-                    className="w-full h-72 object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-72 object-cover object-center group-hover:scale-[1.03] transition-transform duration-500"
                   />
                   
                   {/* Floating Doctor Name Overlay */}
@@ -141,12 +142,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
                       <span className="block font-black text-[#92140C] text-sm font-outfit">DVM</span>
                       <span className="text-[10px] text-slate-600 font-medium">UAF</span>
                     </div>
-                    <div className="bg-blue-50/80 p-2.5 rounded-xl border border-blue-100">
+                    <div className="bg-brand-50 p-2.5 rounded-xl border border-brand-100">
                       <span className="block font-black text-[#0F2C59] text-sm font-outfit">M.Phil</span>
                       <span className="text-[10px] text-slate-600 font-medium">Physiology (UVAS)</span>
                     </div>
-                    <div className="bg-emerald-50/80 p-2.5 rounded-xl border border-emerald-100">
-                      <span className="block font-black text-emerald-800 text-sm font-outfit">PhD</span>
+                    <div className="bg-amber-50 p-2.5 rounded-xl border border-amber-200">
+                      <span className="block font-black text-amber-900 text-sm font-outfit">PhD</span>
                       <span className="text-[10px] text-slate-600 font-medium">Microbiology</span>
                     </div>
                   </div>
@@ -160,8 +161,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
                 {/* Floating 24/7 Status Badge on Card Corner */}
                 <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-700">
                   <div className="flex items-center gap-2">
-                    <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></div>
-                    <span>Clinic status: <strong className="text-emerald-700">Open now</strong></span>
+                    <div className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></div>
+                    <span>Clinic status: <strong className="text-amber-800">Open now</strong></span>
                   </div>
                   <a href="#doctor" className="inline-flex min-h-11 items-center text-[#92140C] hover:underline text-xs font-bold">Meet our doctors →</a>
                 </div>

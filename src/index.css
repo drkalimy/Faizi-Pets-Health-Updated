@@ -54,13 +54,13 @@
   }
 
   ::selection {
-    background-color: #0284c7; /* sky-600 */
+    background-color: #92140C; /* deep red */
     color: #fff;
   }
 
   /* Visible keyboard focus everywhere; mouse users are unaffected. */
   :focus-visible {
-    outline: 2px solid #0284c7;
+    outline: 2px solid #92140C;
     outline-offset: 2px;
     border-radius: 2px;
   }
@@ -108,15 +108,15 @@
 
   /* Generic building blocks (admin + public pages may use or ignore these) */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-800 px-5 py-2.5 font-semibold text-white shadow-sm transition hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-800 px-5 min-h-11 py-2.5 font-semibold text-white shadow-sm transition hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#92140C] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-2.5 font-semibold text-slate-800 shadow-sm transition hover:border-brand-300 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 min-h-11 py-2.5 font-semibold text-slate-800 shadow-sm transition hover:border-brand-300 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#92140C] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .input {
-    @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 shadow-sm transition focus:border-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-600/30 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-70;
+    @apply w-full rounded-xl border border-slate-300 bg-white min-h-11 px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 shadow-sm transition focus:border-[#0F2C59] focus:outline-none focus:ring-2 focus:ring-[#0F2C59]/25 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-70;
   }
 
   .label {
@@ -125,6 +125,55 @@
 
   .card {
     @apply rounded-2xl border border-slate-200 bg-white shadow-sm;
+  }
+
+  /* Phase D graphic system: every plain card gets a related branded
+     graphic treatment — navy/deep-red/yellow accent bar plus a subtle
+     paw-dot corner — instead of an empty white box. Decorative only. */
+  .brand-card {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .brand-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: linear-gradient(90deg, #0f2c59 0%, #92140c 62%, #fbbf24 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .brand-card::after {
+    content: "";
+    position: absolute;
+    top: -34px;
+    right: -34px;
+    width: 118px;
+    height: 118px;
+    border-radius: 9999px;
+    background:
+      radial-gradient(circle at 30% 30%, rgb(251 191 36 / 0.20) 0 7px, transparent 8px),
+      radial-gradient(circle at 62% 18%, rgb(146 20 12 / 0.12) 0 5px, transparent 6px),
+      radial-gradient(circle at 72% 52%, rgb(15 44 89 / 0.12) 0 6px, transparent 7px),
+      radial-gradient(circle at 42% 68%, rgb(146 20 12 / 0.10) 0 9px, transparent 10px);
+    pointer-events: none;
+  }
+  .brand-card-dark::after {
+    background:
+      radial-gradient(circle at 30% 30%, rgb(251 191 36 / 0.28) 0 7px, transparent 8px),
+      radial-gradient(circle at 62% 18%, rgb(255 255 255 / 0.16) 0 5px, transparent 6px),
+      radial-gradient(circle at 72% 52%, rgb(255 255 255 / 0.12) 0 6px, transparent 7px),
+      radial-gradient(circle at 42% 68%, rgb(251 191 36 / 0.18) 0 9px, transparent 10px);
+  }
+  /* Paw-dot pattern for navy/red hero & CTA bands (no extra image files,
+     so no duplicated photography). */
+  .paw-pattern {
+    background-image:
+      radial-gradient(circle at 18% 22%, rgb(251 191 36 / 0.16) 0 6px, transparent 7px),
+      radial-gradient(circle at 82% 68%, rgb(255 255 255 / 0.10) 0 8px, transparent 9px),
+      radial-gradient(circle at 64% 16%, rgb(255 255 255 / 0.08) 0 5px, transparent 6px);
+    background-size: 180px 180px, 240px 240px, 150px 150px;
   }
 
   /* -------------------------------------------------------------------------
@@ -160,7 +209,7 @@
   }
 
   .article-content a {
-    @apply font-semibold text-sky-700 underline decoration-sky-300 underline-offset-2 transition hover:text-sky-900 hover:decoration-sky-600;
+    @apply font-semibold text-brand-800 underline decoration-amber-400 underline-offset-2 transition hover:text-[#92140C] hover:decoration-[#92140C];
   }
 
   .article-content strong {
@@ -168,10 +217,10 @@
   }
 
   .article-content ul {
-    @apply my-4 list-disc space-y-2 pl-6 marker:text-sky-600;
+    @apply my-4 list-disc space-y-2 pl-6 marker:text-[#92140C];
   }
   .article-content ol {
-    @apply my-4 list-decimal space-y-2 pl-6 marker:font-semibold marker:text-sky-700;
+    @apply my-4 list-decimal space-y-2 pl-6 marker:font-semibold marker:text-brand-800;
   }
   .article-content li > ul,
   .article-content li > ol {
@@ -179,7 +228,7 @@
   }
 
   .article-content blockquote {
-    @apply my-6 rounded-r-2xl border-l-4 border-sky-600 bg-sky-50 px-5 py-4 text-slate-800 italic;
+    @apply my-6 rounded-r-2xl border-l-4 border-[#92140C] bg-brand-50 px-5 py-4 text-slate-800 italic;
   }
   .article-content blockquote p {
     @apply my-0;

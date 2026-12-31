@@ -83,12 +83,12 @@ export default function DashboardPage() {
 
       const baseCards: StatCard[] = [
         { label: 'Total Posts', value: String(totalPosts), icon: <FileText className="h-6 w-6 text-[#0F2C59]" />, to: '/admin/posts' },
-        { label: 'Published', value: String(published), icon: <Globe className="h-6 w-6 text-emerald-600" />, to: '/admin/posts' },
+        { label: 'Published', value: String(published), icon: <Globe className="h-6 w-6 text-[#92140C]" />, to: '/admin/posts' },
         { label: 'Drafts', value: String(drafts), icon: <FileEdit className="h-6 w-6 text-amber-600" />, to: '/admin/posts' },
         { label: 'Appointments', value: String(totalAppointments), icon: <CalendarCheck className="h-6 w-6 text-[#92140C]" />, to: '/admin/appointments' },
         { label: 'Pending Appointments', value: String(pendingAppointments), icon: <Clock3 className="h-6 w-6 text-amber-600" />, to: '/admin/appointments' },
-        { label: 'Categories', value: String(num('totalCategories', 'categories') ?? catsRes.categories.length), icon: <FolderOpen className="h-6 w-6 text-sky-700" />, to: '/admin/categories' },
-        { label: 'Tags', value: String(num('totalTags', 'tags') ?? tagsRes.tags.length), icon: <Tags className="h-6 w-6 text-indigo-600" />, to: '/admin/tags' },
+        { label: 'Categories', value: String(num('totalCategories', 'categories') ?? catsRes.categories.length), icon: <FolderOpen className="h-6 w-6 text-brand-800" />, to: '/admin/categories' },
+        { label: 'Tags', value: String(num('totalTags', 'tags') ?? tagsRes.tags.length), icon: <Tags className="h-6 w-6 text-[#0F2C59]" />, to: '/admin/tags' },
       ];
 
       // Surface any extra numeric stats the API returns that we don't already show.

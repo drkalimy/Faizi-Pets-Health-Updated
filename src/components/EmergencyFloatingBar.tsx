@@ -1,58 +1,62 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { CLINIC_INFO } from '../data/clinicData';
-import { Phone, MessageSquare, Calendar, Navigation } from 'lucide-react';
+import { Phone, Calendar, Navigation } from 'lucide-react';
+import { WhatsAppIcon } from './SocialButtons';
 
-interface FloatingBarProps {
-  onOpenBooking?: () => void;
-}
-
-export const EmergencyFloatingBar: React.FC<FloatingBarProps> = () => {
+/**
+ * Sticky bottom action bar — always visible on every public page.
+ * Call (phone icon, navy) · WhatsApp (brand glyph, WhatsApp green) ·
+ * Book Visit (calendar icon, deep red). Every target is at least
+ * 48px tall; the footer carries matching bottom padding so the bar
+ * never covers footer content, and the back-to-top button sits
+ * above it and hides when the footer is on screen (see App.tsx).
+ */
+export const EmergencyFloatingBar: React.FC<{ onOpenBooking?: () => void }> = () => {
+  const base =
+    'min-h-12 rounded-xl px-1.5 py-2.5 text-xs font-extrabold sm:px-2 sm:text-sm flex items-center justify-center gap-1.5 transition active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950';
   return (
-    <div className="fixed bottom-0 inset-x-0 z-40 bg-slate-950/90 backdrop-blur-md text-white border-t border-slate-800 px-2 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] sm:px-3 sm:pt-3 sm:pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-2xl">
-      <div className="max-w-4xl mx-auto flex items-center justify-between gap-2">
-        
-        {/* Call CTA */}
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#071633]/95 px-2 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] text-white shadow-2xl backdrop-blur-md sm:px-3 sm:pt-3 sm:pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+      <div className="mx-auto flex max-w-4xl items-center justify-between gap-2">
         <a
           href={`tel:${CLINIC_INFO.phoneRaw}`}
-          className="flex-[1.25] min-h-11 py-2.5 px-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all active:scale-95 border border-slate-700"
+          aria-label={`Call Faizi Pets Health Clinic at ${CLINIC_INFO.phone}`}
+          className={`${base} flex-[1.25] border border-white/20 bg-[#0F2C59] text-white hover:bg-[#123a73]`}
         >
-          <Phone className="w-4 h-4 text-amber-400" />
-          <span className="hidden xs:inline">CALL</span>
-          <span className="whitespace-nowrap text-[11px] sm:text-sm tracking-tight">0339-7111786</span>
+          <Phone className="h-5 w-5 shrink-0 text-amber-400" aria-hidden="true" />
+          <span className="whitespace-nowrap tracking-tight">
+            <span className="hidden min-[420px]:inline">CALL </span>
+            {CLINIC_INFO.phone}
+          </span>
         </a>
-
-        {/* WhatsApp CTA */}
         <a
-          href={`https://wa.me/${CLINIC_INFO.whatsappNumber}?text=Hello%20Dr.%20Faizi%20Pets%20Health%20Clinic,%20I%20need%20assistance.`}
+          href={`https://wa.me/${CLINIC_INFO.whatsappNumber}?text=Hello%20Faizi%20Pets%20Health%20Clinic,%20I%20need%20assistance.`}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex-1 min-h-11 py-2.5 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all active:scale-95 shadow-sm"
+          aria-label="Chat with Faizi Pets Health Clinic on WhatsApp (opens in new tab)"
+          className={`${base} flex-1 bg-[#25D366] text-[#0b2145] shadow-sm hover:brightness-95`}
         >
-          <MessageSquare className="w-4 h-4" />
+          <WhatsAppIcon className="h-5 w-5 shrink-0" />
           <span className="whitespace-nowrap">WHATSAPP</span>
         </a>
-
-        {/* Book Appointment CTA */}
         <Link
           to="/book-appointment"
-          className="flex-1 min-h-11 py-2.5 px-2 rounded-xl bg-[#92140C] hover:bg-[#7a100a] text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all active:scale-95 shadow-md cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          aria-label="Book an appointment at Faizi Pets Health Clinic"
+          className={`${base} flex-1 bg-[#92140C] text-white shadow-md hover:bg-[#7a100a]`}
         >
-          <Calendar className="w-4 h-4" />
+          <Calendar className="h-5 w-5 shrink-0" aria-hidden="true" />
           <span className="whitespace-nowrap">BOOK VISIT</span>
         </Link>
-
-        {/* Get Directions CTA */}
         <a
           href={CLINIC_INFO.googleMapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="hidden md:flex min-h-11 py-2.5 px-3 rounded-xl bg-[#0F2C59] hover:bg-blue-900 text-white font-bold text-xs items-center justify-center gap-1.5 transition-all active:scale-95 border border-blue-800"
+          aria-label="Get directions to Faizi Pets Health Clinic (opens in new tab)"
+          className={`${base} hidden border border-white/20 bg-[#0F2C59] px-3 text-white hover:bg-[#123a73] md:flex`}
         >
-          <Navigation className="w-4 h-4 text-amber-300" />
+          <Navigation className="h-5 w-5 shrink-0 text-amber-300" aria-hidden="true" />
           <span>DIRECTIONS</span>
         </a>
-
       </div>
     </div>
   );

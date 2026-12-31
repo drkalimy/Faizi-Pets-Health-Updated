@@ -9,7 +9,6 @@ import {
   Clock,
   Copy,
   Facebook,
-  MessageSquare,
   PawPrint,
   Search,
   Tag,
@@ -30,11 +29,12 @@ import { formatDate, readingTime } from '../lib/utils';
 import { CLINIC_INFO } from '../data/clinicData';
 import { Breadcrumb, ErrorState, LoadingState, PageHero, PostCard, focusRing } from './shared';
 import { BrandCtaBand } from '../components/BrandSections';
+import { WhatsAppIcon } from '../components/SocialButtons';
 
 function CategoryChips({ categories, activeSlug }: { categories: CategoryRef[]; activeSlug?: string }) {
   if (!categories.length) return null;
   const chip = (active: boolean) =>
-    `rounded-full border px-4 py-2 text-xs font-extrabold uppercase tracking-wider transition ${focusRing} ${
+    `inline-flex min-h-11 items-center rounded-full border px-4 py-2 text-xs font-extrabold uppercase tracking-wider transition ${focusRing} ${
       active
         ? 'border-[#92140C] bg-[#92140C] text-white shadow-md'
         : 'border-slate-200 bg-white text-slate-600 hover:border-red-200 hover:bg-red-50 hover:text-[#92140C]'
@@ -63,7 +63,7 @@ function CategoryChips({ categories, activeSlug }: { categories: CategoryRef[]; 
 
 function EmptyBlog({ searching, onClear }: { searching?: boolean; onClear?: () => void }) {
   return (
-    <div className="mx-auto max-w-xl rounded-3xl border border-slate-100 bg-white px-6 py-14 text-center shadow-sm sm:px-10">
+    <div className="brand-card mx-auto max-w-xl rounded-3xl border border-slate-100 bg-white px-6 py-14 text-center shadow-sm sm:px-10">
       <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-red-50 text-[#92140C]">
         <PawPrint className="h-8 w-8" aria-hidden="true" />
       </span>
@@ -80,7 +80,7 @@ function EmptyBlog({ searching, onClear }: { searching?: boolean; onClear?: () =
           <button
             type="button"
             onClick={onClear}
-            className={`rounded-xl bg-[#0F2C59] px-5 py-3 text-sm font-extrabold text-white shadow-md transition hover:bg-[#123a73] ${focusRing}`}
+            className={`inline-flex min-h-11 items-center rounded-xl bg-[#0F2C59] px-5 py-3 text-sm font-extrabold text-white shadow-md transition hover:bg-[#123a73] ${focusRing}`}
           >
             Clear Search
           </button>
@@ -88,7 +88,7 @@ function EmptyBlog({ searching, onClear }: { searching?: boolean; onClear?: () =
           <>
             <Link
               to="/book-appointment"
-              className={`inline-flex items-center gap-2 rounded-xl bg-[#92140C] px-5 py-3 text-sm font-extrabold text-white shadow-md transition hover:bg-[#7a100a] ${focusRing}`}
+              className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#92140C] px-5 py-3 text-sm font-extrabold text-white shadow-md transition hover:bg-[#7a100a] ${focusRing}`}
             >
               <Calendar className="h-4 w-4" /> Book Appointment
             </Link>
@@ -96,9 +96,9 @@ function EmptyBlog({ searching, onClear }: { searching?: boolean; onClear?: () =
               href={`https://wa.me/${CLINIC_INFO.whatsappNumber}`}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-extrabold text-white shadow-md transition hover:bg-emerald-500 ${focusRing}`}
+              className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#25D366] px-5 py-3 text-sm font-extrabold text-[#0b2145] shadow-md transition hover:brightness-95 ${focusRing}`}
             >
-              <MessageSquare className="h-4 w-4" /> WhatsApp Us
+              <WhatsAppIcon className="h-4 w-4" /> WhatsApp Us
             </a>
           </>
         )}
@@ -217,7 +217,7 @@ export function BlogPage() {
                     type="button"
                     disabled={page <= 1}
                     onClick={() => setPage((p) => Math.max(1, p - 1))}
-                    className={`inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition enabled:hover:border-red-200 enabled:hover:text-[#92140C] disabled:opacity-40 ${focusRing}`}
+                    className={`inline-flex min-h-11 items-center gap-1 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition enabled:hover:border-red-200 enabled:hover:text-[#92140C] disabled:opacity-40 ${focusRing}`}
                   >
                     <ChevronLeft className="h-4 w-4" /> Previous
                   </button>
@@ -228,7 +228,7 @@ export function BlogPage() {
                     type="button"
                     disabled={page >= totalPages}
                     onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                    className={`inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition enabled:hover:border-red-200 enabled:hover:text-[#92140C] disabled:opacity-40 ${focusRing}`}
+                    className={`inline-flex min-h-11 items-center gap-1 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition enabled:hover:border-red-200 enabled:hover:text-[#92140C] disabled:opacity-40 ${focusRing}`}
                   >
                     Next <ChevronRight className="h-4 w-4" />
                   </button>
@@ -303,7 +303,7 @@ export function BlogCategoryPage() {
           {loading ? (
             <LoadingState label="Loading articles…" />
           ) : notFound ? (
-            <div className="mx-auto max-w-xl rounded-3xl border border-slate-100 bg-white px-6 py-14 text-center shadow-sm">
+            <div className="brand-card mx-auto max-w-xl rounded-3xl border border-slate-100 bg-white px-6 py-14 text-center shadow-sm">
               <h2 className="text-2xl font-black text-slate-900 font-outfit">Category not found</h2>
               <p className="mt-2 text-sm text-slate-600">This blog category does not exist or has been removed.</p>
               <Link
@@ -423,7 +423,7 @@ export function BlogPostPage() {
         {error && !notFound ? (
           <ErrorState message={error} onRetry={load} />
         ) : (
-          <div className="mx-auto max-w-xl rounded-3xl border border-slate-100 bg-white px-6 py-14 text-center shadow-sm">
+          <div className="brand-card mx-auto max-w-xl rounded-3xl border border-slate-100 bg-white px-6 py-14 text-center shadow-sm">
             <h1 className="text-2xl font-black text-slate-900 font-outfit">Article not found</h1>
             <p className="mt-2 text-sm text-slate-600">
               This article may have been moved or unpublished. Browse our latest pet care guides instead.
@@ -508,7 +508,7 @@ export function BlogPostPage() {
           />
         )}
 
-        <div className="mt-4 rounded-3xl border border-slate-100 bg-white px-6 py-6 shadow-sm sm:px-9 sm:py-8">
+        <div className="brand-card mt-4 rounded-3xl border border-slate-100 bg-white px-6 py-6 shadow-sm sm:px-9 sm:py-8">
           <MarkdownContent content={post.content || ''} />
         </div>
 
@@ -521,7 +521,7 @@ export function BlogPostPage() {
               <Link
                 key={tag.slug}
                 to={`/blog?search=${encodeURIComponent(tag.name)}`}
-                className={`rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-600 transition hover:border-red-200 hover:bg-red-50 hover:text-[#92140C] ${focusRing}`}
+                className={`inline-flex min-h-11 items-center rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-600 transition hover:border-red-200 hover:bg-red-50 hover:text-[#92140C] ${focusRing}`}
               >
                 #{tag.name}
               </Link>
@@ -530,21 +530,21 @@ export function BlogPostPage() {
         )}
 
         {/* Share */}
-        <div className="mt-8 flex flex-wrap items-center gap-3 rounded-3xl border border-slate-100 bg-white px-6 py-5 shadow-sm">
+        <div className="brand-card mt-8 flex flex-wrap items-center gap-3 rounded-3xl border border-slate-100 bg-white px-6 py-5 shadow-sm">
           <span className="text-xs font-extrabold uppercase tracking-widest text-slate-400">Share this article</span>
           <a
             href={`https://wa.me/?text=${encodeURIComponent(`${post.title} — ${shareUrl}`)}`}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-emerald-500 ${focusRing}`}
+            className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#25D366] px-4 py-2.5 text-xs font-extrabold text-[#0b2145] transition hover:brightness-95 ${focusRing}`}
           >
-            <MessageSquare className="h-4 w-4" /> WhatsApp
+            <WhatsAppIcon className="h-4 w-4" /> WhatsApp
           </a>
           <a
             href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex items-center gap-2 rounded-xl bg-[#1877F2] px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-[#1466d6] ${focusRing}`}
+            className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#1877F2] px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-[#1466d6] ${focusRing}`}
           >
             <Facebook className="h-4 w-4" /> Facebook
           </a>
@@ -552,9 +552,9 @@ export function BlogPostPage() {
             type="button"
             onClick={copyLink}
             aria-live="polite"
-            className={`inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-extrabold text-slate-700 transition hover:border-red-200 hover:text-[#92140C] ${focusRing}`}
+            className={`inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-extrabold text-slate-700 transition hover:border-red-200 hover:text-[#92140C] ${focusRing}`}
           >
-            {copied ? <Check className="h-4 w-4 text-emerald-600" /> : <Copy className="h-4 w-4" />}
+            {copied ? <Check className="h-4 w-4 text-[#92140C]" /> : <Copy className="h-4 w-4" />}
             {copied ? 'Link Copied!' : 'Copy Link'}
           </button>
         </div>

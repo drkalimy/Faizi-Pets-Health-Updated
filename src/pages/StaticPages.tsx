@@ -38,12 +38,12 @@ export function AboutPage() {
       <div className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { icon: <Clock className="h-5 w-5 text-emerald-600" />, label: 'Opening Hours', value: CLINIC_INFO.hours },
+            { icon: <Clock className="h-5 w-5 text-[#92140C]" />, label: 'Opening Hours', value: CLINIC_INFO.hours },
             { icon: <MapPin className="h-5 w-5 text-[#92140C]" />, label: 'Location', value: CLINIC_INFO.address },
             { icon: <Phone className="h-5 w-5 text-[#0F2C59]" />, label: 'Phone / WhatsApp', value: CLINIC_INFO.phoneFormatted },
             { icon: <Mail className="h-5 w-5 text-amber-600" />, label: 'Email', value: CLINIC_INFO.email },
           ].map((item) => (
-            <div key={item.label} className="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm">
+            <div key={item.label} className="brand-card rounded-3xl border border-slate-100 bg-white p-6 shadow-sm">
               <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F8F6F0]">{item.icon}</span>
               <p className="mt-3 text-[11px] font-extrabold uppercase tracking-widest text-slate-400">{item.label}</p>
               <p className="mt-1 text-sm font-bold leading-relaxed text-slate-800">{item.value}</p>
@@ -53,7 +53,7 @@ export function AboutPage() {
       </div>
       <DoctorSection onOpenBooking={() => navigate('/book-appointment')} />
       <div className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
-        <section aria-labelledby="about-services" className="rounded-3xl border border-slate-100 bg-white p-7 shadow-sm sm:p-9">
+        <section aria-labelledby="about-services" className="brand-card rounded-3xl border border-slate-100 bg-white p-7 shadow-sm sm:p-9">
           <h2 id="about-services" className="text-2xl font-black text-slate-900 font-outfit sm:text-3xl">
             Our <span className="text-[#92140C]">services</span>
           </h2>
@@ -62,7 +62,7 @@ export function AboutPage() {
               <Link
                 key={service.id}
                 to={`/services/${service.id}`}
-                className={`rounded-full border border-slate-200 bg-[#F8FAFC] px-4 py-2 text-sm font-bold text-slate-700 transition hover:border-red-200 hover:bg-red-50 hover:text-[#92140C] ${focusRing}`}
+                className={`inline-flex min-h-11 items-center rounded-full border border-slate-200 bg-[#F8FAFC] px-4 py-2 text-sm font-bold text-slate-700 transition hover:border-red-200 hover:bg-red-50 hover:text-[#92140C] ${focusRing}`}
               >
                 {service.title}
               </Link>

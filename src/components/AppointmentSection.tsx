@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { CLINIC_INFO, CLINIC_SERVICES } from '../data/clinicData';
 import { AppointmentFormData } from '../types';
-import { Calendar, Clock, User, Phone, Dog, MessageSquare, CheckCircle2, Send, MapPin, ShieldCheck, Loader2, AlertCircle, Mail } from 'lucide-react';
+import { Calendar, Clock, User, Phone, Dog, CheckCircle2, MapPin, ShieldCheck, Loader2, AlertCircle, Mail } from 'lucide-react';
 import { createAppointment, ApiError } from '../lib/api';
+import { WhatsAppIcon } from './SocialButtons';
 
 interface AppointmentSectionProps {
   preselectedService?: string;
@@ -130,7 +131,7 @@ export const AppointmentSection: React.FC<AppointmentSectionProps> = ({
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-          <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-extrabold bg-sky-100 text-sky-700 uppercase tracking-widest border border-sky-200">
+          <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-extrabold bg-brand-50 text-brand-800 uppercase tracking-widest border border-brand-200">
             <Calendar className="w-3.5 h-3.5" />
             Instant WhatsApp Confirmation
           </span>
@@ -145,8 +146,8 @@ export const AppointmentSection: React.FC<AppointmentSectionProps> = ({
         <div className="grid lg:grid-cols-12 gap-10 items-start">
           
           {/* Left Side Info Panel */}
-          <div className="lg:col-span-5 bg-[#0F2C59] text-white rounded-3xl p-8 sm:p-10 shadow-2xl space-y-8 relative overflow-hidden">
-            <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-blue-600/20 rounded-full blur-2xl"></div>
+          <div className="paw-pattern lg:col-span-5 bg-[#0F2C59] text-white rounded-3xl p-8 sm:p-10 shadow-2xl space-y-8 relative overflow-hidden">
+            <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-white/10 rounded-full blur-2xl"></div>
 
             <div className="space-y-4 relative z-10">
               <span className="px-3 py-1 bg-amber-400 text-slate-950 font-black text-[10px] uppercase tracking-wider rounded-md inline-block">
@@ -155,43 +156,43 @@ export const AppointmentSection: React.FC<AppointmentSectionProps> = ({
               <h3 className="text-2xl sm:text-3xl font-black font-outfit leading-tight text-white">
                 Fast, Easy & Direct Booking
               </h3>
-              <p className="text-blue-100 text-sm leading-relaxed">
+              <p className="text-slate-200 text-sm leading-relaxed">
                 No passwords, no complicated portals. Submit the form and confirm on WhatsApp — our reception desk responds to confirm your preferred time slot.
               </p>
             </div>
 
             {/* Direct Contact Numbers */}
-            <div className="space-y-4 pt-4 border-t border-blue-800/80 relative z-10">
+            <div className="space-y-4 pt-4 border-t border-white/15 relative z-10">
               <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-xl bg-blue-900/80 border border-blue-700 flex items-center justify-center shrink-0 text-amber-400">
+                <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0 text-amber-400">
                   <Phone className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-xs text-blue-200 block font-medium">Emergency Helpline & Phone</span>
-                  <a href={`tel:${CLINIC_INFO.phoneRaw}`} className="text-lg font-black text-white hover:text-amber-300 font-outfit">
+                  <span className="text-xs text-slate-300 block font-medium">Emergency Helpline & Phone</span>
+                  <a href={`tel:${CLINIC_INFO.phoneRaw}`} className="inline-flex min-h-11 items-center text-lg font-black text-white hover:text-amber-300 font-outfit">
                     {CLINIC_INFO.phoneFormatted}
                   </a>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-xl bg-blue-900/80 border border-blue-700 flex items-center justify-center shrink-0 text-emerald-400">
-                  <MessageSquare className="w-5 h-5" />
+                <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0 text-amber-300">
+                  <WhatsAppIcon className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-xs text-blue-200 block font-medium">WhatsApp Direct Chat</span>
-                  <a href={`https://wa.me/${CLINIC_INFO.whatsappNumber}`} target="_blank" rel="noopener noreferrer" className="text-base font-bold text-emerald-300 hover:underline">
+                  <span className="text-xs text-slate-300 block font-medium">WhatsApp Direct Chat</span>
+                  <a href={`https://wa.me/${CLINIC_INFO.whatsappNumber}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-base font-bold text-amber-300 hover:underline">
                     0339-7111786
                   </a>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-xl bg-blue-900/80 border border-blue-700 flex items-center justify-center shrink-0 text-amber-400">
+                <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0 text-amber-400">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-xs text-blue-200 block font-medium">Clinic Address</span>
+                  <span className="text-xs text-slate-300 block font-medium">Clinic Address</span>
                   <p className="text-xs font-semibold text-white">
                     {CLINIC_INFO.fullAddress}
                   </p>
@@ -200,7 +201,7 @@ export const AppointmentSection: React.FC<AppointmentSectionProps> = ({
             </div>
 
             {/* Quality Guarantees */}
-            <div className="p-4 rounded-2xl bg-blue-900/50 border border-blue-800 text-xs text-blue-100 space-y-2">
+            <div className="p-4 rounded-2xl bg-white/10 border border-white/15 text-xs text-slate-200 space-y-2">
               <div className="flex items-center gap-2 font-bold text-amber-300">
                 <ShieldCheck className="w-4 h-4" />
                 <span>What Happens Next?</span>
@@ -213,14 +214,14 @@ export const AppointmentSection: React.FC<AppointmentSectionProps> = ({
           </div>
 
           {/* Right Side Appointment Form */}
-          <div id="booking-form" className="lg:col-span-7 bg-white rounded-3xl p-8 sm:p-10 shadow-xl border border-slate-200/90 relative scroll-mt-24 sm:scroll-mt-28">
+          <div id="booking-form" className="brand-card lg:col-span-7 bg-white rounded-3xl p-8 sm:p-10 shadow-xl border border-slate-200/90 relative scroll-mt-24 sm:scroll-mt-28">
             <form onSubmit={handleSubmit} className="space-y-5">
                 
                 {preselectedService && (
                   <div className="p-3 bg-red-50 border border-red-200 rounded-xl text-xs text-[#92140C] font-bold flex items-center justify-between">
                     <span>Selected Service: {preselectedService}</span>
                     {onClearPreselectedService && (
-                      <button type="button" onClick={onClearPreselectedService} className="underline text-slate-600 hover:text-slate-900">
+                      <button type="button" onClick={onClearPreselectedService} className="inline-flex min-h-11 items-center px-2 underline text-slate-600 hover:text-slate-900">
                         Change
                       </button>
                     )}
@@ -400,9 +401,9 @@ export const AppointmentSection: React.FC<AppointmentSectionProps> = ({
 
                 {/* Submission status */}
                 {submitState === 'success' && (
-                  <div role="status" className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-3">
+                  <div role="status" className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 space-y-3">
                     <p className="flex items-start gap-2 text-sm font-semibold">
-                      <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+                      <CheckCircle2 className="w-5 h-5 text-[#92140C] shrink-0" />
                       <span>{submitMessage}</span>
                     </p>
                     {whatsappUrl && (
@@ -410,9 +411,9 @@ export const AppointmentSection: React.FC<AppointmentSectionProps> = ({
                         href={whatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-md transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+                        className="w-full py-3.5 rounded-xl bg-[#25D366] hover:brightness-95 text-[#0b2145] font-extrabold text-sm flex items-center justify-center gap-2 shadow-md transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#128C4B] focus-visible:ring-offset-2"
                       >
-                        <MessageSquare className="w-5 h-5" />
+                        <WhatsAppIcon className="w-5 h-5" />
                         CONFIRM ON WHATSAPP
                       </a>
                     )}
@@ -429,9 +430,9 @@ export const AppointmentSection: React.FC<AppointmentSectionProps> = ({
                         href={whatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-md transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+                        className="w-full py-3.5 rounded-xl bg-[#25D366] hover:brightness-95 text-[#0b2145] font-extrabold text-sm flex items-center justify-center gap-2 shadow-md transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#128C4B] focus-visible:ring-offset-2"
                       >
-                        <MessageSquare className="w-5 h-5" />
+                        <WhatsAppIcon className="w-5 h-5" />
                         BOOK ON WHATSAPP INSTEAD
                       </a>
                     )}
@@ -452,7 +453,7 @@ export const AppointmentSection: React.FC<AppointmentSectionProps> = ({
                     </>
                   ) : (
                     <>
-                      <Send className="w-5 h-5" />
+                      <Calendar className="w-5 h-5" aria-hidden="true" />
                       <span>{submitState === 'success' ? 'SEND ANOTHER REQUEST' : 'BOOK APPOINTMENT'}</span>
                     </>
                   )}

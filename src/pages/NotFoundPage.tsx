@@ -12,7 +12,7 @@ export default function NotFoundPage() {
   });
   return (
     <div className="bg-[#F8FAFC] px-4 py-16 sm:py-24">
-      <div className="mx-auto max-w-xl rounded-3xl border border-slate-100 bg-white px-6 py-14 text-center shadow-xl sm:px-10">
+      <div className="brand-card mx-auto max-w-xl rounded-3xl border border-slate-100 bg-white px-6 py-14 text-center shadow-xl sm:px-10">
         <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-red-50 text-[#92140C]">
           <PawPrint className="h-8 w-8" aria-hidden="true" />
         </span>

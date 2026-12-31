@@ -34,9 +34,9 @@ export function AdminPageHeader({
 export function StatusBadge({ status }: { status?: string | null }) {
   const normalized = (status || '').toUpperCase();
   const styles: Record<string, string> = {
-    PUBLISHED: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-    CONFIRMED: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-    COMPLETED: 'bg-sky-50 text-sky-700 border-sky-200',
+    PUBLISHED: 'bg-amber-50 text-amber-800 border-amber-200',
+    CONFIRMED: 'bg-amber-50 text-amber-800 border-amber-200',
+    COMPLETED: 'bg-brand-50 text-brand-800 border-brand-200',
     DRAFT: 'bg-amber-50 text-amber-700 border-amber-200',
     NEW: 'bg-amber-50 text-amber-700 border-amber-200',
     CANCELLED: 'bg-red-50 text-red-700 border-red-200',
@@ -55,9 +55,9 @@ export function StatusBadge({ status }: { status?: string | null }) {
 
 export function AdminAlert({ kind, children }: { kind: 'success' | 'error' | 'info'; children: React.ReactNode }) {
   const styles = {
-    success: 'border-emerald-200 bg-emerald-50 text-emerald-900',
+    success: 'border-amber-200 bg-amber-50 text-amber-900',
     error: 'border-red-200 bg-red-50 text-red-900',
-    info: 'border-sky-200 bg-sky-50 text-sky-900',
+    info: 'border-brand-200 bg-brand-50 text-brand-900',
   } as const;
   return (
     <div role={kind === 'error' ? 'alert' : 'status'} className={`mb-5 rounded-2xl border px-4 py-3 text-sm font-semibold ${styles[kind]}`}>

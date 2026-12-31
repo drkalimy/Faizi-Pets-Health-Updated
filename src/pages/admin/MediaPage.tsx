@@ -137,7 +137,7 @@ export default function MediaPage() {
           </p>
         </div>
 
-        <div className="mt-6 rounded-2xl bg-sky-50 px-5 py-4 text-sm leading-relaxed text-sky-900">
+        <div className="mt-6 rounded-2xl bg-brand-50 px-5 py-4 text-sm leading-relaxed text-brand-900">
           <strong>How to use an uploaded image:</strong> in the post editor, click{' '}
           <em>Upload Image</em> for the featured image or <em>Upload &amp; Insert Image</em> in the
           toolbar to place it inside the article. You can also paste any copied URL below into the
@@ -161,7 +161,7 @@ export default function MediaPage() {
                   </p>
                   <div className="flex gap-2">
                     <button type="button" onClick={() => copy(img.url)} className={`${secondaryBtn} flex-1 px-3 py-2 text-xs`}>
-                      {copiedUrl === img.url ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
+                      {copiedUrl === img.url ? <Check className="h-3.5 w-3.5 text-[#92140C]" /> : <Copy className="h-3.5 w-3.5" />}
                       {copiedUrl === img.url ? 'Copied!' : 'Copy URL'}
                     </button>
                     <button

@@ -164,7 +164,7 @@ export default function PostsPage() {
                       {post.featuredImage ? (
                         <img src={post.featuredImage} alt="" className="h-11 w-16 shrink-0 rounded-lg object-cover" />
                       ) : (
-                        <span className="flex h-11 w-16 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#0F2C59] to-[#1d4e8f] text-[9px] font-extrabold uppercase tracking-wider text-sky-200">
+                        <span className="flex h-11 w-16 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#0F2C59] to-[#1d4e8f] text-[9px] font-extrabold uppercase tracking-wider text-slate-300">
                           No image
                         </span>
                       )}
@@ -210,7 +210,7 @@ export default function PostsPage() {
                         type="button"
                         disabled={busyId === post.id}
                         onClick={() => runAction(post, isPublished(post.status) ? 'unpublish' : 'publish')}
-                        className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-700 hover:border-emerald-300 hover:text-emerald-700 disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92140C] cursor-pointer"
+                        className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-700 hover:border-amber-300 hover:text-amber-800 disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92140C] cursor-pointer"
                       >
                         {busyId === post.id ? (
                           <Loader2 className="h-3.5 w-3.5 animate-spin" />

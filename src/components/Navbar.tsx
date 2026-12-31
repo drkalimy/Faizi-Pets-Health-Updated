@@ -2,15 +2,15 @@ import React, { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { FaiziLogo } from './FaiziLogo';
 import { CLINIC_INFO, CLINIC_SERVICES } from '../data/clinicData';
-import { Phone, Calendar, Menu, X, MapPin, MessageSquare, ChevronRight, ChevronDown, Clock } from 'lucide-react';
-import { SocialButtons } from './SocialButtons';
+import { Phone, Calendar, Menu, X, MapPin, ChevronRight, ChevronDown, Clock } from 'lucide-react';
+import { SocialButtons, WhatsAppIcon } from './SocialButtons';
 
 interface NavbarProps {
   onOpenBooking?: () => void;
 }
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-  `hover:text-[#92140C] transition-colors relative py-1 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92140C] after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-0.5 after:bg-[#92140C] after:transition-all ${
+  `inline-flex min-h-11 items-center hover:text-[#92140C] transition-colors relative py-1 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92140C] after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-0.5 after:bg-[#92140C] after:transition-all ${
     isActive ? 'text-[#92140C] after:w-full' : 'after:w-0 hover:after:w-full'
   }`;
 
@@ -47,16 +47,16 @@ export const Navbar: React.FC<NavbarProps> = () => {
   return (
     <header className="w-full">
       {/* Top Banner - Emergency Info & Location */}
-      <div className="bg-[#0F2C59] text-white py-1.5 px-3 sm:px-4 border-b border-blue-900/40 text-xs sm:text-sm">
+      <div className="bg-[#0F2C59] text-white py-1.5 px-3 sm:px-4 border-b border-white/10 text-xs sm:text-sm">
         <div className="max-w-7xl mx-auto flex items-center justify-center md:justify-between gap-2.5 md:gap-3">
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 sm:gap-3 text-center md:text-left">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-amber-400/15 text-amber-300 border border-amber-300/40 shrink-0">
+              <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
               24/7 OPEN EMERGENCY HOSPITAL
             </span>
 
             <span className="hidden sm:inline-flex items-center gap-1.5 text-slate-100 text-xs sm:text-sm font-medium">
-              <MapPin className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+              <MapPin className="w-3.5 h-3.5 text-amber-300 shrink-0" />
               <span>Faizi Pets Health Clinic • Phase 8, Rawalpindi</span>
             </span>
 
@@ -65,9 +65,9 @@ export const Navbar: React.FC<NavbarProps> = () => {
               target="_blank"
               rel="noopener noreferrer"
               title="Open Faizi Pets Health Clinic on Google Maps"
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 hover:text-white border border-sky-400/30 hover:border-sky-400/60 transition-all duration-200 active:scale-95 shrink-0 shadow-2xs group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="inline-flex min-h-11 items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white border border-white/25 hover:border-white/50 transition-all duration-200 active:scale-95 shrink-0 shadow-2xs group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
-              <MapPin className="w-3.5 h-3.5 text-sky-300 group-hover:scale-110 transition-transform" />
+              <MapPin className="w-3.5 h-3.5 text-amber-300 group-hover:scale-105 transition-transform" />
               <span>Find Us</span>
             </a>
           </div>
@@ -103,7 +103,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
                 aria-haspopup="true"
                 aria-expanded={servicesOpen}
                 onClick={() => setServicesOpen((v) => !v)}
-                className={`flex items-center gap-1 hover:text-[#92140C] transition-colors relative py-1 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92140C] cursor-pointer ${
+                className={`flex min-h-11 items-center gap-1 hover:text-[#92140C] transition-colors relative py-1 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92140C] cursor-pointer ${
                   servicesActive ? 'text-[#92140C]' : ''
                 }`}
               >
@@ -115,7 +115,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
                   <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
                     <Link
                       to="/#services"
-                      className="block bg-slate-50 px-4 py-3 text-xs font-extrabold uppercase tracking-wider text-[#0F2C59] hover:bg-red-50 hover:text-[#92140C] focus:outline-none focus-visible:bg-red-50"
+                      className="flex min-h-11 items-center bg-slate-50 px-4 py-3 text-xs font-extrabold uppercase tracking-wider text-[#0F2C59] hover:bg-red-50 hover:text-[#92140C] focus:outline-none focus-visible:bg-red-50"
                     >
                       All Veterinary Services
                     </Link>
@@ -124,7 +124,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
                         <li key={service.id}>
                           <Link
                             to={`/services/${service.id}`}
-                            className="flex items-center justify-between gap-2 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-red-50 hover:text-[#92140C] focus:outline-none focus-visible:bg-red-50"
+                            className="flex min-h-11 items-center justify-between gap-2 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-red-50 hover:text-[#92140C] focus:outline-none focus-visible:bg-red-50"
                           >
                             <span>{service.title}</span>
                             <ChevronRight className="w-3.5 h-3.5 shrink-0 text-slate-300" />
@@ -148,14 +148,14 @@ export const Navbar: React.FC<NavbarProps> = () => {
           <div className="hidden md:flex items-center gap-3">
             <a
               href={`tel:${CLINIC_INFO.phoneRaw}`}
-              className="px-3.5 py-2 rounded-xl text-slate-700 hover:text-[#92140C] border border-slate-200 hover:border-[#92140C]/30 bg-white hover:bg-red-50/50 text-xs font-bold transition-all flex items-center gap-1.5 shadow-2xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92140C]"
+              className="inline-flex min-h-11 items-center px-3.5 py-2 rounded-xl text-slate-700 hover:text-[#92140C] border border-slate-200 hover:border-[#92140C]/30 bg-white hover:bg-red-50/50 text-xs font-bold transition-all flex items-center gap-1.5 shadow-2xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92140C]"
             >
               <Phone className="w-3.5 h-3.5 text-[#92140C]" />
               <span>CALL HOSPITAL</span>
             </a>
             <Link
               to="/book-appointment"
-              className="px-3.5 py-2 rounded-xl bg-[#92140C] hover:bg-red-800 text-white text-xs font-bold transition-all flex items-center gap-1.5 shadow-2xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92140C]"
+              className="inline-flex min-h-11 items-center px-3.5 py-2 rounded-xl bg-[#92140C] hover:bg-red-800 text-white text-xs font-bold transition-all flex items-center gap-1.5 shadow-2xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92140C]"
             >
               <Calendar className="w-3.5 h-3.5" />
               <span>BOOK APPOINTMENT</span>
@@ -258,15 +258,15 @@ export const Navbar: React.FC<NavbarProps> = () => {
                   href={CLINIC_INFO.socialLinks.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex min-h-11 items-center gap-2 font-bold text-emerald-700"
+                  className="flex min-h-11 items-center gap-2 font-bold text-amber-800"
                 >
-                  <MessageSquare className="h-4 w-4 shrink-0" /> WhatsApp us
+                  <WhatsAppIcon className="h-4 w-4 shrink-0" /> WhatsApp us
                 </a>
                 <p className="flex items-start gap-2 py-1 leading-relaxed">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#92140C]" />
                   <span>{CLINIC_INFO.address}</span>
                 </p>
-                <p className="flex items-center gap-2 py-1 font-bold text-emerald-700">
+                <p className="flex items-center gap-2 py-1 font-bold text-amber-800">
                   <Clock className="h-4 w-4 shrink-0" /> Open 24/7
                 </p>
               </div>

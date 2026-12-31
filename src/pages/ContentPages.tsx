@@ -2,13 +2,14 @@ import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AlertTriangle, ArrowRight, Award, ClipboardCheck, Clock, FlaskConical,
-  GraduationCap, HeartPulse, MapPin, MessageSquare, Phone, ShieldCheck,
+  Calendar, Car, GraduationCap, HeartPulse, MapPin, Phone, ShieldCheck,
 } from 'lucide-react';
 import { CLINIC_INFO, DOCTORS_INFO, FAQS } from '../data/clinicData';
 import { usePageMeta, injectJsonLd } from '../lib/seo';
 import { FaqSection } from '../components/FaqSection';
 import { MicrobiologyExpertise } from '../components/BrandSections';
 import { AppointmentCta, PageHero, focusRing } from './shared';
+import { WhatsAppIcon } from '../components/SocialButtons';
 
 const wa = (text: string) =>
   `https://wa.me/${CLINIC_INFO.whatsappNumber}?text=${encodeURIComponent(text)}`;
@@ -19,8 +20,8 @@ function CallWhatsApp({ context }: { context: string }) {
       <a href={`tel:${CLINIC_INFO.phoneRaw}`} className={`inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#92140C] px-6 py-3 text-base font-extrabold text-white shadow-lg transition hover:bg-[#7a100a] active:scale-95 ${focusRing}`}>
         <Phone className="h-5 w-5" aria-hidden="true" /> Call {CLINIC_INFO.phone}
       </a>
-      <a href={wa(context)} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-12 items-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-base font-extrabold text-white shadow-lg transition hover:bg-emerald-500 active:scale-95 ${focusRing}`}>
-        <MessageSquare className="h-5 w-5" aria-hidden="true" /> WhatsApp us
+      <a href={wa(context)} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 text-base font-extrabold text-[#0b2145] shadow-lg transition hover:brightness-95 active:scale-95 ${focusRing}`}>
+        <WhatsAppIcon className="h-5 w-5" /> WhatsApp us
       </a>
     </div>
   );
@@ -71,7 +72,7 @@ export function EmergencyPage() {
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#92140C]" aria-hidden="true" />
               <span>{CLINIC_INFO.address} · <a className="text-[#0F2C59] underline" href={CLINIC_INFO.googleMapsUrl} target="_blank" rel="noopener noreferrer">Get Directions</a></span>
             </p>
-            <p className="mt-2 flex items-center gap-2 text-sm font-bold text-emerald-700">
+            <p className="mt-2 flex items-center gap-2 text-sm font-bold text-amber-800">
               <Clock className="h-4 w-4" aria-hidden="true" /> Open 24 hours, 7 days a week
             </p>
           </div>
@@ -80,7 +81,7 @@ export function EmergencyPage() {
           </figure>
         </section>
 
-        <section aria-labelledby="emergency-signs" className="rounded-3xl border border-red-100 bg-white p-7 shadow-sm sm:p-9">
+        <section aria-labelledby="emergency-signs" className="brand-card rounded-3xl border border-red-100 bg-white p-7 shadow-sm sm:p-9">
           <h2 id="emergency-signs" className="flex items-center gap-2 text-2xl font-black text-slate-900 font-outfit sm:text-3xl">
             <AlertTriangle className="h-7 w-7 shrink-0 text-[#92140C]" aria-hidden="true" />
             Signs your pet needs care <span className="text-[#92140C]">now</span>
@@ -100,12 +101,15 @@ export function EmergencyPage() {
 
         <section aria-labelledby="emergency-journey" className="grid gap-5 md:grid-cols-3">
           {[
-            { title: '1. Call or WhatsApp', text: `Ring ${CLINIC_INFO.phone} and describe the signs. We will tell you honestly whether to come in now.` },
-            { title: '2. Travel safely', text: 'Keep your pet warm, still and secure in a carrier or on a blanket. Do not give human medicines unless a vet tells you to.' },
-            { title: '3. Examination first', text: 'On arrival we examine your pet, explain what we find and confirm the cost with you before treatment starts.' },
+            { icon: Phone, title: '1. Call or WhatsApp', text: `Ring ${CLINIC_INFO.phone} and describe the signs. We will tell you honestly whether to come in now.` },
+            { icon: Car, title: '2. Travel safely', text: 'Keep your pet warm, still and secure in a carrier or on a blanket. Do not give human medicines unless a vet tells you to.' },
+            { icon: ClipboardCheck, title: '3. Examination first', text: 'On arrival we examine your pet, explain what we find and confirm the cost with you before treatment starts.' },
           ].map((step) => (
-            <article key={step.title} className="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm">
-              <h3 className="text-lg font-black text-slate-900 font-outfit">{step.title}</h3>
+            <article key={step.title} className="brand-card rounded-3xl border border-slate-100 bg-white p-6 shadow-sm">
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#92140C] text-amber-300 shadow-md">
+                <step.icon className="h-6 w-6" aria-hidden="true" />
+              </span>
+              <h3 className="mt-4 text-lg font-black text-slate-900 font-outfit">{step.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">{step.text}</p>
             </article>
           ))}
@@ -157,8 +161,10 @@ export function MicrobiologyPage() {
             { icon: HeartPulse, title: 'Parasitic resistance', text: 'Weight-calibrated deworming and flea, tick and ear-mite control, dosed for your pet — not guessed.' },
             { icon: ClipboardCheck, title: 'Deworming schedules', text: 'A clear schedule for puppies, kittens and adult pets, recorded so doses are never missed or doubled.' },
           ].map((card) => (
-            <article key={card.title} className="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm">
-              <card.icon className="h-8 w-8 text-[#92140C]" aria-hidden="true" />
+            <article key={card.title} className="brand-card rounded-3xl border border-slate-100 bg-white p-6 shadow-sm">
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0F2C59] text-amber-300 shadow-md">
+                <card.icon className="h-6 w-6" aria-hidden="true" />
+              </span>
               <h3 className="mt-4 text-lg font-black text-slate-900 font-outfit">{card.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">{card.text}</p>
             </article>
@@ -249,7 +255,7 @@ export function DoctorsPage() {
       />
       <div className="mx-auto max-w-7xl space-y-10 px-4 py-12 sm:px-6 lg:px-8">
         {DOCTORS_INFO.map((doctor) => (
-          <article key={doctor.id} className="grid overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <article key={doctor.id} className="brand-card grid overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
             <img
               src={PROFILE_IMAGES[doctor.id] || doctor.image}
               alt={`${doctor.name}, ${doctor.title}, at ${CLINIC_INFO.name} in Bahria Town Phase 8, Rawalpindi`}
@@ -257,7 +263,7 @@ export function DoctorsPage() {
               className="aspect-[4/3] h-full w-full object-cover"
             />
             <div className="p-7 sm:p-9">
-              <p className="inline-flex items-center gap-1.5 rounded-full bg-sky-100 px-3 py-1 text-[11px] font-extrabold uppercase tracking-widest text-sky-700">
+              <p className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 text-[11px] font-extrabold uppercase tracking-widest text-brand-800">
                 <Award className="h-3.5 w-3.5" aria-hidden="true" /> {doctor.title}
               </p>
               <h2 className="mt-4 text-3xl font-black text-slate-900 font-outfit">{doctor.name}</h2>
@@ -280,10 +286,10 @@ export function DoctorsPage() {
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link to="/book-appointment" className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#92140C] px-5 py-2.5 text-sm font-extrabold text-white shadow transition hover:bg-[#7a100a] active:scale-95 ${focusRing}`}>
-                  Book a consultation <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <Calendar className="h-4 w-4" aria-hidden="true" /> Book a consultation <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
-                <a href={wa(`Hello Faizi Pets Health Clinic, I would like to ask ${doctor.name} about my pet.`)} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-extrabold text-white shadow transition hover:bg-emerald-500 active:scale-95 ${focusRing}`}>
-                  <MessageSquare className="h-4 w-4" aria-hidden="true" /> WhatsApp
+                <a href={wa(`Hello Faizi Pets Health Clinic, I would like to ask ${doctor.name} about my pet.`)} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#25D366] px-5 py-2.5 text-sm font-extrabold text-[#0b2145] shadow transition hover:brightness-95 active:scale-95 ${focusRing}`}>
+                  <WhatsAppIcon className="h-4 w-4" /> WhatsApp
                 </a>
               </div>
             </div>

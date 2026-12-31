@@ -10,7 +10,7 @@ import { SocialButtons } from './SocialButtons';
  */
 export const Footer: React.FC<{ onOpenBooking?: () => void }> = () => {
   return (
-    <footer className="border-t-4 border-[#92140C] bg-[#0F2C59] pb-[calc(6.5rem+env(safe-area-inset-bottom))] pt-8 text-white lg:pb-8">
+    <footer id="site-footer" className="paw-pattern border-t-4 border-[#92140C] bg-[#0F2C59] pb-[calc(7rem+env(safe-area-inset-bottom))] pt-8 text-white">
       <div className="mx-auto flex max-w-7xl flex-col items-center gap-3 px-4 text-center sm:px-6 lg:px-8">
         <Link
           to="/"
@@ -24,7 +24,7 @@ export const Footer: React.FC<{ onOpenBooking?: () => void }> = () => {
         </p>
         <nav aria-label="Footer" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs font-bold text-slate-300">
           {[['Emergency', '/emergency'], ['Doctors', '/doctors'], ['Microbiology', '/microbiology'], ['FAQ', '/faq'], ['Pricing', '/pricing'], ['Blog', '/blog']].map(([label, to]) => (
-            <Link key={to} to={to} className="inline-flex min-h-8 items-center rounded px-1 transition hover:text-amber-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400">{label}</Link>
+            <Link key={to} to={to} className="inline-flex min-h-11 items-center rounded-lg px-2.5 transition hover:text-amber-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400">{label}</Link>
           ))}
         </nav>
         <SocialButtons dark iconsOnly />

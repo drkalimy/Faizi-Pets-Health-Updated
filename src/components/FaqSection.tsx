@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { FAQS } from '../data/clinicData';
 import { Link } from 'react-router-dom';
-import { ArrowRight, HelpCircle, ChevronDown, MessageSquare, Search } from 'lucide-react';
+import { ArrowRight, HelpCircle, ChevronDown, Search } from 'lucide-react';
 import { CLINIC_INFO } from '../data/clinicData';
+import { WhatsAppIcon } from './SocialButtons';
 
 export const FaqSection: React.FC<{ limit?: number }> = ({ limit }) => {
   const compact = typeof limit === 'number';
@@ -25,7 +26,7 @@ export const FaqSection: React.FC<{ limit?: number }> = ({ limit }) => {
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-          <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-extrabold bg-sky-100 text-sky-700 uppercase tracking-widest border border-sky-200">
+          <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-extrabold bg-brand-50 text-brand-800 uppercase tracking-widest border border-brand-200">
             <HelpCircle className="w-3.5 h-3.5" />
             Frequently Asked Questions
           </span>
@@ -81,14 +82,19 @@ export const FaqSection: React.FC<{ limit?: number }> = ({ limit }) => {
               return (
                 <div
                   key={idx}
-                  className="bg-[#FDFBF7] rounded-2xl border border-slate-200/90 overflow-hidden transition-all duration-200"
+                  className="brand-card bg-[#FDFBF7] rounded-2xl border border-slate-200/90 overflow-hidden transition duration-200"
                 >
                   <button
                     onClick={() => setOpenIndex(isOpen ? null : idx)}
                     className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 focus:outline-none cursor-pointer"
                   >
-                    <span className="font-bold text-slate-900 text-base sm:text-lg font-outfit">
-                      {faq.question}
+                    <span className="flex min-w-0 items-center gap-3">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0F2C59] text-amber-300">
+                        <HelpCircle className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <span className="font-bold text-slate-900 text-base sm:text-lg font-outfit">
+                        {faq.question}
+                      </span>
                     </span>
                     <span className={`w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 bg-red-50 text-[#92140C]' : 'text-slate-500'}`}>
                       <ChevronDown className="w-5 h-5" />
@@ -112,9 +118,9 @@ export const FaqSection: React.FC<{ limit?: number }> = ({ limit }) => {
               href={`https://wa.me/${CLINIC_INFO.whatsappNumber}?text=${encodeURIComponent('Hello Faizi Pets Health Clinic, I have a question about my pet.')}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-sm font-extrabold text-white shadow-lg transition hover:bg-emerald-500 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92140C] focus-visible:ring-offset-2"
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 text-sm font-extrabold text-[#0b2145] shadow-lg transition hover:brightness-95 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92140C] focus-visible:ring-offset-2"
             >
-              <MessageSquare className="h-4 w-4 shrink-0" aria-hidden="true" /> Ask us on WhatsApp
+              <WhatsAppIcon className="h-4 w-4 shrink-0" /> Ask us on WhatsApp
             </a>
             <Link
               to="/contact"
