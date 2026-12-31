@@ -16,7 +16,7 @@ export const DoctorCard: React.FC<DoctorCardProps> = ({ doctor, onOpenBooking })
   const hasPhilosophy = Boolean(doctor.consultationPhilosophy);
 
   return (
-    <div className="bg-white rounded-[32px] p-6 sm:p-8 md:p-10 border border-slate-100 shadow-xl relative overflow-hidden flex flex-col h-full">
+    <div className="brand-card bg-white rounded-[32px] p-6 sm:p-8 md:p-10 border border-slate-100 shadow-xl relative overflow-hidden flex flex-col h-full">
       <div className="flex flex-col gap-5 flex-1">
 
         {/* 1. Doctor Image */}
@@ -28,7 +28,7 @@ export const DoctorCard: React.FC<DoctorCardProps> = ({ doctor, onOpenBooking })
               width={800}
               height={600}
               loading="lazy"
-              className="w-full h-72 sm:h-80 object-cover object-top group-hover:scale-105 transition-transform duration-500"
+              className="w-full h-72 sm:h-80 object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
             />
           ) : (
             <div className="w-full h-72 sm:h-80 flex flex-col items-center justify-center gap-3 bg-slate-900/80 border-2 border-dashed border-slate-600 rounded-2xl">
@@ -91,7 +91,7 @@ export const DoctorCard: React.FC<DoctorCardProps> = ({ doctor, onOpenBooking })
             <div className="grid sm:grid-cols-2 gap-2 text-xs font-semibold text-slate-800">
               {doctor.specialties.map((spec, idx) => (
                 <div key={idx} className="flex items-center gap-2 bg-slate-100/80 p-2.5 rounded-lg">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-[#92140C] shrink-0" />
                   <span>{spec}</span>
                 </div>
               ))}

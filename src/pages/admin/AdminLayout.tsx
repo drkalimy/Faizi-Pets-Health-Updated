@@ -87,7 +87,7 @@ export default function AdminLayout() {
 
   const navLinkCls = ({ isActive }: { isActive: boolean }) =>
     `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-bold whitespace-nowrap transition focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
-      isActive ? 'bg-[#92140C] text-white shadow-md' : 'text-sky-100 hover:bg-white/10 hover:text-white'
+      isActive ? 'bg-[#92140C] text-white shadow-md' : 'text-slate-200 hover:bg-white/10 hover:text-white'
     }`;
 
   return (
@@ -102,7 +102,7 @@ export default function AdminLayout() {
             <div className="hidden lg:block">
               <p className="text-xs font-extrabold uppercase tracking-widest text-amber-300">Clinic Admin</p>
               <p className="mt-1 truncate text-sm font-bold text-white">{user.name}</p>
-              <p className="truncate text-xs text-sky-200">{user.email}</p>
+              <p className="truncate text-xs text-slate-300">{user.email}</p>
             </div>
             <p className="text-xs font-extrabold uppercase tracking-widest text-amber-300 lg:hidden">Admin</p>
           </div>
@@ -119,14 +119,14 @@ export default function AdminLayout() {
           <div className="hidden space-y-1.5 border-t border-white/10 p-4 lg:block">
             <Link
               to="/"
-              className="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-bold text-sky-100 transition hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-200 transition hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
             >
               <ExternalLink className="h-4.5 w-4.5" aria-hidden="true" /> View Site
             </Link>
             <button
               type="button"
               onClick={handleLogout}
-              className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-left text-sm font-bold text-sky-100 transition hover:bg-[#92140C] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 cursor-pointer"
+              className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-left text-sm font-bold text-slate-200 transition hover:bg-[#92140C] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 cursor-pointer"
             >
               <LogOut className="h-4.5 w-4.5" aria-hidden="true" /> Logout
             </button>

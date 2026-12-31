@@ -7,15 +7,17 @@ import {
   Clock,
   FlaskConical,
   MapPin,
-  MessageSquare,
   Phone,
+  Quote,
   Star,
+  Wallet,
   Syringe,
   Truck,
 } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
 import { CLINIC_INFO, CLINIC_SERVICES, DOCTORS_INFO, TESTIMONIALS } from '../data/clinicData';
 import { usePageMeta } from '../lib/seo';
+import { WhatsAppIcon } from '../components/SocialButtons';
 
 /**
  * Short homepage — exactly six sections, in order:
@@ -60,6 +62,7 @@ const focusRing =
 function SectionHeading({ children }: { children: React.ReactNode }) {
   return (
     <h2 className="text-xl font-black tracking-tight text-slate-900 font-outfit sm:text-2xl">
+      <span aria-hidden="true" className="mb-2 block h-1 w-12 rounded-full bg-gradient-to-r from-[#0F2C59] via-[#92140C] to-amber-400" />
       {children}
     </h2>
   );
@@ -97,13 +100,13 @@ export default function HomePage() {
       <SeoHead activeService={null} />
 
       {/* 1 — Hero */}
-      <section aria-label="Faizi Pets Health Clinic" className="bg-[#0F2C59] text-white">
+      <section aria-label="Faizi Pets Health Clinic" className="paw-pattern bg-[#0F2C59] text-white">
         <div className="mx-auto grid max-w-7xl items-center gap-5 px-4 py-8 sm:px-6 sm:py-12 lg:grid-cols-2 lg:px-8">
           <div className="min-w-0">
             <h1 className="break-words text-3xl font-black leading-tight tracking-tight font-outfit sm:text-5xl">
               Faizi Pets Health Clinic
             </h1>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-sky-100 sm:text-base">
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-200 sm:text-base">
               24/7 veterinary care in Bahria Town Phase 8, Rawalpindi — led by Dr. Kalimullah
               Khan (DVM, M.Phil, PhD).
             </p>
@@ -120,7 +123,7 @@ export default function HomePage() {
                 rel="noreferrer"
                 className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#25D366] px-5 py-2.5 text-sm font-extrabold text-slate-900 transition hover:brightness-95 ${focusRing}`}
               >
-                <MessageSquare className="h-4 w-4" aria-hidden="true" /> WhatsApp
+                <WhatsAppIcon className="h-4 w-4" /> WhatsApp
               </a>
             </div>
           </div>
@@ -233,7 +236,7 @@ export default function HomePage() {
       </section>
 
       {/* 4 — Why choose us */}
-      <section aria-labelledby="home-why" className="bg-[#0F2C59] text-white">
+      <section aria-labelledby="home-why" className="paw-pattern bg-[#0F2C59] text-white">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
           <h2
             id="home-why"
@@ -256,7 +259,7 @@ export default function HomePage() {
                   <span className="block break-words text-sm font-extrabold leading-snug">
                     {point.title}
                   </span>
-                  <span className="mt-0.5 block break-words text-xs leading-snug text-sky-200">
+                  <span className="mt-0.5 block break-words text-xs leading-snug text-slate-300">
                     {point.text}
                   </span>
                 </span>
@@ -294,7 +297,7 @@ export default function HomePage() {
             </div>
           </div>
           <figure
-            className="mt-4 rounded-3xl border border-slate-200 bg-[#F8FAFC] p-5 touch-pan-y"
+            className="brand-card mt-4 rounded-3xl border border-slate-200 bg-[#F8FAFC] p-5 touch-pan-y"
             onTouchStart={(e) => {
               reviewTouchX.current = e.touches[0].clientX;
             }}
@@ -306,7 +309,8 @@ export default function HomePage() {
               reviewTouchX.current = null;
             }}
           >
-            <div className="flex gap-0.5" aria-label={`${active.stars} star Google review`}>
+            <Quote className="h-7 w-7 text-[#92140C]/25" aria-hidden="true" />
+            <div className="mt-1 flex gap-0.5" aria-label={`${active.stars} star Google review`}>
               {Array.from({ length: active.stars ?? 5 }).map((_, i) => (
                 <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" aria-hidden="true" />
               ))}
@@ -324,7 +328,7 @@ export default function HomePage() {
               href={CLINIC_INFO.googleReviewsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={`font-extrabold text-[#0F2C59] underline decoration-amber-400 decoration-2 underline-offset-4 hover:text-[#92140C] ${focusRing}`}
+              className={`inline-flex min-h-11 items-center font-extrabold text-[#0F2C59] underline decoration-amber-400 decoration-2 underline-offset-4 hover:text-[#92140C] ${focusRing}`}
             >
               ★ 5.0 · 48 Google reviews — read on Google
             </a>
@@ -337,8 +341,10 @@ export default function HomePage() {
                 onClick={() => goReview(i)}
                 aria-label={`Review ${i + 1} of ${TESTIMONIALS.length}`}
                 aria-current={i === review}
-                className={`h-2.5 rounded-full transition-all ${i === review ? 'w-6 bg-[#92140C]' : 'w-2.5 bg-slate-300'} ${focusRing}`}
-              />
+                className={`flex h-11 min-w-11 items-center justify-center rounded-full ${focusRing}`}
+              >
+                <span aria-hidden="true" className={`block h-2.5 rounded-full transition-all ${i === review ? 'w-6 bg-[#92140C]' : 'w-2.5 bg-slate-300'}`} />
+              </button>
             ))}
           </div>
         </div>
@@ -348,8 +354,11 @@ export default function HomePage() {
       {/* Pricing — compact honest band (full detail on /pricing) */}
       <section aria-labelledby="home-pricing" className="bg-white">
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-start gap-3 rounded-3xl border border-amber-200 bg-amber-50 p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="brand-card flex flex-col items-start gap-3 rounded-3xl border border-amber-200 bg-amber-50 p-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="min-w-0">
+              <span className="mb-2 flex h-11 w-11 items-center justify-center rounded-2xl bg-[#0F2C59] text-amber-300 shadow-md">
+                <Wallet className="h-5 w-5" aria-hidden="true" />
+              </span>
               <h2 id="home-pricing" className="break-words text-lg font-black text-slate-900 font-outfit">
                 Honest pricing, no surprises
               </h2>
@@ -365,7 +374,7 @@ export default function HomePage() {
                 rel="noopener noreferrer"
                 className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#25D366] px-4 py-2.5 text-sm font-extrabold text-slate-900 transition hover:brightness-95 ${focusRing}`}
               >
-                <MessageSquare className="h-4 w-4" aria-hidden="true" /> WhatsApp estimate
+                <WhatsAppIcon className="h-4 w-4" /> WhatsApp estimate
               </a>
               <Link
                 to="/pricing"
@@ -385,12 +394,12 @@ export default function HomePage() {
             <SectionHeading>Visit us</SectionHeading>
           </div>
           <div className="mt-4 grid gap-4 lg:grid-cols-2">
-            <div className="min-w-0 rounded-3xl border border-slate-200 bg-white p-5">
+            <div className="brand-card min-w-0 rounded-3xl border border-slate-200 bg-white p-5">
               <p className="flex items-start gap-2 text-sm leading-relaxed text-slate-700">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#92140C]" aria-hidden="true" />
                 <span className="min-w-0 break-words">{CLINIC_INFO.fullAddress}</span>
               </p>
-              <p className="mt-3 flex items-center gap-2 text-sm font-bold text-emerald-700">
+              <p className="mt-3 flex items-center gap-2 text-sm font-bold text-amber-800">
                 <Clock className="h-4 w-4 shrink-0" aria-hidden="true" /> Open 24/7 — day and night
               </p>
               <div className="mt-4 flex flex-wrap gap-3">
@@ -406,7 +415,7 @@ export default function HomePage() {
                   rel="noreferrer"
                   className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#25D366] px-4 py-2.5 text-sm font-extrabold text-slate-900 transition hover:brightness-95 ${focusRing}`}
                 >
-                  <MessageSquare className="h-4 w-4" aria-hidden="true" /> WhatsApp
+                  <WhatsAppIcon className="h-4 w-4" /> WhatsApp
                 </a>
               </div>
             </div>

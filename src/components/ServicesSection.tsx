@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CLINIC_SERVICES, CLINIC_INFO } from '../data/clinicData';
 import { ServiceItem } from '../types';
-import { Stethoscope, Syringe, Bug, Scissors, Home, ShoppingBag, Truck, ArrowRight, CheckCircle2, Clock, X, MessageSquare, Calendar, Share2, Check, ChevronLeft, ChevronRight, Tag } from 'lucide-react';
+import { Stethoscope, Syringe, Bug, Scissors, Home, ShoppingBag, Truck, ArrowRight, CheckCircle2, Clock, X, Calendar, Share2, Check, ChevronLeft, ChevronRight, Tag } from 'lucide-react';
+import { WhatsAppIcon } from './SocialButtons';
 
 /** Homepage card photos (WebP, 800x600) keyed by service id. */
 const SERVICE_IMAGES: Record<string, { src: string; alt: string }> = {
@@ -37,11 +38,11 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
       case 'Bug':
         return <Bug className="w-7 h-7 text-amber-600" />;
       case 'Scissors':
-        return <Scissors className="w-7 h-7 text-emerald-600" />;
+        return <Scissors className="w-7 h-7 text-[#92140C]" />;
       case 'Home':
-        return <Home className="w-7 h-7 text-indigo-600" />;
+        return <Home className="w-7 h-7 text-[#0F2C59]" />;
       case 'Truck':
-        return <Truck className="w-7 h-7 text-sky-700" />;
+        return <Truck className="w-7 h-7 text-brand-800" />;
       case 'ShoppingBag':
       default:
         return <ShoppingBag className="w-7 h-7 text-[#92140C]" />;
@@ -76,7 +77,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-4">
-          <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-extrabold bg-sky-100 text-sky-700 uppercase tracking-widest border border-sky-200">
+          <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-extrabold bg-brand-50 text-brand-800 uppercase tracking-widest border border-brand-200">
             What we do
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 font-outfit tracking-tight">
@@ -92,7 +93,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
           {CLINIC_SERVICES.map((service) => (
             <div
               key={service.id}
-              className="group relative flex w-full flex-col justify-between overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm transition-all duration-300 hover:border-sky-200 hover:shadow-2xl "
+              className="group relative flex w-full flex-col justify-between overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm transition-all duration-300 hover:border-brand-200 hover:shadow-2xl "
             >
               <div>
                 {/* Card photo */}
@@ -104,7 +105,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                     height={600}
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                   {service.badge && (
                     <span className="absolute left-4 top-4 rounded-full border border-red-200 bg-white/95 px-2.5 py-1 text-[11px] font-black uppercase tracking-wider text-[#92140C] shadow-sm">
@@ -115,7 +116,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                 <div className="p-6 sm:p-7">
                 {/* Header Badge & Icon */}
                 <div className="flex items-center justify-between mb-5">
-                  <div className="w-12 h-12 rounded-2xl bg-[#F8F6F0] border border-slate-200 flex items-center justify-center group-hover:scale-110 transition-transform shadow-2xs">
+                  <div className="w-12 h-12 rounded-2xl bg-[#F8F6F0] border border-slate-200 flex items-center justify-center group-hover:scale-105 transition-transform shadow-2xs">
                     {getServiceIcon(service.iconName)}
                   </div>
                 </div>
@@ -139,7 +140,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                 <ul className="space-y-2 text-xs text-slate-700 font-medium">
                   {service.features.slice(0, 3).map((feat, idx) => (
                     <li key={idx} className="flex items-start gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-[#92140C] shrink-0 mt-0.5" />
                       <span>{feat}</span>
                     </li>
                   ))}
@@ -190,8 +191,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                 
                 {/* Top Header & Service Indicator */}
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4 pr-10">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                    <Tag className="w-3 h-3 text-emerald-600" />
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
+                    <Tag className="w-3 h-3 text-[#92140C]" />
                     <span>{activeService.category || 'Veterinary Service'}</span>
                   </span>
 
@@ -203,8 +204,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                   >
                     {copiedLink ? (
                       <>
-                        <Check className="w-3.5 h-3.5 text-emerald-600" />
-                        <span className="text-emerald-700">Link Copied!</span>
+                        <Check className="w-3.5 h-3.5 text-[#92140C]" />
+                        <span className="text-amber-800">Link Copied!</span>
                       </>
                     ) : (
                       <>
@@ -235,7 +236,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                   <div className="grid sm:grid-cols-2 gap-2 text-xs font-medium text-slate-700">
                     {activeService.features.map((feat, idx) => (
                       <div key={idx} className="flex items-start gap-2 bg-white p-2.5 rounded-xl border border-slate-200 shadow-2xs">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-[#92140C] shrink-0 mt-0.5" />
                         <span>{feat}</span>
                       </div>
                     ))}
@@ -308,9 +309,9 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                     href={`https://wa.me/${CLINIC_INFO.whatsappNumber}?text=Hello%20Dr.%20Faizi%20Pets%20Health%20Clinic,%20I%20have%20a%20question%20about%20${encodeURIComponent(activeService.title)}.`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-all flex items-center justify-center gap-2 shadow-xs active:scale-98"
+                    className="py-3.5 px-5 rounded-xl bg-[#25D366] hover:brightness-95 text-[#0b2145] font-bold text-sm transition-all flex items-center justify-center gap-2 shadow-xs active:scale-98"
                   >
-                    <MessageSquare className="w-4 h-4" />
+                    <WhatsAppIcon className="w-4 h-4" />
                     <span>WHATSAPP INQUIRY</span>
                   </a>
                 </div>

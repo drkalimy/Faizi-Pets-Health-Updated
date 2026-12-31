@@ -44,9 +44,9 @@ function ScrollManager() {
     if (hash) {
       const el = document.getElementById(hash.slice(1));
       if (el) {
-        // Wait a tick so the target section has rendered.
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const t = setTimeout(
-          () => el.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+          () => el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }),
           60,
         );
         return () => clearTimeout(t);
@@ -60,22 +60,45 @@ function ScrollManager() {
 
 function PublicLayout() {
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [showScrollTop, setShowScrollTop] = useState(false);
+  const [pastFold, setPastFold] = useState(false);
+  const [scrollingUp, setScrollingUp] = useState(false);
+  const [footerVisible, setFooterVisible] = useState(false);
+  // Back-to-top: only after scrolling, and never while the footer is
+  // on screen (so it can never cover footer text, links or socials).
+  const showScrollTop = pastFold && scrollingUp && !footerVisible;
 
   useEffect(() => {
+    let lastY = window.scrollY;
     const handleScroll = () => {
       const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
       if (totalHeight > 0) {
         setScrollProgress((window.scrollY / totalHeight) * 100);
       }
-      setShowScrollTop(window.scrollY > 800 && window.innerHeight + window.scrollY < document.documentElement.scrollHeight - 240);
+      // Only offer back-to-top while scrolling up, so it does not sit
+      // over card text while the visitor is reading downwards.
+      if (Math.abs(window.scrollY - lastY) > 6) {
+        setScrollingUp(window.scrollY < lastY);
+        lastY = window.scrollY;
+      }
+      setPastFold(window.scrollY > 800);
     };
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    const footer = document.getElementById('site-footer');
+    const observer = footer
+      ? new IntersectionObserver(([entry]) => setFooterVisible(entry.isIntersecting), {
+          rootMargin: '0px 0px -40px 0px',
+        })
+      : null;
+    if (footer && observer) observer.observe(footer);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      observer?.disconnect();
+    };
   }, []);
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#F8FAFC] text-slate-900 font-sans selection:bg-sky-600 selection:text-white relative">
+    <div className="min-h-screen overflow-x-clip bg-[#F8FAFC] text-slate-900 font-sans selection:bg-[#92140C] selection:text-white relative">
       {/* Scroll Progress Bar at Top */}
       <div className="fixed top-0 left-0 right-0 h-1 bg-slate-200/50 z-50 pointer-events-none">
         <div
@@ -92,11 +115,19 @@ function PublicLayout() {
 
       {showScrollTop && (
         <button
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] left-3 sm:left-6 z-40 p-2 rounded-full bg-slate-900/85 text-white shadow-xl hover:bg-[#92140C] backdrop-blur-md transition-all duration-300 border border-slate-700/50 hover:scale-110 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          type="button"
+          onClick={() =>
+            window.scrollTo({
+              top: 0,
+              behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                ? 'auto'
+                : 'smooth',
+            })
+          }
+          className="fixed bottom-[calc(6rem+env(safe-area-inset-bottom))] left-3 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-[#0F2C59]/92 text-white shadow-xl backdrop-blur-md transition hover:bg-[#92140C] focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 sm:left-6"
           aria-label="Scroll back to top"
         >
-          <ArrowUp className="w-4 h-4" />
+          <ArrowUp className="h-5 w-5" aria-hidden="true" />
         </button>
       )}
 

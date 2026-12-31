@@ -14,7 +14,7 @@ export const GallerySection: React.FC<{ teaser?: boolean }> = ({ teaser = false 
 
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-          <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-extrabold bg-sky-100 text-sky-700 uppercase tracking-widest border border-sky-200">
+          <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-extrabold bg-brand-50 text-brand-800 uppercase tracking-widest border border-brand-200">
             <Camera className="w-3.5 h-3.5" />
             Inside the clinic
           </span>
@@ -28,7 +28,7 @@ export const GallerySection: React.FC<{ teaser?: boolean }> = ({ teaser = false 
 
         {/* Empty state when no images have been added yet */}
         {GALLERY_IMAGES.length === 0 ? (
-          <div className="max-w-lg mx-auto text-center py-16 px-6 rounded-3xl border-2 border-dashed border-slate-200 bg-slate-50/50">
+          <div className="brand-card max-w-lg mx-auto text-center py-16 px-6 rounded-3xl border-2 border-dashed border-slate-200 bg-slate-50/50">
             <div className="w-14 h-14 rounded-2xl bg-white border border-slate-200 flex items-center justify-center mx-auto mb-4">
               <FolderOpen className="w-7 h-7 text-slate-400" />
             </div>
@@ -58,7 +58,7 @@ export const GallerySection: React.FC<{ teaser?: boolean }> = ({ teaser = false 
                     loading="lazy"
                     decoding="async"
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                   />
                 </div>
 

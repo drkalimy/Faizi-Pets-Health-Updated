@@ -55,7 +55,7 @@ function CharCount({ value, min, max }: { value: string; min: number; max: numbe
   const len = value.length;
   const ok = len >= min && len <= max;
   return (
-    <p className={`mt-1.5 text-xs font-semibold ${len === 0 ? 'text-slate-400' : ok ? 'text-emerald-600' : 'text-amber-600'}`}>
+    <p className={`mt-1.5 text-xs font-semibold ${len === 0 ? 'text-slate-400' : ok ? 'text-[#92140C]' : 'text-amber-600'}`}>
       {len} characters{len > 0 && (ok ? ' — good length' : ` — aim for ${min}–${max}`)}
     </p>
   );

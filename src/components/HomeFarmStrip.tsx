@@ -12,9 +12,9 @@ interface HomeFarmStripProps {
 export const HomeFarmStrip: React.FC<HomeFarmStripProps> = ({ onOpenBooking }) => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#0F2C59] via-[#1E3A8A] to-[#0F2C59] border border-sky-900/40 shadow-xl">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#0F2C59] via-[#123a73] to-[#0F2C59] border border-white/10 shadow-xl">
         {/* Subtle decorative accents */}
-        <div className="absolute -top-16 -right-16 w-64 h-64 bg-sky-500/10 rounded-full blur-2xl pointer-events-none"></div>
+        <div className="absolute -top-16 -right-16 w-64 h-64 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
         <div className="absolute -bottom-20 -left-10 w-72 h-72 bg-red-600/10 rounded-full blur-3xl pointer-events-none"></div>
 
         <div className="relative z-10 px-6 sm:px-10 py-7 sm:py-8 grid lg:grid-cols-12 gap-6 items-center">
@@ -27,7 +27,7 @@ export const HomeFarmStrip: React.FC<HomeFarmStripProps> = ({ onOpenBooking }) =
               <h3 className="text-xl sm:text-2xl font-black text-white font-outfit tracking-tight leading-tight">
                 Home & Farm Visits Available
               </h3>
-              <p className="text-blue-100 text-sm mt-1.5 leading-relaxed">
+              <p className="text-slate-200 text-sm mt-1.5 leading-relaxed">
                 Expert veterinary care delivered to your doorstep — no clinic travel required for your pets or livestock.
               </p>
             </div>
@@ -44,7 +44,7 @@ export const HomeFarmStrip: React.FC<HomeFarmStripProps> = ({ onOpenBooking }) =
                 'Emergency Response',
                 'Livestock Health Checks',
               ].map((item) => (
-                <div key={item} className="flex items-center gap-2 text-sm font-semibold text-blue-50">
+                <div key={item} className="flex items-center gap-2 text-sm font-semibold text-slate-100">
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>
                   <span>{item}</span>
                 </div>

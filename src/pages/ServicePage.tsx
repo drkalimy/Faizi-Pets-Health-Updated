@@ -7,7 +7,6 @@ import {
   CheckCircle2,
   Clock,
   Home,
-  MessageSquare,
   Phone,
   Scissors,
   ShoppingBag,
@@ -21,14 +20,15 @@ import { AppointmentCta, Breadcrumb, focusRing } from './shared';
 import NotFoundPage from './NotFoundPage';
 import { DiagnosticsAndSurgery, PricingTransparency, WhyChooseFaizi } from '../components/BrandSections';
 import { VaccineCalculator } from '../components/VaccineCalculator';
+import { WhatsAppIcon } from '../components/SocialButtons';
 
 const ICONS: Record<string, React.ReactNode> = {
   Stethoscope: <Stethoscope className="h-8 w-8 text-[#92140C]" />,
   Syringe: <Syringe className="h-8 w-8 text-[#0F2C59]" />,
   Bug: <Bug className="h-8 w-8 text-amber-600" />,
-  Scissors: <Scissors className="h-8 w-8 text-emerald-600" />,
-  Home: <Home className="h-8 w-8 text-indigo-600" />,
-  Truck: <Truck className="h-8 w-8 text-sky-700" />,
+  Scissors: <Scissors className="h-8 w-8 text-[#92140C]" />,
+  Home: <Home className="h-8 w-8 text-[#0F2C59]" />,
+  Truck: <Truck className="h-8 w-8 text-brand-800" />,
   ShoppingBag: <ShoppingBag className="h-8 w-8 text-[#92140C]" />,
 };
 
@@ -95,11 +95,11 @@ export default function ServicePage() {
   return (
     <div className="bg-[#F8FAFC]">
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#0F2C59] via-[#123a73] to-[#0F2C59] text-white">
-        <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-sky-500/20 blur-3xl" aria-hidden="true" />
+      <section className="paw-pattern relative overflow-hidden bg-gradient-to-b from-[#0F2C59] via-[#123a73] to-[#0F2C59] text-white">
+        <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-white/10 blur-3xl" aria-hidden="true" />
         <div className="pointer-events-none absolute -bottom-32 -left-16 h-80 w-80 rounded-full bg-[#92140C]/30 blur-3xl" aria-hidden="true" />
         <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
-          <div className="[&_a]:text-sky-200 [&_a:hover]:text-white [&_span]:text-slate-300 [&_[aria-current]]:text-white">
+          <div className="[&_a]:text-slate-300 [&_a:hover]:text-white [&_span]:text-slate-300 [&_[aria-current]]:text-white">
             <Breadcrumb items={[{ label: 'Services', to: '/#services' }, { label: service.title }]} />
           </div>
           <div className="mt-8 flex flex-wrap items-start gap-5">
@@ -118,7 +118,7 @@ export default function ServicePage() {
                 )}
               </div>
               <h1 className="mt-3 text-4xl font-black tracking-tight font-outfit sm:text-5xl">{service.title}</h1>
-              <p className="mt-3 text-base leading-relaxed text-sky-100 sm:text-lg">{service.shortDesc}</p>
+              <p className="mt-3 text-base leading-relaxed text-slate-200 sm:text-lg">{service.shortDesc}</p>
             </div>
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -132,13 +132,13 @@ export default function ServicePage() {
               href={`https://wa.me/${CLINIC_INFO.whatsappNumber}?text=${whatsappText}`}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-emerald-600 px-6 py-3.5 text-sm font-extrabold text-white shadow-lg transition hover:bg-emerald-500 active:scale-95 ${focusRing}`}
+              className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#25D366] px-6 py-3.5 text-sm font-extrabold text-[#0b2145] shadow-lg transition hover:brightness-95 active:scale-95 ${focusRing}`}
             >
-              <MessageSquare className="h-4 w-4" /> WhatsApp Inquiry
+              <WhatsAppIcon className="h-4 w-4" /> WhatsApp Inquiry
             </a>
             <a
               href={`tel:${CLINIC_INFO.phoneRaw}`}
-              className={`inline-flex min-h-11 items-center gap-2 rounded-xl border border-sky-300/40 bg-white/10 px-6 py-3.5 text-sm font-extrabold text-white transition hover:bg-white/20 active:scale-95 ${focusRing}`}
+              className={`inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-extrabold text-white transition hover:bg-white/20 active:scale-95 ${focusRing}`}
             >
               <Phone className="h-4 w-4 text-amber-300" /> {CLINIC_INFO.phone}
             </a>
@@ -150,27 +150,27 @@ export default function ServicePage() {
         <div className="grid gap-10 lg:grid-cols-12">
           {/* Main content */}
           <div className="space-y-8 lg:col-span-8">
-            <section aria-labelledby="service-about" className="rounded-3xl border border-slate-100 bg-white p-7 shadow-sm sm:p-9">
+            <section aria-labelledby="service-about" className="brand-card rounded-3xl border border-slate-100 bg-white p-7 shadow-sm sm:p-9">
               <h2 id="service-about" className="text-2xl font-black text-slate-900 font-outfit sm:text-3xl">
                 About this <span className="text-[#92140C]">service</span>
               </h2>
               <p className="mt-4 text-base leading-relaxed text-slate-700">{service.fullDesc}</p>
               {service.prepInstructions && (
-                <p className="mt-4 rounded-2xl border border-sky-100 bg-sky-50 p-4 text-sm leading-relaxed text-slate-700">
+                <p className="mt-4 rounded-2xl border border-brand-100 bg-brand-50 p-4 text-sm leading-relaxed text-slate-700">
                   <strong className="text-[#0F2C59]">Before your visit: </strong>
                   {service.prepInstructions}
                 </p>
               )}
             </section>
 
-            <section aria-labelledby="service-includes" className="rounded-3xl border border-slate-100 bg-white p-7 shadow-sm sm:p-9">
+            <section aria-labelledby="service-includes" className="brand-card rounded-3xl border border-slate-100 bg-white p-7 shadow-sm sm:p-9">
               <h2 id="service-includes" className="text-2xl font-black text-slate-900 font-outfit sm:text-3xl">
                 What&apos;s <span className="text-[#92140C]">included</span>
               </h2>
               <ul className="mt-5 grid gap-3 sm:grid-cols-2">
                 {service.features.map((feature) => (
                   <li key={feature} className="flex items-start gap-2.5 rounded-2xl border border-slate-100 bg-[#F8FAFC] p-4 text-sm font-medium text-slate-700">
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#92140C]" aria-hidden="true" />
                     <span>{feature}</span>
                   </li>
                 ))}
@@ -187,10 +187,10 @@ export default function ServicePage() {
 
           {/* Sidebar */}
           <aside className="space-y-6 lg:col-span-4">
-            <div className="rounded-3xl bg-[#0F2C59] p-7 text-white shadow-2xl">
+            <div className="brand-card brand-card-dark paw-pattern rounded-3xl bg-[#0F2C59] p-7 text-white shadow-2xl">
               <p className="text-xs font-extrabold uppercase tracking-widest text-amber-300">Open 24 hours / 7 days</p>
               <h2 className="mt-2 text-xl font-black font-outfit">Book this service</h2>
-              <p className="mt-2 text-sm leading-relaxed text-sky-100">
+              <p className="mt-2 text-sm leading-relaxed text-slate-200">
                 {CLINIC_INFO.name}, {CLINIC_INFO.address}.
               </p>
               <Link
@@ -201,13 +201,13 @@ export default function ServicePage() {
               </Link>
               <a
                 href={`tel:${CLINIC_INFO.phoneRaw}`}
-                className={`mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-sky-300/40 bg-white/10 px-5 py-3.5 text-sm font-extrabold text-white transition hover:bg-white/20 ${focusRing}`}
+                className={`mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 py-3.5 text-sm font-extrabold text-white transition hover:bg-white/20 ${focusRing}`}
               >
                 <Phone className="h-4 w-4 text-amber-300" /> CALL {CLINIC_INFO.phone}
               </a>
             </div>
 
-            <nav aria-label="Other services" className="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm">
+            <nav aria-label="Other services" className="brand-card rounded-3xl border border-slate-100 bg-white p-6 shadow-sm">
               <h2 className="text-xs font-extrabold uppercase tracking-widest text-slate-400">All services</h2>
               <ul className="mt-3 space-y-1">
                 {CLINIC_SERVICES.map((s) => (
@@ -254,7 +254,7 @@ export default function ServicePage() {
           </h2>
           <div className="mt-6 grid gap-6 md:grid-cols-3">
             {related.map((s) => (
-              <article key={s.id} className="group flex flex-col rounded-3xl border border-slate-100 bg-white p-7 shadow-sm transition hover:shadow-2xl">
+              <article key={s.id} className="brand-card group flex flex-col rounded-3xl border border-slate-100 bg-white p-7 shadow-sm transition hover:shadow-2xl">
                 <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-slate-200 bg-[#F8F6F0]">
                   {ICONS[s.iconName] || ICONS.ShoppingBag}
                 </div>

@@ -57,7 +57,7 @@ export default function LoginPage() {
 
   return (
     <div className="relative overflow-hidden bg-gradient-to-b from-[#0F2C59] via-[#123a73] to-[#F8FAFC] px-4 py-16 sm:py-20">
-      <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-sky-500/20 blur-3xl" aria-hidden="true" />
+      <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-white/10 blur-3xl" aria-hidden="true" />
       <div className="relative mx-auto max-w-md">
         <div className="rounded-3xl border border-slate-100 bg-white p-7 shadow-2xl sm:p-9">
           <div className="flex justify-center">

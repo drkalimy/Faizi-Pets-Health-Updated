@@ -21,11 +21,14 @@ import {
   Syringe,
   Truck,
   Wallet,
+  Newspaper,
+  Scissors,
+  UtensilsCrossed,
   ClipboardCheck,
 } from 'lucide-react';
 import { ClinicMap } from './ClinicMap';
 import { CLINIC_INFO } from '../data/clinicData';
-import { SocialButtons } from './SocialButtons';
+import { SocialButtons, WhatsAppIcon } from './SocialButtons';
 
 /**
  * Branded Faizi Pets sections (competitor-benchmarked: why-choose, how a
@@ -49,7 +52,7 @@ function Eyebrow({ children, light = false }: { children: React.ReactNode; light
       className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest ${
         light
           ? 'border border-amber-300/40 bg-amber-400/10 text-amber-300'
-          : 'border border-sky-200 bg-sky-100 text-sky-700'
+          : 'border border-brand-200 bg-brand-50 text-brand-800'
       }`}
     >
       <PawPrint className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -82,7 +85,7 @@ function SectionHeading({
         {title} <span className={light ? 'text-amber-400' : 'text-[#92140C]'}>{highlight}</span>
       </h2>
       {description && (
-        <p className={`mt-3 text-base leading-relaxed sm:text-lg ${light ? 'text-sky-100' : 'text-slate-600'}`}>
+        <p className={`mt-3 text-base leading-relaxed sm:text-lg ${light ? 'text-slate-200' : 'text-slate-600'}`}>
           {description}
         </p>
       )}
@@ -113,7 +116,7 @@ export function TrustStrip() {
               </span>
               <span className="min-w-0">
                 <span className="block break-words text-sm font-extrabold text-white">{item.label}</span>
-                <span className="block break-words text-xs text-sky-200">{item.detail}</span>
+                <span className="block break-words text-xs text-slate-300">{item.detail}</span>
               </span>
             </li>
           ))}
@@ -189,7 +192,7 @@ export function WhyChooseFaizi({ compact = false }: { compact?: boolean }) {
     // Slim trust strip for inner pages that already end with a booking CTA.
     return (
       <section aria-label="Why pet owners choose Faizi Pets Health Clinic" className="min-w-0">
-        <div className="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm sm:p-8">
+        <div className="brand-card rounded-3xl border border-slate-100 bg-white p-6 shadow-sm sm:p-8">
           <h2 className="break-words text-xl font-black text-slate-900 font-outfit sm:text-2xl">
             Why pet owners choose <span className="text-[#92140C]">Faizi Pets</span>
           </h2>
@@ -203,7 +206,7 @@ export function WhyChooseFaizi({ compact = false }: { compact?: boolean }) {
                   <span className="block break-words text-sm font-extrabold text-slate-900">{card.title}</span>
                   <Link
                     to={card.to}
-                    className={`mt-0.5 inline-flex min-h-11 items-center gap-1 text-xs font-extrabold uppercase tracking-wider text-[#0F2C59] hover:text-[#92140C] sm:min-h-0 sm:py-1 ${focusRing}`}
+                    className={`mt-0.5 inline-flex min-h-11 items-center gap-1 text-xs font-extrabold uppercase tracking-wider text-[#0F2C59] hover:text-[#92140C] ${focusRing}`}
                   >
                     {card.linkLabel} <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   </Link>
@@ -234,7 +237,7 @@ export function WhyChooseFaizi({ compact = false }: { compact?: boolean }) {
               className="group flex flex-col overflow-hidden rounded-3xl border border-slate-100 bg-[#F8FAFC] shadow-sm transition hover:shadow-xl"
             >
               <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
-                <img src={card.image} alt={card.imageAlt} width={800} height={600} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <img src={card.image} alt={card.imageAlt} width={800} height={600} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
                 <span className="absolute bottom-4 left-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-[#0F2C59]/95 text-amber-300 shadow-lg">
                   <card.icon className="h-5 w-5" aria-hidden="true" />
                 </span>
@@ -300,7 +303,7 @@ export function HowVisitWorks({ compact = false }: { compact?: boolean }) {
           {VISIT_STEPS.map((step, index) => (
             <li
               key={step.title}
-              className="relative rounded-3xl border border-slate-100 bg-[#F8FAFC] p-6 shadow-sm sm:p-7"
+              className="brand-card relative rounded-3xl border border-slate-100 bg-[#F8FAFC] p-6 shadow-sm sm:p-7"
             >
               <span
                 aria-hidden="true"
@@ -330,9 +333,9 @@ export function HowVisitWorks({ compact = false }: { compact?: boolean }) {
             href={whatsappHref('Hello Faizi Pets Health Clinic, I would like to book a visit for my pet.')}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-sm font-extrabold text-white shadow-lg transition hover:bg-emerald-500 active:scale-95 ${focusRing}`}
+            className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 text-sm font-extrabold text-[#0b2145] shadow-lg transition hover:brightness-95 active:scale-95 ${focusRing}`}
           >
-            <MessageSquare className="h-4 w-4" aria-hidden="true" /> WhatsApp the Clinic
+            <WhatsAppIcon className="h-4 w-4" /> WhatsApp the Clinic
           </a>
         </div>
       </div>
@@ -356,7 +359,7 @@ const URGENT_SIGNS = [
 export function EmergencyBand() {
   return (
     <section aria-labelledby="emergency-heading" className="bg-white px-4 py-10 sm:px-6 lg:px-8">
-      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-[#92140C] px-6 py-10 text-white shadow-2xl sm:px-10">
+      <div className="paw-pattern relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-[#92140C] px-6 py-10 text-white shadow-2xl sm:px-10">
         <div
           className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-white/10 blur-3xl"
           aria-hidden="true"
@@ -386,13 +389,13 @@ export function EmergencyBand() {
                 href={whatsappHref('Hello Faizi Pets Health Clinic, my pet needs urgent help.')}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-sm font-extrabold text-white shadow-lg transition hover:bg-emerald-500 active:scale-95 ${focusRing}`}
+                className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 text-sm font-extrabold text-[#0b2145] shadow-lg transition hover:brightness-95 active:scale-95 ${focusRing}`}
               >
-                <MessageSquare className="h-4 w-4 shrink-0" aria-hidden="true" /> WhatsApp Us
+                <WhatsAppIcon className="h-4 w-4 shrink-0" /> WhatsApp Us
               </a>
             </div>
           </div>
-          <div className="min-w-0 rounded-3xl border border-white/20 bg-white/10 p-6 sm:p-7">
+          <div className="brand-card brand-card-dark min-w-0 rounded-3xl border border-white/20 bg-white/10 p-6 sm:p-7">
             <h3 className="break-words text-sm font-extrabold uppercase tracking-widest text-amber-200">
               Signs that need urgent veterinary attention
             </h3>
@@ -460,7 +463,7 @@ export function ServiceArea() {
               </Link>
             </div>
           </div>
-          <div className="min-w-0 rounded-3xl border border-slate-100 bg-[#F8FAFC] p-6 shadow-sm sm:p-8">
+          <div className="brand-card min-w-0 rounded-3xl border border-slate-100 bg-[#F8FAFC] p-6 shadow-sm sm:p-8">
             <h3 className="break-words text-sm font-extrabold uppercase tracking-widest text-slate-400">
               Areas we welcome pet owners from
             </h3>
@@ -495,11 +498,11 @@ export function ServiceArea() {
 
 // Slugs match the seeded blog categories (prisma/seed.ts).
 const BLOG_CATEGORIES = [
-  { name: 'Pet Health', slug: 'pet-health', text: 'General pet health and wellness guidance.' },
-  { name: 'Vaccination', slug: 'vaccination', text: 'Vaccination schedules and immunization updates.' },
-  { name: 'Nutrition', slug: 'nutrition', text: 'Pet food, diets and feeding guidance.' },
-  { name: 'Grooming', slug: 'grooming', text: 'Grooming, hygiene and coat care tips.' },
-  { name: 'Clinic News', slug: 'clinic-news', text: 'News and announcements from Faizi Pets.' },
+  { icon: HeartPulse, name: 'Pet Health', slug: 'pet-health', text: 'General pet health and wellness guidance.' },
+  { icon: Syringe, name: 'Vaccination', slug: 'vaccination', text: 'Vaccination schedules and immunization updates.' },
+  { icon: UtensilsCrossed, name: 'Nutrition', slug: 'nutrition', text: 'Pet food, diets and feeding guidance.' },
+  { icon: Scissors, name: 'Grooming', slug: 'grooming', text: 'Grooming, hygiene and coat care tips.' },
+  { icon: Newspaper, name: 'Clinic News', slug: 'clinic-news', text: 'News and announcements from Faizi Pets.' },
 ];
 
 export function PetCareTips({ compact = false }: { compact?: boolean }) {
@@ -519,10 +522,10 @@ export function PetCareTips({ compact = false }: { compact?: boolean }) {
             <Link
               key={cat.slug}
               to={`/blog/category/${cat.slug}`}
-              className={`group flex flex-col rounded-3xl border border-slate-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl ${focusRing}`}
+              className={`brand-card group flex flex-col rounded-3xl border border-slate-100 bg-white p-6 shadow-sm transition motion-safe:hover:-translate-y-1 hover:shadow-xl ${focusRing}`}
             >
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sky-100 text-[#0F2C59]">
-                <BookOpen className="h-5 w-5" aria-hidden="true" />
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0F2C59] text-amber-300 shadow-md">
+                <cat.icon className="h-6 w-6" aria-hidden="true" />
               </span>
               <span className="mt-4 break-words text-lg font-black text-slate-900 font-outfit group-hover:text-[#92140C]">
                 {cat.name}
@@ -533,12 +536,12 @@ export function PetCareTips({ compact = false }: { compact?: boolean }) {
               </span>
             </Link>
           ))}
-          <div className="flex flex-col rounded-3xl bg-[#0F2C59] p-6 text-white shadow-xl">
+          <div className="brand-card brand-card-dark paw-pattern flex flex-col rounded-3xl bg-[#0F2C59] p-6 text-white shadow-xl">
             <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10 text-amber-300">
               <Calculator className="h-5 w-5" aria-hidden="true" />
             </span>
             <h3 className="mt-4 break-words text-lg font-black font-outfit">Vaccine schedule calculator</h3>
-            <p className="mt-1 flex-1 break-words text-sm leading-relaxed text-sky-100">
+            <p className="mt-1 flex-1 break-words text-sm leading-relaxed text-slate-200">
               Not sure what your puppy or kitten is due for? The calculator on our vaccination page works it out
               from their age.
             </p>
@@ -619,9 +622,9 @@ export function VisitCards() {
           href={whatsappHref('Hello Faizi Pets Health Clinic, I have a question about my pet.')}
           target="_blank"
           rel="noopener noreferrer"
-          className={`inline-flex min-h-11 items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-emerald-700 hover:text-emerald-600 ${focusRing}`}
+          className={`inline-flex min-h-11 items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-amber-800 hover:text-amber-700 ${focusRing}`}
         >
-          <MessageSquare className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /> Start WhatsApp chat
+          <WhatsAppIcon className="h-3.5 w-3.5 shrink-0" /> Start WhatsApp chat
         </a>
       ),
     },
@@ -642,7 +645,7 @@ export function VisitCards() {
           {cards.map((card) => (
             <article
               key={card.label}
-              className="flex min-w-0 flex-col rounded-3xl border border-slate-100 bg-white p-6 shadow-sm"
+              className="brand-card flex min-w-0 flex-col rounded-3xl border border-slate-100 bg-white p-6 shadow-sm"
             >
               <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-red-50 text-[#92140C]">
                 <card.icon className="h-5 w-5" aria-hidden="true" />
@@ -673,7 +676,7 @@ export function BrandCtaBand({ service }: { service?: string }) {
   return (
     <section
       aria-label="Faizi Pets Health Clinic — book, call or WhatsApp"
-      className="relative min-w-0 overflow-hidden rounded-3xl bg-[#0F2C59] px-6 py-10 text-white shadow-2xl sm:px-10"
+      className="paw-pattern relative min-w-0 overflow-hidden rounded-3xl bg-[#0F2C59] px-6 py-10 text-white shadow-2xl sm:px-10"
     >
       <div
         className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#92140C]/40 blur-3xl"
@@ -687,7 +690,7 @@ export function BrandCtaBand({ service }: { service?: string }) {
           <h2 className="mt-2 break-words text-2xl font-black font-outfit sm:text-3xl">
             Need a vet near you, day or night?
           </h2>
-          <p className="mt-2 break-words text-sm leading-relaxed text-sky-100">
+          <p className="mt-2 break-words text-sm leading-relaxed text-slate-200">
             Care for dogs, cats, birds, rabbits and exotic pets, led by Dr. Kalimullah Khan and Dr. Zabaat Faizi.
             Book an appointment, call, or message us on WhatsApp.
           </p>
@@ -703,13 +706,13 @@ export function BrandCtaBand({ service }: { service?: string }) {
             href={whatsappHref('Hello Faizi Pets Health Clinic, I need assistance with my pet.')}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-extrabold text-white shadow-lg transition hover:bg-emerald-500 active:scale-95 ${focusRingLight}`}
+            className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#25D366] px-5 py-3 text-sm font-extrabold text-[#0b2145] shadow-lg transition hover:brightness-95 active:scale-95 ${focusRingLight}`}
           >
-            <MessageSquare className="h-4 w-4 shrink-0" aria-hidden="true" /> WhatsApp Us
+            <WhatsAppIcon className="h-4 w-4 shrink-0" /> WhatsApp Us
           </a>
           <a
             href={`tel:${CLINIC_INFO.phoneRaw}`}
-            className={`inline-flex min-h-11 items-center gap-2 rounded-xl border border-sky-300/40 bg-white/10 px-5 py-3 text-sm font-extrabold text-white transition hover:bg-white/20 active:scale-95 ${focusRingLight}`}
+            className={`inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 py-3 text-sm font-extrabold text-white transition hover:bg-white/20 active:scale-95 ${focusRingLight}`}
           >
             <Phone className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" /> {CLINIC_INFO.phone}
           </a>
@@ -751,7 +754,7 @@ export function DiagnosticsAndSurgery() {
         </div>
         <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2">
           {cards.map((card) => (
-            <article key={card.title} className="flex min-w-0 flex-col rounded-3xl border border-slate-100 bg-[#F8FAFC] p-6 shadow-sm transition hover:shadow-xl sm:p-8">
+            <article key={card.title} className="brand-card flex min-w-0 flex-col rounded-3xl border border-slate-100 bg-[#F8FAFC] p-6 shadow-sm transition hover:shadow-xl sm:p-8">
               <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0F2C59] text-amber-300">
                 <card.icon className="h-6 w-6" aria-hidden="true" />
               </span>
@@ -808,7 +811,7 @@ export function PricingTransparency({ compact = false }: { compact?: boolean }) 
   if (compact) {
     return (
       <section aria-label="Faizi Pets pricing — honest, reasonable charges" className="min-w-0">
-        <div className="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm sm:p-8">
+        <div className="brand-card rounded-3xl border border-slate-100 bg-white p-6 shadow-sm sm:p-8">
           <h2 className="break-words text-xl font-black text-slate-900 font-outfit sm:text-2xl">
             Honest, reasonable <span className="text-[#92140C]">pricing</span>
           </h2>
@@ -839,7 +842,7 @@ export function PricingTransparency({ compact = false }: { compact?: boolean }) 
         </div>
         <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {points.map((point) => (
-            <article key={point.title} className="flex min-w-0 flex-col rounded-3xl border border-slate-100 bg-white p-6 shadow-sm transition hover:shadow-xl sm:p-7">
+            <article key={point.title} className="brand-card flex min-w-0 flex-col rounded-3xl border border-slate-100 bg-white p-6 shadow-sm transition hover:shadow-xl sm:p-7">
               <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0F2C59] text-amber-300">
                 <point.icon className="h-6 w-6" aria-hidden="true" />
               </span>
@@ -848,7 +851,7 @@ export function PricingTransparency({ compact = false }: { compact?: boolean }) 
             </article>
           ))}
         </div>
-        <div className="mt-10 rounded-3xl border border-slate-100 bg-white p-6 shadow-sm sm:p-8">
+        <div className="brand-card mt-10 rounded-3xl border border-slate-100 bg-white p-6 shadow-sm sm:p-8">
           <h3 className="break-words text-xl font-black text-slate-900 font-outfit">
             Services priced by <span className="text-[#92140C]">honest quote</span>
           </h3>
@@ -858,9 +861,10 @@ export function PricingTransparency({ compact = false }: { compact?: boolean }) 
           </p>
           <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {pricedServices.map((service) => (
-              <li key={service.name} className="min-w-0 rounded-2xl bg-[#F8FAFC] p-4">
-                <Link to={service.to} className={`block break-words text-sm font-extrabold text-slate-900 hover:text-[#92140C] ${focusRing}`}>
-                  {service.name}
+              <li key={service.name} className="brand-card min-w-0 rounded-2xl bg-[#F8FAFC] p-4">
+                <Link to={service.to} className={`flex min-h-11 items-start gap-2 break-words text-sm font-extrabold text-slate-900 hover:text-[#92140C] ${focusRing}`}>
+                  <Wallet className="mt-0.5 h-4 w-4 shrink-0 text-[#92140C]" aria-hidden="true" />
+                  <span>{service.name}</span>
                 </Link>
                 <span className="mt-1 block break-words text-xs leading-relaxed text-slate-600">{service.note}</span>
                 <span className="mt-2 block text-xs font-extrabold uppercase tracking-wider text-[#92140C]">
@@ -874,8 +878,8 @@ export function PricingTransparency({ compact = false }: { compact?: boolean }) 
           <a href={`tel:${CLINIC_INFO.phoneRaw}`} className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#92140C] px-5 py-3 text-sm font-extrabold text-white shadow-lg transition hover:bg-[#7a100a] active:scale-95 ${focusRing}`}>
             <Phone className="h-4 w-4 shrink-0" aria-hidden="true" /> Call {CLINIC_INFO.phone} for an estimate
           </a>
-          <a href={whatsappHref('Hello Faizi Pets Health Clinic, please give me a price estimate. I am sending my pet photo/video.')} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-extrabold text-white shadow-lg transition hover:bg-emerald-500 active:scale-95 ${focusRing}`}>
-            <MessageSquare className="h-4 w-4 shrink-0" aria-hidden="true" /> Get a price estimate on WhatsApp — send pet photo/video
+          <a href={whatsappHref('Hello Faizi Pets Health Clinic, please give me a price estimate. I am sending my pet photo/video.')} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#25D366] px-5 py-3 text-sm font-extrabold text-[#0b2145] shadow-lg transition hover:brightness-95 active:scale-95 ${focusRing}`}>
+            <WhatsAppIcon className="h-4 w-4 shrink-0" /> Get a price estimate on WhatsApp — send pet photo/video
           </a>
         </div>
       </div>
@@ -922,22 +926,22 @@ export function MicrobiologyExpertise() {
           highlight="Faizi Pets"
           description="Most clinics treat what they can see. We start by finding what is causing it — laboratory diagnostics, microbiology testing and, when needed, soft tissue surgery, all under one roof in Bahria Town."
         />
-        <figure className="mx-auto mt-10 max-w-3xl overflow-hidden rounded-3xl border border-sky-800 shadow-2xl">
+        <figure className="mx-auto mt-10 max-w-3xl overflow-hidden rounded-3xl border border-white/15 shadow-2xl">
           <img src="/images/webp/microbiology.webp" alt="Microbiology and laboratory diagnostics at Faizi Pets Health Clinic, Bahria Town Rawalpindi" width={800} height={600} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover sm:aspect-[16/9]" />
         </figure>
         <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {MICRO_CARDS.map((card) => (
-            <article key={card.title} className="min-w-0 rounded-3xl border border-sky-800 bg-[#123465] p-6">
+            <article key={card.title} className="brand-card brand-card-dark min-w-0 rounded-3xl border border-white/15 bg-[#123465] p-6">
               <card.icon className="h-8 w-8 text-amber-400" aria-hidden="true" />
               <h3 className="mt-4 break-words text-lg font-black text-white font-outfit">{card.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-sky-100">{card.text}</p>
+              <p className="mt-2 text-sm leading-relaxed text-slate-200">{card.text}</p>
             </article>
           ))}
         </div>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link
             to="/services/treatment-consultation"
-            className={`inline-flex min-h-11 items-center gap-2 rounded-full border border-sky-300/40 bg-white/10 px-5 py-2.5 text-sm font-black text-white transition-all hover:bg-white/20 ${focusRingLight}`}
+            className={`inline-flex min-h-11 items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-black text-white transition-all hover:bg-white/20 ${focusRingLight}`}
           >
             Diagnostics, surgery &amp; treatment <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
@@ -951,9 +955,9 @@ export function MicrobiologyExpertise() {
             href={whatsappHref('Hello Faizi Pets Health Clinic, I have a question about deworming / diagnostics for my pet.')}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex min-h-11 items-center gap-2 rounded-full bg-emerald-600 px-5 py-2.5 text-sm font-black text-white transition-all hover:bg-emerald-500 ${focusRingLight}`}
+            className={`inline-flex min-h-11 items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-black text-[#0b2145] transition-all hover:brightness-95 ${focusRingLight}`}
           >
-            <MessageSquare className="h-4 w-4" aria-hidden="true" /> Ask on WhatsApp
+            <WhatsAppIcon className="h-4 w-4" /> Ask on WhatsApp
           </a>
         </div>
       </div>
@@ -997,7 +1001,7 @@ export function PricingTeaser() {
         </div>
         <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-3">
           {points.map((point) => (
-            <article key={point.title} className="flex flex-col rounded-3xl border border-slate-100 bg-white p-6 shadow-sm transition hover:shadow-xl">
+            <article key={point.title} className="brand-card flex flex-col rounded-3xl border border-slate-100 bg-white p-6 shadow-sm transition hover:shadow-xl">
               <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#0F2C59] text-amber-300">
                 <point.icon className="h-5 w-5" aria-hidden="true" />
               </span>
@@ -1017,9 +1021,9 @@ export function PricingTeaser() {
             href={whatsappHref('Hello Faizi Pets Health Clinic, please give me a price estimate. I am sending my pet photo/video.')}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-sm font-extrabold text-white shadow-lg transition hover:bg-emerald-500 active:scale-95 ${focusRing}`}
+            className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 text-sm font-extrabold text-[#0b2145] shadow-lg transition hover:brightness-95 active:scale-95 ${focusRing}`}
           >
-            <MessageSquare className="h-4 w-4 shrink-0" aria-hidden="true" /> Get a price estimate on WhatsApp — send pet photo/video
+            <WhatsAppIcon className="h-4 w-4 shrink-0" /> Get a price estimate on WhatsApp — send pet photo/video
           </a>
         </div>
       </div>
@@ -1071,7 +1075,7 @@ export function VisitAndServiceArea() {
           {/* Contact details + social */}
           <div className="min-w-0 space-y-4">
             {rows.map((row) => (
-              <div key={row.label} className="flex min-w-0 items-start gap-4 rounded-3xl border border-slate-100 bg-white p-5 shadow-sm sm:p-6">
+              <div key={row.label} className="brand-card flex min-w-0 items-start gap-4 rounded-3xl border border-slate-100 bg-white p-5 shadow-sm sm:p-6">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-red-50 text-[#92140C]">
                   <row.icon className="h-5 w-5" aria-hidden="true" />
                 </span>
@@ -1081,12 +1085,12 @@ export function VisitAndServiceArea() {
                 </span>
               </div>
             ))}
-            <div className="rounded-3xl border border-slate-100 bg-white p-5 shadow-sm sm:p-6">
+            <div className="brand-card rounded-3xl border border-slate-100 bg-white p-5 shadow-sm sm:p-6">
               <h3 className="break-words text-sm font-black text-slate-900 font-outfit">Follow the clinic</h3>
               <p className="mb-3 mt-1 break-words text-sm text-slate-600">Clinic updates, pet care posts and a quick way to message us.</p>
               <SocialButtons />
             </div>
-            <div id="service-area" className="scroll-mt-24 rounded-3xl border border-slate-100 bg-white p-5 shadow-sm sm:p-6">
+            <div id="service-area" className="brand-card scroll-mt-24 rounded-3xl border border-slate-100 bg-white p-5 shadow-sm sm:p-6">
               <h3 className="break-words text-xs font-extrabold uppercase tracking-widest text-slate-400">
                 Areas our visitors come from
               </h3>
@@ -1109,12 +1113,12 @@ export function VisitAndServiceArea() {
           </div>
 
           {/* Map */}
-          <div className="min-w-0 rounded-3xl border border-slate-100 bg-white p-4 shadow-xl sm:p-5">
+          <div className="brand-card min-w-0 rounded-3xl border border-slate-100 bg-white p-4 shadow-xl sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-2 px-1 pb-3">
               <span className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-slate-900">
                 <Navigation className="h-4 w-4 text-[#92140C]" aria-hidden="true" /> Google Maps location
               </span>
-              <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-800">
+              <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[10px] font-extrabold text-amber-900">
                 Bahria Safari Valley, Phase 8
               </span>
             </div>

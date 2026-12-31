@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Calendar, ChevronRight, Home, Loader2, MessageSquare, Phone, RefreshCw, AlertCircle } from 'lucide-react';
+import { Calendar, ChevronRight, Home, Loader2, PawPrint, Phone, RefreshCw, AlertCircle } from 'lucide-react';
 import { CLINIC_INFO } from '../data/clinicData';
+import { WhatsAppIcon } from '../components/SocialButtons';
 import type { BlogPost } from '../lib/api';
 import { formatDate } from '../lib/utils';
 
@@ -11,14 +12,14 @@ export const focusRing =
 export function Breadcrumb({ items }: { items: { label: string; to?: string }[] }) {
   return (
     <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-slate-500">
-      <Link to="/" className={`inline-flex items-center gap-1 rounded-sm hover:text-[#92140C] ${focusRing}`}>
+      <Link to="/" className={`inline-flex min-h-11 items-center gap-1 rounded-sm px-1 hover:text-[#92140C] ${focusRing}`}>
         <Home className="w-3.5 h-3.5" /> Home
       </Link>
       {items.map((item, idx) => (
         <span key={idx} className="inline-flex items-center gap-1.5">
           <ChevronRight className="w-3.5 h-3.5 text-slate-300" aria-hidden="true" />
           {item.to ? (
-            <Link to={item.to} className={`rounded-sm hover:text-[#92140C] ${focusRing}`}>
+            <Link to={item.to} className={`inline-flex min-h-11 items-center rounded-sm px-1 hover:text-[#92140C] ${focusRing}`}>
               {item.label}
             </Link>
           ) : (
@@ -46,12 +47,12 @@ export function PageHero({
   breadcrumb?: { label: string; to?: string }[];
 }) {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-[#0F2C59] via-[#123a73] to-[#0F2C59] text-white">
-      <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-sky-500/20 blur-3xl" aria-hidden="true" />
+    <section className="paw-pattern relative overflow-hidden bg-gradient-to-b from-[#0F2C59] via-[#123a73] to-[#0F2C59] text-white">
+      <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-white/10 blur-3xl" aria-hidden="true" />
       <div className="pointer-events-none absolute -bottom-32 -left-16 h-80 w-80 rounded-full bg-[#92140C]/30 blur-3xl" aria-hidden="true" />
       <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
         {breadcrumb && (
-          <div className="[&_a]:text-sky-200 [&_a:hover]:text-white [&_span]:text-slate-300 [&_[aria-current]]:text-white mb-6">
+          <div className="[&_a]:text-slate-300 [&_a:hover]:text-white [&_span]:text-slate-300 [&_[aria-current]]:text-white mb-6">
             <Breadcrumb items={breadcrumb} />
           </div>
         )}
@@ -61,7 +62,7 @@ export function PageHero({
         <h1 className="mt-5 max-w-3xl text-4xl font-black tracking-tight font-outfit sm:text-5xl">
           {title} {highlight && <span className="text-amber-400">{highlight}</span>}
         </h1>
-        {description && <p className="mt-4 max-w-2xl text-base leading-relaxed text-sky-100 sm:text-lg">{description}</p>}
+        {description && <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">{description}</p>}
       </div>
     </section>
   );
@@ -78,7 +79,7 @@ export function LoadingState({ label = 'Loading…' }: { label?: string }) {
 
 export function ErrorState({ message, onRetry }: { message: string; onRetry?: () => void }) {
   return (
-    <div role="alert" className="mx-auto max-w-xl rounded-3xl border border-red-200 bg-red-50 px-6 py-10 text-center">
+    <div role="alert" className="brand-card mx-auto max-w-xl rounded-3xl border border-red-200 bg-red-50 px-6 py-10 text-center">
       <AlertCircle className="mx-auto h-10 w-10 text-[#92140C]" aria-hidden="true" />
       <h2 className="mt-3 text-lg font-extrabold text-slate-900 font-outfit">Something went wrong</h2>
       <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{message}</p>
@@ -86,7 +87,7 @@ export function ErrorState({ message, onRetry }: { message: string; onRetry?: ()
         <button
           type="button"
           onClick={onRetry}
-          className={`mt-5 inline-flex items-center gap-2 rounded-xl bg-[#92140C] px-5 py-2.5 text-sm font-bold text-white shadow-md transition hover:bg-[#7a100a] ${focusRing}`}
+          className={`mt-5 inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#92140C] px-5 py-2.5 text-sm font-bold text-white shadow-md transition hover:bg-[#7a100a] ${focusRing}`}
         >
           <RefreshCw className="h-4 w-4" /> Try again
         </button>
@@ -97,7 +98,7 @@ export function ErrorState({ message, onRetry }: { message: string; onRetry?: ()
 
 export function PostCard({ post }: { post: BlogPost }) {
   return (
-    <article className="group flex flex-col overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl">
+    <article className="brand-card group flex flex-col overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm transition duration-300 motion-safe:hover:-translate-y-1 hover:shadow-2xl">
       <Link to={`/blog/${post.slug}`} className={`block ${focusRing}`} aria-label={post.title}>
         {post.featuredImage ? (
           <img
@@ -107,11 +108,14 @@ export function PostCard({ post }: { post: BlogPost }) {
             height={900}
             loading="lazy"
             decoding="async"
-            className="aspect-[16/9] w-full max-w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            className="aspect-[16/9] w-full max-w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
         ) : (
-          <div className="flex aspect-[16/9] w-full items-center justify-center bg-gradient-to-br from-[#0F2C59] to-[#1d4e8f] px-6 text-center">
-            <span className="text-sm font-extrabold uppercase tracking-widest text-sky-200">
+          <div className="paw-pattern flex aspect-[16/9] w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#0F2C59] via-[#123a73] to-[#92140C] px-6 text-center">
+            <span className="flex h-14 w-14 items-center justify-center rounded-3xl bg-white/10 text-amber-300 shadow-lg">
+              <PawPrint className="h-8 w-8" aria-hidden="true" />
+            </span>
+            <span className="text-sm font-extrabold uppercase tracking-widest text-white">
               {post.category?.name || 'Faizi Pets Blog'}
             </span>
           </div>
@@ -122,7 +126,7 @@ export function PostCard({ post }: { post: BlogPost }) {
           {post.category && (
             <Link
               to={`/blog/category/${post.category.slug}`}
-              className={`rounded-full border border-red-200 bg-red-50 px-2.5 py-1 text-[#92140C] hover:bg-red-100 ${focusRing}`}
+              className={`inline-flex min-h-11 items-center rounded-full border border-red-200 bg-red-50 px-3.5 py-1 text-[#92140C] hover:bg-red-100 ${focusRing}`}
             >
               {post.category.name}
             </Link>
@@ -141,7 +145,7 @@ export function PostCard({ post }: { post: BlogPost }) {
         {post.excerpt && <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-600">{post.excerpt}</p>}
         <Link
           to={`/blog/${post.slug}`}
-          className={`mt-auto inline-flex items-center gap-1 pt-5 text-xs font-extrabold uppercase tracking-wider text-[#0F2C59] hover:text-[#92140C] rounded-sm ${focusRing}`}
+          className={`mt-auto inline-flex min-h-11 items-center gap-1 pt-5 text-xs font-extrabold uppercase tracking-wider text-[#0F2C59] hover:text-[#92140C] rounded-sm ${focusRing}`}
         >
           Read article <ChevronRight className="h-3.5 w-3.5" />
         </Link>
@@ -155,13 +159,13 @@ export function AppointmentCta({ service }: { service?: string }) {
     ? `/book-appointment?service=${encodeURIComponent(service)}`
     : '/book-appointment';
   return (
-    <section className="relative overflow-hidden rounded-3xl bg-[#0F2C59] px-6 py-10 text-white shadow-2xl sm:px-10">
+    <section className="paw-pattern relative overflow-hidden rounded-3xl bg-[#0F2C59] px-6 py-10 text-white shadow-2xl sm:px-10">
       <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#92140C]/40 blur-3xl" aria-hidden="true" />
       <div className="relative flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
         <div className="max-w-xl">
           <p className="text-xs font-extrabold uppercase tracking-widest text-amber-300">Open 24/7 — Bahria Town Phase 8, Rawalpindi</p>
           <h2 className="mt-2 text-2xl font-black font-outfit sm:text-3xl">Need care for your pet?</h2>
-          <p className="mt-2 text-sm leading-relaxed text-sky-100">
+          <p className="mt-2 text-sm leading-relaxed text-slate-200">
             Book an appointment with {CLINIC_INFO.name} or message us on WhatsApp — our team is available day and night.
           </p>
         </div>
@@ -176,13 +180,13 @@ export function AppointmentCta({ service }: { service?: string }) {
             href={`https://wa.me/${CLINIC_INFO.whatsappNumber}?text=${encodeURIComponent('Hello Faizi Pets Health Clinic, I need assistance with my pet.')}`}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-extrabold text-white shadow-lg transition hover:bg-emerald-500 active:scale-95 ${focusRing}`}
+            className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#25D366] px-5 py-3 text-sm font-extrabold text-[#0b2145] shadow-lg transition hover:brightness-95 active:scale-95 ${focusRing}`}
           >
-            <MessageSquare className="h-4 w-4" /> WhatsApp Us
+            <WhatsAppIcon className="h-4 w-4" /> WhatsApp Us
           </a>
           <a
             href={`tel:${CLINIC_INFO.phoneRaw}`}
-            className={`inline-flex min-h-11 items-center gap-2 rounded-xl border border-sky-300/40 bg-white/10 px-5 py-3 text-sm font-extrabold text-white transition hover:bg-white/20 active:scale-95 ${focusRing}`}
+            className={`inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 py-3 text-sm font-extrabold text-white transition hover:bg-white/20 active:scale-95 ${focusRing}`}
           >
             <Phone className="h-4 w-4 text-amber-300" /> {CLINIC_INFO.phone}
           </a>
