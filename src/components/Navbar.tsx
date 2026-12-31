@@ -38,6 +38,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
     { name: 'About', to: '/about' },
     { name: 'Gallery', to: '/gallery' },
     { name: 'Pricing', to: '/pricing' },
+    { name: 'Emergency', to: '/emergency' },
     { name: 'Contact', to: '/contact' },
   ];
 
@@ -206,6 +207,10 @@ export const Navbar: React.FC<NavbarProps> = () => {
                   { name: 'Gallery', to: '/gallery' },
                   { name: 'Pet Care Blog', to: '/blog' },
                   { name: 'Pricing', to: '/pricing' },
+                  { name: '24/7 Emergency', to: '/emergency' },
+                  { name: 'Our Doctors', to: '/doctors' },
+                  { name: 'Microbiology & Diagnostics', to: '/microbiology' },
+                  { name: 'FAQs', to: '/faq' },
                   { name: 'Book Appointment', to: '/book-appointment' },
                   { name: 'Contact & Location', to: '/contact' },
                 ].map((link) => (

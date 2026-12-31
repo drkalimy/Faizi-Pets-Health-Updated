@@ -15,6 +15,7 @@ import ServicePage from './pages/ServicePage';
 import { AboutPage, BookAppointmentPage, ContactPage, GalleryPage, PricingPage } from './pages/StaticPages';
 import { BlogCategoryPage, BlogPage, BlogPostPage } from './pages/BlogPages';
 import NotFoundPage from './pages/NotFoundPage';
+import { DoctorsPage, EmergencyPage, FaqPage, MicrobiologyPage } from './pages/ContentPages';
 const AdminLayout = lazy(() => import('./pages/admin/AdminLayout'));
 const LoginPage = lazy(() => import('./pages/admin/LoginPage'));
 const DashboardPage = lazy(() => import('./pages/admin/DashboardPage'));
@@ -119,6 +120,10 @@ export default function App() {
           <Route path="/book-appointment" element={<BookAppointmentPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/pricing" element={<PricingPage />} />
+          <Route path="/emergency" element={<EmergencyPage />} />
+          <Route path="/microbiology" element={<MicrobiologyPage />} />
+          <Route path="/faq" element={<FaqPage />} />
+          <Route path="/doctors" element={<DoctorsPage />} />
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/blog/category/:slug" element={<BlogCategoryPage />} />
           <Route path="/blog/:slug" element={<BlogPostPage />} />
