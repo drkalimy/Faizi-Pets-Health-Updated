@@ -31,12 +31,12 @@ import { WhatsAppIcon } from '../components/SocialButtons';
 /** Service card photos (800x600 WebP, free stock via Pexels) keyed by service id. */
 const SERVICE_PHOTOS: Record<string, { src: string; alt: string }> = {
   'home-farm-visits': { src: '/images/webp/home-visit.webp', alt: 'Veterinarian tending a cow and calf during a farm visit' },
-  'treatment-consultation': { src: '/images/webp/consultation.webp', alt: 'Veterinarian examining a dog with a stethoscope on the clinic table' },
+  'treatment-consultation': { src: '/images/webp/gmb-consultation-doctor-cat.webp', alt: 'Veterinary consultation and treatment for a cat at Faizi Pets Health Clinic, Bahria Town Rawalpindi' },
   vaccination: { src: '/images/webp/vaccination.webp', alt: 'Veterinarian vaccinating a cat at the clinic' },
   deworming: { src: '/images/webp/deworming.webp', alt: 'Veterinarian giving oral deworming medicine to a cat' },
   grooming: { src: '/images/webp/grooming.webp', alt: 'Professional groomer trimming a small dog in a pet salon' },
-  boarding: { src: '/images/webp/boarding.webp', alt: 'Dog resting safely in a clean boarding kennel' },
-  'food-accessories': { src: '/images/webp/pharmacy.webp', alt: 'Pet medicine shelves in the clinic pharmacy' },
+  boarding: { src: '/images/webp/gmb-boarding-cages.webp', alt: 'Pet boarding cages with veterinary supervision at Faizi Pets Health Clinic, Rawalpindi' },
+  'food-accessories': { src: '/images/webp/gmb-pharmacy-counter.webp', alt: 'Veterinary pharmacy counter with pet medicines at Faizi Pets Health Clinic near Islamabad' },
 };
 
 const SERVICE_LINES: Record<string, string> = {
@@ -128,10 +128,10 @@ export default function HomePage() {
             </div>
           </div>
           <img
-            src="/images/webp/hero-clinic.webp"
-            alt="Consultation room inside Faizi Pets Health Clinic, Bahria Town Phase 8, Rawalpindi"
-            width={657}
-            height={493}
+            src="/images/webp/gmb-hero-reception-staff.webp"
+            alt="Reception and pet supplies shop inside Faizi Pets Health Clinic, Bahria Town Phase 8, Rawalpindi"
+            width={1200}
+            height={900}
             fetchPriority="high"
             decoding="async"
             className="aspect-[4/3] w-full rounded-3xl object-cover shadow-2xl"

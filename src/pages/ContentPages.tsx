@@ -45,7 +45,7 @@ export function EmergencyPage() {
     title: `24/7 Emergency Vet in Bahria Town Rawalpindi | ${CLINIC_INFO.name}`,
     description: `Pet emergency at night in Bahria Town, Rawalpindi? ${CLINIC_INFO.name} is open 24/7 in Phase 8 — call or WhatsApp ${CLINIC_INFO.phone} and come straight in.`,
     path: '/emergency',
-    image: '/images/webp/emergency-night.webp',
+    image: '/images/webp/gmb-exterior-night-sign.webp',
   });
   return (
     <div className="bg-[#F8FAFC]">
@@ -77,7 +77,7 @@ export function EmergencyPage() {
             </p>
           </div>
           <figure className="overflow-hidden rounded-3xl shadow-2xl">
-            <img src="/images/webp/emergency-night.webp" alt="Dog wrapped in a blanket receiving night-time emergency veterinary care" width={800} height={600} loading="eager" decoding="async" className="aspect-[4/3] w-full object-cover" />
+            <img src="/images/webp/gmb-exterior-night-sign.webp" alt="Faizi Pets Health Clinic sign lit at night in Bahria Town Rawalpindi, open 24/7 for pet emergencies" width={800} height={600} loading="eager" decoding="async" className="aspect-[4/3] w-full object-cover" />
           </figure>
         </section>
 
@@ -125,7 +125,7 @@ export function MicrobiologyPage() {
     title: `Veterinary Microbiology & Diagnostics in Rawalpindi | ${CLINIC_INFO.name}`,
     description: `PhD Microbiology-led diagnostics at ${CLINIC_INFO.name}, Bahria Town Phase 8, Rawalpindi: pathogen identification, drug-resistance awareness, parasitic resistance and weight-calibrated deworming.`,
     path: '/microbiology',
-    image: '/images/webp/microbiology-lab.webp',
+    image: '/images/webp/gmb-treatment-counter.webp',
   });
   return (
     <div className="bg-[#F8FAFC]">
@@ -139,7 +139,7 @@ export function MicrobiologyPage() {
       <div className="mx-auto max-w-7xl space-y-10 px-4 py-12 sm:px-6 lg:px-8">
         <section className="grid items-center gap-8 lg:grid-cols-2" aria-labelledby="micro-why">
           <figure className="overflow-hidden rounded-3xl shadow-2xl">
-            <img src="/images/webp/microbiology-lab.webp" alt="Veterinary microbiology laboratory with microscope, petri dishes and test tubes" width={800} height={600} loading="eager" decoding="async" className="aspect-[4/3] w-full object-cover" />
+            <img src="/images/webp/gmb-treatment-counter.webp" alt="Treatment and diagnostics counter at Faizi Pets Health Clinic, Bahria Town Rawalpindi" width={800} height={600} loading="eager" decoding="async" className="aspect-[4/3] w-full object-cover" />
           </figure>
           <div>
             <h2 id="micro-why" className="text-3xl font-black text-slate-900 font-outfit sm:text-4xl">
