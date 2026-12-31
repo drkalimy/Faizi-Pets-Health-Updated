@@ -15,8 +15,9 @@ export const CLINIC_INFO = {
   whatsappNumber: "923397111786",
   email: "info@drfaizipets.pk",
   hours: "Open 24/7 (24 Hours / 7 Days a Week)",
-  googleMapsUrl: "https://maps.app.goo.gl/wBYc7aeMDZKryTMz8",
-  googleMapsEmbedUrl: "https://www.google.com/maps?q=Faizi%20Pets%20Health%20Phase%208%20branch%2C%20Commercial%20Dr%2C%20Bahria%20Safari%20Valley%2C%20Phase%208%20Bahria%20Town%2C%20Rawalpindi%2C%20Pakistan&output=embed",
+  googlePlaceId: "ChIJnT4UNPfz3zgRHNq8fGAYuwY",
+  googleMapsUrl: "https://www.google.com/maps/dir/?api=1&destination=Faizi%20Pets%20Health%20Clinic&destination_place_id=ChIJnT4UNPfz3zgRHNq8fGAYuwY",
+  googleMapsEmbedUrl: "https://www.google.com/maps?q=place_id:ChIJnT4UNPfz3zgRHNq8fGAYuwY&z=17&output=embed",
   socialLinks: {
     facebook: "https://facebook.com/DrFaiziPetsClinic",
     instagram: "https://instagram.com/DrFaiziPetsClinic",

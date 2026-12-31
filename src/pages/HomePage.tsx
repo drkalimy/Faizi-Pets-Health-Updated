@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { ClinicMap } from '../components/ClinicMap';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   ChevronLeft,
@@ -361,12 +362,7 @@ export default function HomePage() {
                 </a>
               </div>
             </div>
-            <iframe
-              title="Faizi Pets Health Clinic location on Google Maps"
-              src="https://www.google.com/maps?q=Faizi%20Pets%20Health%20Phase%208%20branch%2C%20Commercial%20Dr%2C%20Bahria%20Safari%20Valley%2C%20Phase%208%20Bahria%20Town%2C%20Rawalpindi%2C%20Pakistan&z=17&output=embed"
-              className="h-64 w-full rounded-3xl border border-slate-200 lg:h-full lg:min-h-64"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
+            <ClinicMap className="h-64 lg:h-full lg:min-h-64" />
           </div>
         </div>
       </section>
