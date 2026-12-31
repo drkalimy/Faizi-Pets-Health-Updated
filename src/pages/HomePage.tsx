@@ -205,7 +205,7 @@ export default function HomePage() {
       <section aria-labelledby="home-doctors" className="bg-[#F8FAFC]">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
           <div id="home-doctors">
-            <SectionHeading>Meet our doctors</SectionHeading>
+            <SectionHeading>Director of Faizi Pets</SectionHeading>
           </div>
           <ul className="mt-4 grid grid-cols-2 gap-3 lg:mx-auto lg:max-w-3xl">
             {DOCTORS_INFO.map((doctor) => (
