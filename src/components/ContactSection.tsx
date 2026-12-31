@@ -1,4 +1,5 @@
 import React from 'react';
+import { ClinicMap } from './ClinicMap';
 import { CLINIC_INFO } from '../data/clinicData';
 import { SocialButtons } from './SocialButtons';
 import { MapPin, Phone, MessageSquare, Clock, Navigation, Mail, ExternalLink, ShieldCheck } from 'lucide-react';
@@ -124,18 +125,7 @@ export const ContactSection: React.FC = () => {
             </div>
 
             {/* Responsive Map Container */}
-            <div className="w-full h-80 sm:h-96 rounded-2xl overflow-hidden border border-slate-200 relative bg-slate-100">
-              <iframe
-                title="Faizi Pets Health Clinic Location Map"
-                src={CLINIC_INFO.googleMapsEmbedUrl}
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              ></iframe>
-            </div>
+            <ClinicMap className="h-80 sm:h-96" />
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-2 px-2">
               <p className="text-xs text-slate-500 font-medium">

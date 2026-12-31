@@ -67,6 +67,16 @@ export const AppointmentSection: React.FC<AppointmentSectionProps> = ({
       setWhatsappUrl(buildWhatsAppUrl());
       return;
     }
+    if (!formData.petName.trim()) {
+      setSubmitState('error');
+      setSubmitMessage("Please enter your pet's name so our reception desk can prepare for your visit.");
+      return;
+    }
+    if (!formData.preferredDate) {
+      setSubmitState('error');
+      setSubmitMessage('Please choose a preferred date. We are open 24/7, so today is fine for emergencies.');
+      return;
+    }
     if (formData.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
       setSubmitState('error');
       setSubmitMessage('That email address does not look valid — please check it or leave it blank.');
@@ -82,10 +92,10 @@ export const AppointmentSection: React.FC<AppointmentSectionProps> = ({
         ownerName: formData.ownerName.trim(),
         phone: formData.phone.trim(),
         email: formData.email.trim() || undefined,
-        petName: formData.petName.trim() || undefined,
+        petName: formData.petName.trim(),
         petType: formData.petType,
         service: formData.service,
-        preferredDate: formData.preferredDate || undefined,
+        preferredDate: formData.preferredDate,
         preferredTime: formData.preferredTime || undefined,
         notes: formData.notes.trim() || undefined,
       });
@@ -101,10 +111,15 @@ export const AppointmentSection: React.FC<AppointmentSectionProps> = ({
           : '';
       setWhatsappUrl(apiWhatsapp || localWhatsappUrl);
       setSubmitState('error');
+      const fieldError =
+        err instanceof ApiError && Array.isArray(err.data.issues) && err.data.issues[0]?.message
+          ? String(err.data.issues[0].message)
+          : '';
       setSubmitMessage(
-        err instanceof ApiError && err.status === 503
+        fieldError ||
+        (err instanceof ApiError && err.status === 503
           ? 'Online booking is temporarily unavailable, but you can still book instantly on WhatsApp below — your details are already filled in.'
-          : 'We could not save your request online just now, but you can still book instantly on WhatsApp below — your details are already filled in.',
+          : 'We could not save your request online just now, but you can still book instantly on WhatsApp below — your details are already filled in.'),
       );
     }
   };
@@ -271,13 +286,14 @@ export const AppointmentSection: React.FC<AppointmentSectionProps> = ({
                   <div className="space-y-1.5">
                     <label htmlFor="appt-petName" className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1">
                       <Dog className="w-3.5 h-3.5 text-[#92140C]" />
-                      <span>Pet Name</span>
+                      <span>Pet Name *</span>
                     </label>
                     <input
                       type="text"
                       id="appt-petName" name="petName"
                       value={formData.petName}
                       onChange={handleChange}
+                      required
                       placeholder="e.g. Max or Bella"
                       className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#92140C] text-sm text-slate-800 bg-[#FDFBF7]"
                     />
@@ -335,7 +351,7 @@ export const AppointmentSection: React.FC<AppointmentSectionProps> = ({
                   <div className="space-y-1.5">
                     <label htmlFor="appt-preferredDate" className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1">
                       <Calendar className="w-3.5 h-3.5 text-[#92140C]" />
-                      <span>Preferred Date</span>
+                      <span>Preferred Date *</span>
                     </label>
                     <input
                       type="date"
@@ -343,6 +359,7 @@ export const AppointmentSection: React.FC<AppointmentSectionProps> = ({
                       id="appt-preferredDate" name="preferredDate"
                       value={formData.preferredDate}
                       onChange={handleChange}
+                      required
                       className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#92140C] text-sm text-slate-800 bg-[#FDFBF7]"
                     />
                   </div>
