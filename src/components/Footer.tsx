@@ -22,6 +22,11 @@ export const Footer: React.FC<{ onOpenBooking?: () => void }> = () => {
         <p className="max-w-md text-sm leading-relaxed text-slate-300">
           24/7 veterinary care in Bahria Town Phase 8, Rawalpindi.
         </p>
+        <nav aria-label="Footer" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs font-bold text-slate-300">
+          {[['Emergency', '/emergency'], ['Doctors', '/doctors'], ['Microbiology', '/microbiology'], ['FAQ', '/faq'], ['Pricing', '/pricing'], ['Blog', '/blog']].map(([label, to]) => (
+            <Link key={to} to={to} className="inline-flex min-h-8 items-center rounded px-1 transition hover:text-amber-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400">{label}</Link>
+          ))}
+        </nav>
         <SocialButtons dark iconsOnly />
         <p className="text-xs font-medium text-slate-400">
           © {new Date().getFullYear()} Faizi Pets Health Clinic. All rights reserved.

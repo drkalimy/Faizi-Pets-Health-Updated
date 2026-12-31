@@ -18,6 +18,7 @@ import {
   buildRobotsTxt,
   buildSitemapXml,
   findDistDir,
+  faqJsonLd,
   injectSeo,
   readShell,
   renderMarkdown,
@@ -188,6 +189,30 @@ const STATIC_META: Record<string, { title: string; description: string; heading:
     description:
       'Honest vet pricing at Faizi Pets Health Clinic, Bahria Town Phase 8, Rawalpindi: cost explained and approved before treatment, exact quote after examination. WhatsApp a pet photo or video for an estimate: 0339-7111786.',
     heading: 'Honest Vet Pricing, Explained First',
+  },
+  '/emergency': {
+    title: `24/7 Emergency Vet in Bahria Town Rawalpindi | ${CLINIC_NAME}`,
+    description:
+      'Pet emergency at night in Bahria Town, Rawalpindi? Faizi Pets Health Clinic is open 24/7 in Phase 8 — call or WhatsApp 0339-7111786 and come straight in.',
+    heading: '24/7 Emergency Veterinary Care',
+  },
+  '/microbiology': {
+    title: `Veterinary Microbiology & Diagnostics in Rawalpindi | ${CLINIC_NAME}`,
+    description:
+      'PhD Microbiology-led diagnostics at Faizi Pets Health Clinic, Bahria Town Phase 8, Rawalpindi: pathogen identification, drug-resistance awareness, parasitic resistance and weight-calibrated deworming.',
+    heading: 'Microbiology Expertise at Faizi Pets',
+  },
+  '/faq': {
+    title: `Pet Care FAQs — 24/7 Vet in Bahria Town Rawalpindi | ${CLINIC_NAME}`,
+    description:
+      'Straight answers from Faizi Pets Health Clinic: emergency hours, vaccination, deworming, boarding with daily WhatsApp photo updates, pricing and booking in Bahria Town Phase 8, Rawalpindi.',
+    heading: 'Frequently Asked Questions',
+  },
+  '/doctors': {
+    title: `Our Doctors — Vets in Bahria Town Rawalpindi | ${CLINIC_NAME}`,
+    description:
+      'Meet Dr. Kalimullah Khan (DVM, M.Phil Physiology, PhD in Microbiology) and Dr. Zabaat Faizi (DVM, MPhil Animal Nutrition) at Faizi Pets Health Clinic, Bahria Town Phase 8, Rawalpindi — open 24/7.',
+    heading: 'Meet Our Doctors',
   },
   '/contact': {
     title: `Contact Our 24/7 Vet Clinic in Bahria Town Rawalpindi | ${CLINIC_NAME}`,
@@ -517,7 +542,8 @@ app.get('*', (req, res) => {
         title: staticMeta.title,
         description: staticMeta.description,
         canonicalPath: req.path,
-        faq: req.path === '/about',
+        faq: req.path === '/about' || req.path === '/faq',
+        ...(req.path === '/about' || req.path === '/faq' ? { jsonLd: [faqJsonLd()] } : {}),
         ...(isHome
           ? {}
           : {

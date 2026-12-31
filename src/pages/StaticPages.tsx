@@ -77,6 +77,11 @@ export function AboutPage() {
         </div>
       </div>
       <MicrobiologyExpertise />
+      <div className="mx-auto flex max-w-7xl flex-wrap justify-center gap-3 px-4 pt-10 sm:px-6 lg:px-8">
+        {[['Meet our doctors', '/doctors'], ['Microbiology & diagnostics', '/microbiology'], ['24/7 emergency care', '/emergency'], ['All FAQs', '/faq']].map(([label, to]) => (
+          <Link key={to} to={to} className={`inline-flex min-h-11 items-center rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-extrabold text-[#0F2C59] shadow-sm transition hover:border-red-200 hover:text-[#92140C] ${focusRing}`}>{label}</Link>
+        ))}
+      </div>
       <FaqSection />
     </div>
   );

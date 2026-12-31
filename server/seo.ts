@@ -163,8 +163,44 @@ export const STATIC_ROUTES = [
   '/gallery',
   '/book-appointment',
   '/pricing',
+  '/emergency',
+  '/microbiology',
+  '/faq',
+  '/doctors',
   '/contact',
 ];
+// Mirrors FAQS in src/data/clinicData.ts — keep in sync.
+export const FAQS = [
+  { question: "Where is Faizi Pets Health Clinic located?", answer: "Faizi Pets Health Clinic is at PLOT012-F1-A01, Service Road 2, Main Rafi Commercial, Phase 8 Bahria Town, Rawalpindi 46300. Tap Get Directions on our website for the exact Google Maps pin." },
+  { question: "Is the clinic open for late-night pet emergencies?", answer: "Yes — Faizi Pets Health Clinic is open 24 hours a day, 7 days a week. Call or WhatsApp 0339-7111786 any time, day or night, and come straight in if your pet needs urgent care." },
+  { question: "What should I do if my pet is having an emergency at night?", answer: "Call us first on 0339-7111786 so the team knows you are coming, then bring your pet straight to the clinic. Keep your pet warm and still on the journey, and do not give human medicines unless a vet tells you to." },
+  { question: "Which signs mean my pet needs emergency care now?", answer: "Difficulty breathing, collapse, seizures, heavy bleeding, repeated vomiting, a swollen hard belly, inability to pass urine, or suspected poisoning all need immediate veterinary care. If you are unsure, call 0339-7111786 and describe what you see." },
+  { question: "Who leads the medical team at Faizi Pets Health Clinic?", answer: "Dr. Kalimullah Khan leads the medical team — DVM, M.Phil Physiology (UVAS Lahore) and PhD in Microbiology (Quaid-i-Azam University), with over 16 years of clinical and academic experience." },
+  { question: "Why is cold-chain storage important for pet vaccinations?", answer: "Vaccines lose strength if they get warm, so our refrigeration keeps them strictly between 2°C and 8°C from storage to your pet. That protects the vaccine's effectiveness and your pet's immunity." },
+  { question: "When should a puppy or kitten get its first vaccination?", answer: "Most puppies and kittens start core vaccination at around 6-8 weeks of age, with boosters every few weeks until about 16 weeks. Bring your pet in and we will set the exact schedule after a health check." },
+  { question: "Does my pet need a booster every year?", answer: "Yes — core vaccines need regular boosters to keep protection strong, and the timing depends on the vaccine and your pet. We record every dose in your pet's health passport so nothing is missed." },
+  { question: "What animals do you treat at the clinic?", answer: "We treat dogs and cats at the clinic, and provide home and farm visits for farm animals when required. Call 0339-7111786 if you are unsure whether we can help your animal." },
+  { question: "Do you offer laboratory diagnostics and surgery?", answer: "Yes — laboratory diagnostics, on-site microbiology testing and soft tissue surgery are available at the clinic. Treatment is planned after examination so it targets the real cause." },
+  { question: "How often should my pet be dewormed?", answer: "Most adult dogs and cats are dewormed every 3 months, and puppies and kittens more often when young. We use weight-calibrated deworming and will set a schedule for your pet at the visit." },
+  { question: "What are the requirements for boarding my pet?", answer: "Your pet must be fully vaccinated, with proof in their health passport, and free of fleas and ticks. Boarding includes individual sanitized rooms, fresh water, feeding to your schedule and daily WhatsApp photo updates." },
+  { question: "Will I get updates while my pet is boarding?", answer: "Yes — we send daily WhatsApp photo updates while your pet boards with us. You can also message us any time on 0339-7111786 to ask how your pet is doing." },
+  { question: "How much will treatment cost?", answer: "The exact cost is confirmed after we examine your pet, and we explain it and get your approval before treatment starts. WhatsApp a photo or video of your pet to 0339-7111786 for an honest estimate first." },
+  { question: "How do I book an appointment or ask about services?", answer: "Tap Book Appointment on this website, or call or WhatsApp 0339-7111786 at any time. For emergencies, do not wait for an appointment — call and come straight in." },
+  { question: "Do you make home and farm visits?", answer: "Yes — home and farm visits are available for consultation, treatment and vaccination at your home or farm. Call or WhatsApp 0339-7111786 to arrange a visit." },
+  { question: "What should I bring to my pet's first visit?", answer: "Bring your pet's vaccination record or health passport if you have one, plus a note of any medicines and symptoms. If you have no records, come anyway — we will start a health passport for your pet." }
+];
+
+export function faqJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQS.map((f) => ({
+      '@type': 'Question', name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  };
+}
+
 
 // ---------------------------------------------------------------------------
 // Markdown -> sanitized HTML
@@ -306,10 +342,9 @@ export function injectSeo(shell: string, meta: SeoMeta): string {
     html = html.replace(/<\/head>/i, `${scripts}\n  </head>`);
   }
 
-  if (!meta.faq) {
-    // FAQ schema only where FAQ is visible (/about); strip static copy elsewhere.
-    html = html.replace(/<!-- FAQPage Schema[\s\S]*?<\/script>/i, '');
-  }
+  // Static FAQ copy in the shell is always stripped; routes where FAQ is
+  // visible (/about, /faq) get a generated FAQPage via meta.jsonLd instead.
+  html = html.replace(/<!-- FAQPage Schema[\s\S]*?<\/script>/i, '');
   if (meta.bodyHtml) {
     // Loading state first (styled by the inline FOUC guard in index.html);
     // crawlable content stays in the HTML, visually hidden when JS is on.
@@ -527,11 +562,14 @@ export function buildLlmsTxt(): string {
 
 ## Services
 ${services}
-- [24/7 Emergency Care](${SITE_URL}/book-appointment): Day and night emergency veterinary care, call anytime.
+- [24/7 Emergency Care](${SITE_URL}/emergency): Day and night emergency veterinary care, call anytime.
+- [Microbiology & Diagnostics](${SITE_URL}/microbiology): PhD Microbiology-led diagnostics, drug-resistance awareness and deworming.
 - [Pricing](${SITE_URL}/pricing): Honest pricing explained and approved before treatment; exact quote after examination. WhatsApp a pet photo or video for an estimate.
 
 ## Key pages
-- [About and doctors](${SITE_URL}/about)
+- [About](${SITE_URL}/about)
+- [Our doctors](${SITE_URL}/doctors): Dr. Kalimullah Khan (DVM, M.Phil Physiology, PhD in Microbiology) and Dr. Zabaat Faizi (DVM, MPhil Animal Nutrition).
+- [FAQs](${SITE_URL}/faq)
 - [Book appointment](${SITE_URL}/book-appointment)
 - [Pet care blog](${SITE_URL}/blog)
 - [Contact and directions](${SITE_URL}/contact)

@@ -349,36 +349,86 @@ export const FAQS: FAQItem[] = [
   {
     category: "General",
     question: "Where is Faizi Pets Health Clinic located?",
-    answer: "We are located at PLOT012-F1-A01, Service Road 2, Main Rafi Commercial, Phase 8 Bahria Town, Rawalpindi, 46300. Tap Get Directions on our website for the exact Google Maps pin."
+    answer: "Faizi Pets Health Clinic is at PLOT012-F1-A01, Service Road 2, Main Rafi Commercial, Phase 8 Bahria Town, Rawalpindi 46300. Tap Get Directions on our website for the exact Google Maps pin."
   },
   {
     category: "Emergency",
     question: "Is the clinic open for late-night pet emergencies?",
-    answer: "Yes! Faizi Pets Health Clinic is open 24 Hours a Day, 7 Days a Week, 365 days a year. Our emergency team and doctor are always available on-site for immediate medical care, trauma response, or urgent consultations."
+    answer: "Yes — Faizi Pets Health Clinic is open 24 hours a day, 7 days a week. Call or WhatsApp 0339-7111786 any time, day or night, and come straight in if your pet needs urgent care."
+  },
+  {
+    category: "Emergency",
+    question: "What should I do if my pet is having an emergency at night?",
+    answer: "Call us first on 0339-7111786 so the team knows you are coming, then bring your pet straight to the clinic. Keep your pet warm and still on the journey, and do not give human medicines unless a vet tells you to."
+  },
+  {
+    category: "Emergency",
+    question: "Which signs mean my pet needs emergency care now?",
+    answer: "Difficulty breathing, collapse, seizures, heavy bleeding, repeated vomiting, a swollen hard belly, inability to pass urine, or suspected poisoning all need immediate veterinary care. If you are unsure, call 0339-7111786 and describe what you see."
   },
   {
     category: "General",
     question: "Who leads the medical team at Faizi Pets Health Clinic?",
-    answer: "Our medical team is led by Dr. Kalimullah Khan, a senior Veterinary Microbiologist with a DVM from UAF, M.Phil in Physiology from UVAS, and a PhD in Veterinary Microbiology."
+    answer: "Dr. Kalimullah Khan leads the medical team — DVM, M.Phil Physiology (UVAS Lahore) and PhD in Microbiology (Quaid-i-Azam University), with over 16 years of clinical and academic experience."
   },
   {
     category: "Vaccinations",
     question: "Why is cold-chain storage important for pet vaccinations?",
-    answer: "Vaccines contain live attenuated or inactivated proteins that degrade rapidly if exposed to ambient temperature. Our continuous cold-chain refrigeration keeps vaccines strictly between 2°C and 8°C, ensuring maximum immunologic protection for your pet."
+    answer: "Vaccines lose strength if they get warm, so our refrigeration keeps them strictly between 2°C and 8°C from storage to your pet. That protects the vaccine's effectiveness and your pet's immunity."
+  },
+  {
+    category: "Vaccinations",
+    question: "When should a puppy or kitten get its first vaccination?",
+    answer: "Most puppies and kittens start core vaccination at around 6-8 weeks of age, with boosters every few weeks until about 16 weeks. Bring your pet in and we will set the exact schedule after a health check."
+  },
+  {
+    category: "Vaccinations",
+    question: "Does my pet need a booster every year?",
+    answer: "Yes — core vaccines need regular boosters to keep protection strong, and the timing depends on the vaccine and your pet. We record every dose in your pet's health passport so nothing is missed."
   },
   {
     category: "Services",
     question: "What animals do you treat at the clinic?",
-    answer: "We specialize in dogs, cats, birds, rabbits, and exotic pets, as well as providing consultation for farm animals when required."
+    answer: "We treat dogs and cats at the clinic, and provide home and farm visits for farm animals when required. Call 0339-7111786 if you are unsure whether we can help your animal."
+  },
+  {
+    category: "Services",
+    question: "Do you offer laboratory diagnostics and surgery?",
+    answer: "Yes — laboratory diagnostics, on-site microbiology testing and soft tissue surgery are available at the clinic. Treatment is planned after examination so it targets the real cause."
+  },
+  {
+    category: "Services",
+    question: "How often should my pet be dewormed?",
+    answer: "Most adult dogs and cats are dewormed every 3 months, and puppies and kittens more often when young. We use weight-calibrated deworming and will set a schedule for your pet at the visit."
   },
   {
     category: "Boarding",
     question: "What are the requirements for boarding my pet?",
-    answer: "Pets must be fully vaccinated (with proof in their health passport) and free of fleas/ticks. We provide individual sanitized rooms, fresh water 24/7, custom feeding according to your schedule, and access to our outdoor play area."
+    answer: "Your pet must be fully vaccinated, with proof in their health passport, and free of fleas and ticks. Boarding includes individual sanitized rooms, fresh water, feeding to your schedule and daily WhatsApp photo updates."
+  },
+  {
+    category: "Boarding",
+    question: "Will I get updates while my pet is boarding?",
+    answer: "Yes — we send daily WhatsApp photo updates while your pet boards with us. You can also message us any time on 0339-7111786 to ask how your pet is doing."
+  },
+  {
+    category: "General",
+    question: "How much will treatment cost?",
+    answer: "The exact cost is confirmed after we examine your pet, and we explain it and get your approval before treatment starts. WhatsApp a photo or video of your pet to 0339-7111786 for an honest estimate first."
+  },
+  {
+    category: "General",
+    question: "How do I book an appointment or ask about services?",
+    answer: "Tap Book Appointment on this website, or call or WhatsApp 0339-7111786 at any time. For emergencies, do not wait for an appointment — call and come straight in."
   },
   {
     category: "Services",
-    question: "How do I book an appointment or inquire about services?",
-    answer: "You can click the 'Book Appointment' button on our website to send an automated WhatsApp message directly to 0339-7111786, or call us directly at any time."
+    question: "Do you make home and farm visits?",
+    answer: "Yes — home and farm visits are available for consultation, treatment and vaccination at your home or farm. Call or WhatsApp 0339-7111786 to arrange a visit."
+  },
+  {
+    category: "General",
+    question: "What should I bring to my pet's first visit?",
+    answer: "Bring your pet's vaccination record or health passport if you have one, plus a note of any medicines and symptoms. If you have no records, come anyway — we will start a health passport for your pet."
   }
 ];

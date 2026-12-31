@@ -11,7 +11,11 @@
 ## Key pages
 - Services: https://www.faizipets.com/#services
 - Pricing: https://www.faizipets.com/pricing
-- About and doctors: https://www.faizipets.com/about
+- Emergency (24/7): https://www.faizipets.com/emergency
+- Microbiology & diagnostics: https://www.faizipets.com/microbiology
+- About: https://www.faizipets.com/about
+- Our doctors: https://www.faizipets.com/doctors
+- FAQs: https://www.faizipets.com/faq
 - Book appointment: https://www.faizipets.com/book-appointment
 - Pet care blog: https://www.faizipets.com/blog
 - Contact: https://www.faizipets.com/contact
