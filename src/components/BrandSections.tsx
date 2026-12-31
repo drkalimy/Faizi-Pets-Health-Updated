@@ -23,6 +23,7 @@ import {
   Wallet,
   ClipboardCheck,
 } from 'lucide-react';
+import { ClinicMap } from './ClinicMap';
 import { CLINIC_INFO } from '../data/clinicData';
 import { SocialButtons } from './SocialButtons';
 
@@ -1117,18 +1118,7 @@ export function VisitAndServiceArea() {
                 Bahria Safari Valley, Phase 8
               </span>
             </div>
-            <div className="h-80 w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 sm:h-[26rem]">
-              <iframe
-                title="Faizi Pets Health Clinic location map, Bahria Town Phase 8 Rawalpindi"
-                src={CLINIC_INFO.googleMapsEmbedUrl}
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-            </div>
+            <ClinicMap />
             <div className="flex flex-wrap gap-3 px-1 pt-4">
               <a
                 href={CLINIC_INFO.googleMapsUrl}
