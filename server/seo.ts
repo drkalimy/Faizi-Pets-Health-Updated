@@ -350,7 +350,7 @@ export function clinicJsonLd() {
     email: 'info@drfaizipets.pk',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Commercial Dr, Bahria Safari Valley, Phase 8 Bahria Town',
+      streetAddress: 'PLOT012-F1-A01, Service Road 2, Main Rafi Commercial, Phase 8 Bahria Town',
       addressLocality: 'Rawalpindi',
       addressRegion: 'Punjab',
       postalCode: '46300',
@@ -362,7 +362,9 @@ export function clinicJsonLd() {
       opens: '00:00',
       closes: '23:59',
     },
-    hasMap: 'https://www.google.com/maps/search/?api=1&query=Faizi+Pets+Health+Clinic&query_place_id=ChIJnT4UNPfz3zgRHNq8fGAYuwY',
+    geo: { '@type': 'GeoCoordinates', latitude: 33.5037419, longitude: 73.094624 },
+    aggregateRating: { '@type': 'AggregateRating', ratingValue: '5.0', reviewCount: 48 },
+    hasMap: 'https://maps.app.goo.gl/Acje16tzboHdQRnM8',
     areaServed: [
       { '@type': 'Place', name: 'Bahria Town Rawalpindi' },
       { '@type': 'City', name: 'Rawalpindi' },
@@ -514,14 +516,14 @@ export function buildLlmsTxt(): string {
   const services = SERVICES.map((s) => `- [${s.title}](${SITE_URL}/services/${s.id}): ${s.shortDesc}`).join('\n');
   return `# ${CLINIC_NAME}
 
-> 24/7 veterinary clinic in Bahria Safari Valley, Phase 8 Bahria Town, Rawalpindi, Pakistan (opposite Dominion Mall), serving Rawalpindi and Islamabad pet owners. Led by Dr. Kalimullah Khan. Emergency care day and night.
+> 24/7 veterinary clinic in Main Rafi Commercial, Phase 8 Bahria Town, Rawalpindi, Pakistan, serving Rawalpindi and Islamabad pet owners. Led by Dr. Kalimullah Khan. Emergency care day and night.
 
 ## Contact
 - Phone / WhatsApp: +92 339 7111786
-- Address: Commercial Dr, Bahria Safari Valley, Phase 8 Bahria Town, Rawalpindi 46300, Pakistan
+- Address: PLOT012-F1-A01, Service Road 2, Main Rafi Commercial, Phase 8 Bahria Town, Rawalpindi 46300, Pakistan
 - Hours: Open 24 hours, 7 days a week
 - Website: ${SITE_URL}
-- Google Maps: https://www.google.com/maps/search/?api=1&query=Faizi+Pets+Health+Clinic&query_place_id=ChIJnT4UNPfz3zgRHNq8fGAYuwY
+- Google Maps: https://maps.app.goo.gl/Acje16tzboHdQRnM8
 
 ## Services
 ${services}

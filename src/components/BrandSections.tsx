@@ -98,7 +98,7 @@ const TRUST_ITEMS = [
   { icon: Clock, label: 'Open 24/7', detail: 'Day and night, every day' },
   { icon: FlaskConical, label: 'PhD microbiology-led', detail: 'Diagnosis before treatment' },
   { icon: Syringe, label: 'Cold-chain vaccines', detail: 'Kept at 2°C–8°C, always' },
-  { icon: MapPin, label: 'Bahria Town Phase 8', detail: 'Opposite Dominion Mall' },
+  { icon: MapPin, label: 'Bahria Town Phase 8', detail: 'Main Rafi Commercial' },
 ];
 
 export function TrustStrip() {
@@ -178,7 +178,7 @@ const WHY_CARDS = [
     title: 'In Bahria Town Phase 8',
     image: '/images/webp/clinic-location.webp',
     imageAlt: 'Faizi Pets Health Clinic entrance in Bahria Town Phase 8, Rawalpindi — veterinary doctor at Faizi Pets Health Clinic in Bahria Town Phase 8, Rawalpindi',
-    text: 'You will find us on Commercial Dr in Bahria Safari Valley, Phase 8 — right opposite Dominion Mall, with parking nearby and directions one tap away.',
+    text: 'You will find us at PLOT012-F1-A01, Service Road 2, Main Rafi Commercial, Phase 8 Bahria Town — directions one tap away.',
     to: '/contact',
     linkLabel: 'Find the clinic',
   },
@@ -437,7 +437,7 @@ export function ServiceArea() {
               Serving pet owners across <span className="text-[#92140C]">Bahria Town &amp; Rawalpindi</span>
             </h2>
             <p className="mt-3 break-words text-base leading-relaxed text-slate-600 sm:text-lg">
-              Our clinic is in Bahria Safari Valley, Phase 8 Bahria Town, Rawalpindi, opposite Dominion Mall. Pet
+              Our clinic is at Main Rafi Commercial, Phase 8 Bahria Town, Rawalpindi. Pet
               owners from across Bahria Town, Rawalpindi and Islamabad are welcome at the clinic — and if travelling
               is difficult, ask about our{' '}
               <Link to="/services/home-farm-visits" className={`font-bold text-[#92140C] hover:underline ${focusRing}`}>
@@ -1063,7 +1063,7 @@ export function VisitAndServiceArea() {
             eyebrow="Visit us"
             title="Find us in"
             highlight="Bahria Town Phase 8"
-            description="Opposite Dominion Mall on Commercial Dr. Walk in any time, or book ahead if you prefer a set time."
+            description="Main Rafi Commercial, Phase 8. Walk in any time, or book ahead if you prefer a set time."
           />
         </div>
 

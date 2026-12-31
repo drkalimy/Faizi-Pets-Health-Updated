@@ -6,8 +6,8 @@ export const CLINIC_INFO = {
   displayName: "Faizi Pets Health Clinic",
   tagline: "Veterinary Medicine & Surgery",
   subTagline: "Microbiology-based diagnostic care, vaccinations, surgery, and pet wellness in Bahria Town Rawalpindi.",
-  address: "Commercial Dr, Bahria Safari Valley, Phase 8 Bahria Town, Rawalpindi",
-  fullAddress: "Faizi Pets Health Phase 8 branch, Commercial Dr, opposite Dominion Mall, near Assetz Mart & Rafi Oil Change & Car Wash, Bahria Safari Valley Phase 8, Bahria Town, Rawalpindi, 46300, Pakistan",
+  address: "PLOT012-F1-A01, Service Road 2, Main Rafi Commercial, Phase 8 Bahria Town, Rawalpindi, 46300",
+  fullAddress: "Faizi Pets Clinic Phase 8 Branch, PLOT012-F1-A01, Service Road 2, Main Rafi Commercial, Phase 8 Bahria Town, Rawalpindi, 46300, Pakistan",
   postalCode: "46300",
   phone: "0339-7111786",
   phoneFormatted: "+92 339 7111786",
@@ -15,9 +15,12 @@ export const CLINIC_INFO = {
   whatsappNumber: "923397111786",
   email: "info@drfaizipets.pk",
   hours: "Open 24/7 (24 Hours / 7 Days a Week)",
-  googlePlaceId: "ChIJnT4UNPfz3zgRHNq8fGAYuwY",
-  googleMapsUrl: "https://www.google.com/maps/dir/?api=1&destination=Faizi%20Pets%20Health%20Clinic&destination_place_id=ChIJnT4UNPfz3zgRHNq8fGAYuwY",
-  googleMapsEmbedUrl: "https://www.google.com/maps?q=place_id:ChIJnT4UNPfz3zgRHNq8fGAYuwY&z=17&output=embed",
+  googleRating: "5.0",
+  googleReviewCount: 48,
+  geo: { latitude: 33.5037419, longitude: 73.094624 },
+  googleMapsUrl: "https://www.google.com/maps/dir/?api=1&destination=33.5037419,73.094624",
+  googleMapsEmbedUrl: "https://www.google.com/maps?q=33.5037419,73.094624&z=17&output=embed",
+  googleReviewsUrl: "https://maps.app.goo.gl/Acje16tzboHdQRnM8",
   socialLinks: {
     facebook: "https://facebook.com/DrFaiziPetsClinic",
     instagram: "https://instagram.com/DrFaiziPetsClinic",
@@ -245,8 +248,8 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Safa Khan",
     stars: 5,
     title: "Faizi Pets Health Phase 8 branch",
-    url: "https://www.google.com/maps/search/?api=1&query=Faizi%20Pets%20Health%20Phase%208%20branch&query_place_id=ChIJnT4UNPfz3zgRHNq8fGAYuwY",
-    reviewUrl: "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2tOaVgxZzNaamRTVFVOdE1WSk1TbFZUTkc1TGNsRRAB!2m1!1s0x0:0x6bb18607cbcda1c!3m1!1s2@1:CAIQACodChtycF9oOkNiX1g3ZjdSTUNtMVJMSlVTNG5LclE%7C%7C?hl=en",
+    url: "https://maps.app.goo.gl/Acje16tzboHdQRnM8",
+    reviewUrl: "https://maps.app.goo.gl/Acje16tzboHdQRnM8",
     text: "I had a wonderful experience at Faizi Pets Health. The staff is friendly, helpful, and highly professional. They genuinely care about the health and well-being of pets and take the time to explain everything clearly. The clinic is clean, well-organized, and offers quality medicines and pet products at reasonable prices. I highly recommend Faizi Pets Health to anyone looking for trustworthy and excellent pet care. Great service, expert guidance, and outstanding customer care. Thank you",
     reviewTime: "Google Maps Review"
   },
@@ -255,8 +258,8 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Hamid Masood",
     stars: 5,
     title: "Faizi Pets Health Phase 8 branch",
-    url: "https://www.google.com/maps/search/?api=1&query=Faizi%20Pets%20Health%20Phase%208%20branch&query_place_id=ChIJnT4UNPfz3zgRHNq8fGAYuwY",
-    reviewUrl: "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT25ZMGJWOWxPRUpZYjNCR01UQjFkM3BhYWxOclRrRRAB!2m1!1s0x0:0x6bb18607cbcda1c!3m1!1s2@1:CAIQACodChtycF9oOnY0bV9lOEJYb3BGMTB1d3paalNrTkE%7C%7C?hl=en",
+    url: "https://maps.app.goo.gl/Acje16tzboHdQRnM8",
+    reviewUrl: "https://maps.app.goo.gl/Acje16tzboHdQRnM8",
     text: "I had an excellent experience at Faizi Pets Health Phase 8 Branch. The staff is professional, friendly, and genuinely cares about the well-being of pets. The veterinarian explained everything clearly and provided the best treatment for my pet. The clinic is clean, well-managed, and offers prompt service. Highly recommended for anyone looking for reliable pet healthcare in Rawalpindi.",
     reviewTime: "Google Maps Review"
   },
@@ -265,8 +268,8 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Chilli Milli",
     stars: 5,
     title: "Faizi Pets Health Phase 8 branch",
-    url: "https://www.google.com/maps/search/?api=1&query=Faizi%20Pets%20Health%20Phase%208%20branch&query_place_id=ChIJnT4UNPfz3zgRHNq8fGAYuwY",
-    reviewUrl: "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2tSaVVYSklURWhaU0ZNeVEwVXdibGhpU0VnMFZHYxAB!2m1!1s0x0:0x6bb18607cbcda1c!3m1!1s2@1:CAIQACodChtycF9oOkRiUXJITEhZSFMyQ0UwblhiSEg0VGc%7C%7C?hl=en",
+    url: "https://maps.app.goo.gl/Acje16tzboHdQRnM8",
+    reviewUrl: "https://maps.app.goo.gl/Acje16tzboHdQRnM8",
     text: "Outstanding service from start to finish. The clinic is clean, well-maintained, and the team is highly professional. They handled my pet with great care and compassion. I truly appreciate their dedication and expertise",
     reviewTime: "Google Maps Review"
   },
@@ -275,8 +278,8 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Chaudhry Tahir Ubaid Taj Official",
     stars: 5,
     title: "Faizi Pets Health Phase 8 branch",
-    url: "https://www.google.com/maps/search/?api=1&query=Faizi%20Pets%20Health%20Phase%208%20branch&query_place_id=ChIJnT4UNPfz3zgRHNq8fGAYuwY",
-    reviewUrl: "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT25aell6RlJiRVJOVDJkeVgweDBNMnB5WnpSd1FtYxAB!2m1!1s0x0:0x6bb18607cbcda1c!3m1!1s2@1:CAIQACodChtycF9oOnZzYzFRbERNT2dyX0x0M2pyZzRwQmc%7C%7C?hl=en",
+    url: "https://maps.app.goo.gl/Acje16tzboHdQRnM8",
+    reviewUrl: "https://maps.app.goo.gl/Acje16tzboHdQRnM8",
     text: "Excellent pet care clinic! The doctor is highly competent and caring, the environment is very clean and pleasant, and the treatment of pets is outstanding. Highly recommended if you are looking for the best care for your pets at the Phase 8 branch.",
     reviewTime: "Google Maps Review"
   },
@@ -285,8 +288,8 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Bhu sojhanda",
     stars: 5,
     title: "Faizi Pets Health Phase 8 branch",
-    url: "https://www.google.com/maps/search/?api=1&query=Faizi%20Pets%20Health%20Phase%208%20branch&query_place_id=ChIJnT4UNPfz3zgRHNq8fGAYuwY",
-    reviewUrl: "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2xWNlN6TlFZazl5ZG0xWVNrNWpabVprUlVSUGVXYxAB!2m1!1s0x0:0x6bb18607cbcda1c!3m1!1s2@1:CAIQACodChtycF9oOlV6SzNQYk9ydm1YSk5jZmZkRURPeWc%7C%7C?hl=en",
+    url: "https://maps.app.goo.gl/Acje16tzboHdQRnM8",
+    reviewUrl: "https://maps.app.goo.gl/Acje16tzboHdQRnM8",
     text: "Excellent pet clinic! The doctor and staff are very kind, professional, and caring. They treated my pet with great attention and explained everything clearly. The clinic is clean, service is excellent, and the prices are reasonable. Highly recommended for anyone looking for quality pet care.",
     reviewTime: "Google Maps Review"
   },
@@ -295,8 +298,8 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Muhammad Abbas Naqvi",
     stars: 5,
     title: "Faizi Pets Health Phase 8 branch",
-    url: "https://www.google.com/maps/search/?api=1&query=Faizi%20Pets%20Health%20Phase%208%20branch&query_place_id=ChIJnT4UNPfz3zgRHNq8fGAYuwY",
-    reviewUrl: "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2tRM1QyaHlNRXhWVG5Cak1WVmZiRWhTUW13dFowRRAB!2m1!1s0x0:0x6bb18607cbcda1c!3m1!1s2@1:CAIQACodChtycF9oOkQ3T2hyMExVTnBjMVVfbEhSQmwtZ0E%7C%7C?hl=en",
+    url: "https://maps.app.goo.gl/Acje16tzboHdQRnM8",
+    reviewUrl: "https://maps.app.goo.gl/Acje16tzboHdQRnM8",
     text: "I had a wonderful experience at Faizi Pets Health Clinic. The vets are kind, patient, and treat pets with so much love. The staff makes you feel welcome, and the clinic is neat and comfortable. A great place where you know your pet is in safe hands",
     reviewTime: "Google Maps Review"
   },
@@ -305,8 +308,8 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Muhammad Tasleem",
     stars: 5,
     title: "Faizi Pets Health Phase 8 branch",
-    url: "https://www.google.com/maps/search/?api=1&query=Faizi%20Pets%20Health%20Phase%208%20branch&query_place_id=ChIJnT4UNPfz3zgRHNq8fGAYuwY",
-    reviewUrl: "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT21seFgxcE1VMkpMY2pKMlgzZHFRekEyYmpCblJIYxAB!2m1!1s0x0:0x6bb18607cbcda1c!3m1!1s2@1:CAIQACodChtycF9oOmlxX1pMU2JLcjJ2X3dqQzA2bjBnRHc%7C%7C?hl=en",
+    url: "https://maps.app.goo.gl/Acje16tzboHdQRnM8",
+    reviewUrl: "https://maps.app.goo.gl/Acje16tzboHdQRnM8",
     text: "My personal experience was so good. My pet (dog) was ill and had a multiple problems but now it has got stable and recovered with good life and heath. thank you faizi pets heath clinic and professional doctors .",
     reviewTime: "Google Maps Review"
   },
@@ -315,8 +318,8 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Shanaver Majeed",
     stars: 5,
     title: "Faizi Pets Health Phase 8 branch",
-    url: "https://www.google.com/maps/search/?api=1&query=Faizi%20Pets%20Health%20Phase%208%20branch&query_place_id=ChIJnT4UNPfz3zgRHNq8fGAYuwY",
-    reviewUrl: "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2xsdmQxRXpOVzVQTTBkdlpuTnVOME5NWmxac1kxRRAB!2m1!1s0x0:0x6bb18607cbcda1c!3m1!1s2@1:CAIQACodChtycF9oOllvd1EzNW5PM0dvZnNuN0NMZlZsY1E%7C%7C?hl=en",
+    url: "https://maps.app.goo.gl/Acje16tzboHdQRnM8",
+    reviewUrl: "https://maps.app.goo.gl/Acje16tzboHdQRnM8",
     text: "Excellent care, friendly staff, and professional service. They treated my pet with compassion and made the whole experience stress-free. Highly recommended!",
     reviewTime: "Google Maps Review"
   },
@@ -325,8 +328,8 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Mano Noor",
     stars: 5,
     title: "Faizi Pets Health Phase 8 branch",
-    url: "https://www.google.com/maps/search/?api=1&query=Faizi%20Pets%20Health%20Phase%208%20branch&query_place_id=ChIJnT4UNPfz3zgRHNq8fGAYuwY",
-    reviewUrl: "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT25KaU1XWmxUM3BDVWxJdGFrVkRlWE00TkZsSVRrRRAB!2m1!1s0x0:0x6bb18607cbcda1c!3m1!1s2@1:CAIQACodChtycF9oOnJiMWZlT3pCUlItakVDeXM4NFlITkE%7C%7C?hl=en",
+    url: "https://maps.app.goo.gl/Acje16tzboHdQRnM8",
+    reviewUrl: "https://maps.app.goo.gl/Acje16tzboHdQRnM8",
     text: "Very professional and reliable clinic. They not only care about pets but also provide genuine advice. The best part is the friendly environment and excellent services.",
     reviewTime: "Google Maps Review"
   },
@@ -335,8 +338,8 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "hey ridaa",
     stars: 5,
     title: "Faizi Pets Health Phase 8 branch",
-    url: "https://www.google.com/maps/search/?api=1&query=Faizi%20Pets%20Health%20Phase%208%20branch&query_place_id=ChIJnT4UNPfz3zgRHNq8fGAYuwY",
-    reviewUrl: "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2tWTmNtNTVUalJ2YWxoNU9EUjRaa1ZOVUhSek4wRRAB!2m1!1s0x0:0x6bb18607cbcda1c!3m1!1s2@1:CAIQACodChtycF9oOkVNcm55TjRvalh5ODR4ZkVNUHRzN0E%7C%7C?hl=en",
+    url: "https://maps.app.goo.gl/Acje16tzboHdQRnM8",
+    reviewUrl: "https://maps.app.goo.gl/Acje16tzboHdQRnM8",
     text: "IT WAS AN AMAZING EXPERIENCE WITH THIS CLINIC! I never trust easily but they have gained massive respect and trust from my side. They kept my cat so well during her boarding for the spaying surgery. The surgery they performed was so amazing, such a small incision, and beautifully done. They told me if the cat is on heat they will give her anti-heat injection first so that the organs are calmed down then after two days they performed the surgery, they kept my cat for 5 days ( 2 days prior surgery & 3 days post surgery ), gave her proper 3 days antibiotics and injections after her surgery during her stay. And during this wholeeee procedure, Dr. Amna kept sharing my baby's snaps with me, showing me her all day activities. Oh and the charges were realllyyy reasonable plus they gave me first time discount also! This was my first experience, and this clinic has gained a customer 💕💕💕 much love for taking care of my baby.",
     reviewTime: "Google Maps Review"
   }
@@ -346,7 +349,7 @@ export const FAQS: FAQItem[] = [
   {
     category: "General",
     question: "Where is Faizi Pets Health Clinic located?",
-    answer: "We are located at Faizi Pets Health, Commercial Dr, Bahria Safari Valley, Phase 8 Bahria Town, Rawalpindi — opposite Dominion Mall. You can easily find us on Google Maps by searching for 'Faizi Pets Health Clinic'."
+    answer: "We are located at PLOT012-F1-A01, Service Road 2, Main Rafi Commercial, Phase 8 Bahria Town, Rawalpindi, 46300. Tap Get Directions on our website for the exact Google Maps pin."
   },
   {
     category: "Emergency",

@@ -19,7 +19,7 @@ export const ContactSection: React.FC = () => {
             Contact & <span className="text-[#92140C]">Location</span>
           </h2>
           <p className="text-slate-600 text-base sm:text-lg">
-            We are conveniently located on Commercial Drive, opposite Dominion Mall in Bahria Safari Valley, Phase 8 Bahria Town, Rawalpindi. Open 24 hours a day for routine visits and emergencies.
+            We are located at PLOT012-F1-A01, Service Road 2, Main Rafi Commercial, Phase 8 Bahria Town, Rawalpindi. Open 24 hours a day for routine visits and emergencies.
           </p>
         </div>
 
@@ -129,7 +129,7 @@ export const ContactSection: React.FC = () => {
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-2 px-2">
               <p className="text-xs text-slate-500 font-medium">
-                📍 Opposite Dominion Mall, Commercial Dr, Bahria Safari Valley, Phase 8 Bahria Town Rawalpindi.
+                📍 PLOT012-F1-A01, Service Road 2, Main Rafi Commercial, Phase 8 Bahria Town, Rawalpindi 46300.
               </p>
               <a
                 href={CLINIC_INFO.googleMapsUrl}

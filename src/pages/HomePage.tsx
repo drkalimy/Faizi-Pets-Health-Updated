@@ -321,12 +321,12 @@ export default function HomePage() {
           </figure>
           <p className="mt-3 text-center text-sm">
             <a
-              href={`https://www.google.com/maps/search/?api=1&query=Faizi%20Pets%20Health%20Clinic&query_place_id=${CLINIC_INFO.googlePlaceId}`}
+              href={CLINIC_INFO.googleReviewsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className={`font-extrabold text-[#0F2C59] underline decoration-amber-400 decoration-2 underline-offset-4 hover:text-[#92140C] ${focusRing}`}
             >
-              Read our reviews on Google
+              ★ 5.0 · 48 Google reviews — read on Google
             </a>
           </p>
           <div className="mt-3 flex justify-center gap-1.5" aria-label="Choose review">

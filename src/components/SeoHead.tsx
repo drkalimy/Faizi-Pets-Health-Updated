@@ -136,7 +136,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ activeService }) => {
       "email": CLINIC_INFO.email,
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Commercial Dr, Bahria Safari Valley, Phase 8 Bahria Town",
+        "streetAddress": "PLOT012-F1-A01, Service Road 2, Main Rafi Commercial, Phase 8 Bahria Town",
         "addressLocality": "Rawalpindi",
         "addressRegion": "Punjab",
         "postalCode": CLINIC_INFO.postalCode,
@@ -148,6 +148,8 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ activeService }) => {
         "opens": "00:00",
         "closes": "23:59"
       },
+      "geo": { "@type": "GeoCoordinates", "latitude": 33.5037419, "longitude": 73.094624 },
+      "aggregateRating": { "@type": "AggregateRating", "ratingValue": "5.0", "reviewCount": 48 },
       "hasMap": CLINIC_INFO.googleMapsUrl,
       "areaServed": [
         { "@type": "Place", "name": "Bahria Town Rawalpindi" },
@@ -216,7 +218,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ activeService }) => {
           },
           "address": {
             "@type": "PostalAddress",
-            "streetAddress": "Commercial Dr, Bahria Safari Valley, Phase 8 Bahria Town",
+            "streetAddress": "PLOT012-F1-A01, Service Road 2, Main Rafi Commercial, Phase 8 Bahria Town",
             "addressLocality": "Rawalpindi",
             "addressRegion": "Punjab",
             "postalCode": "46300",

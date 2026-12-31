@@ -264,12 +264,12 @@ export const TestimonialsSection: React.FC = () => {
 
         <div className="mt-4 text-center">
           <a
-            href={CLINIC_INFO.googleMapsUrl}
+            href={CLINIC_INFO.googleReviewsUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-amber-400 px-6 py-3 text-sm font-extrabold text-slate-900 shadow-lg transition hover:bg-amber-300 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F2C59]"
           >
-            Read reviews on Google
+            ★ 5.0 · 48 Google reviews — read on Google
             <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
           </a>
         </div>

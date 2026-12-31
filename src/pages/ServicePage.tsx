@@ -58,7 +58,7 @@ export default function ServicePage() {
         telephone: CLINIC_INFO.phoneRaw,
         address: {
           '@type': 'PostalAddress',
-          streetAddress: 'Commercial Dr, Bahria Safari Valley, Phase 8 Bahria Town',
+          streetAddress: 'PLOT012-F1-A01, Service Road 2, Main Rafi Commercial, Phase 8 Bahria Town',
           addressLocality: 'Rawalpindi',
           addressRegion: 'Punjab',
           postalCode: CLINIC_INFO.postalCode,
