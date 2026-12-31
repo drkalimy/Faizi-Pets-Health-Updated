@@ -874,8 +874,8 @@ export function PricingTransparency({ compact = false }: { compact?: boolean }) 
           <a href={`tel:${CLINIC_INFO.phoneRaw}`} className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#92140C] px-5 py-3 text-sm font-extrabold text-white shadow-lg transition hover:bg-[#7a100a] active:scale-95 ${focusRing}`}>
             <Phone className="h-4 w-4 shrink-0" aria-hidden="true" /> Call {CLINIC_INFO.phone} for an estimate
           </a>
-          <a href={whatsappHref('Hello Faizi Pets Health Clinic, could you please give me an estimate for my pet?')} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-extrabold text-white shadow-lg transition hover:bg-emerald-500 active:scale-95 ${focusRing}`}>
-            <MessageSquare className="h-4 w-4 shrink-0" aria-hidden="true" /> WhatsApp for an estimate
+          <a href={whatsappHref('Hello Faizi Pets Health Clinic, please give me a price estimate. I am sending my pet photo/video.')} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-extrabold text-white shadow-lg transition hover:bg-emerald-500 active:scale-95 ${focusRing}`}>
+            <MessageSquare className="h-4 w-4 shrink-0" aria-hidden="true" /> Get a price estimate on WhatsApp — send pet photo/video
           </a>
         </div>
       </div>
@@ -1014,12 +1014,12 @@ export function PricingTeaser() {
             <CalendarCheck className="h-4 w-4 shrink-0" aria-hidden="true" /> Book a visit
           </Link>
           <a
-            href={whatsappHref('Hello Faizi Pets Health Clinic, could you please give me an estimate for my pet?')}
+            href={whatsappHref('Hello Faizi Pets Health Clinic, please give me a price estimate. I am sending my pet photo/video.')}
             target="_blank"
             rel="noopener noreferrer"
             className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-sm font-extrabold text-white shadow-lg transition hover:bg-emerald-500 active:scale-95 ${focusRing}`}
           >
-            <MessageSquare className="h-4 w-4 shrink-0" aria-hidden="true" /> WhatsApp for an estimate
+            <MessageSquare className="h-4 w-4 shrink-0" aria-hidden="true" /> Get a price estimate on WhatsApp — send pet photo/video
           </a>
         </div>
       </div>

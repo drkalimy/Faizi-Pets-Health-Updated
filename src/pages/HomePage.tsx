@@ -16,7 +16,6 @@ import {
 import { SeoHead } from '../components/SeoHead';
 import { CLINIC_INFO, CLINIC_SERVICES, DOCTORS_INFO, TESTIMONIALS } from '../data/clinicData';
 import { usePageMeta } from '../lib/seo';
-import consultationRoom from '../assets/gallery/consultation-room.jpg';
 
 /**
  * Short homepage — exactly six sections, in order:
@@ -49,10 +48,10 @@ const SERVICE_LINES: Record<string, string> = {
 };
 
 const WHY_POINTS = [
-  { icon: Clock, title: 'Open 24/7', text: 'Day and night, every day' },
-  { icon: FlaskConical, title: 'In-house lab diagnostics', text: 'Diagnosis before treatment' },
-  { icon: Syringe, title: 'Cold-chain vaccines', text: 'Kept at 2–8°C, always' },
-  { icon: Truck, title: 'Home & farm visits', text: 'Care at your doorstep' },
+  { icon: Clock, title: 'Open 24/7', text: 'Day and night, every day', image: '/images/webp/clinic-location.webp', alt: 'Faizi Pets Health Clinic in Bahria Town Phase 8, open day and night' },
+  { icon: FlaskConical, title: 'In-house lab diagnostics', text: 'Diagnosis before treatment', image: '/images/webp/lab-diagnostics.webp', alt: 'Laboratory diagnostics with pet samples at Faizi Pets Health Clinic' },
+  { icon: Syringe, title: 'Cold-chain vaccines', text: 'Kept at 2–8°C, always', image: '/images/webp/cold-chain.webp', alt: 'Cold-chain vaccine fridge keeping pet vaccines at 2 to 8 degrees' },
+  { icon: Truck, title: 'Home & farm visits', text: 'Care at your doorstep', image: '/images/webp/farm-visit.webp', alt: 'Veterinarian examining a goat during a farm visit' },
 ];
 
 const focusRing =
@@ -126,10 +125,12 @@ export default function HomePage() {
             </div>
           </div>
           <img
-            src={consultationRoom}
+            src="/images/webp/hero-clinic.webp"
             alt="Consultation room inside Faizi Pets Health Clinic, Bahria Town Phase 8, Rawalpindi"
             width={657}
             height={493}
+            fetchPriority="high"
+            decoding="async"
             className="aspect-[4/3] w-full rounded-3xl object-cover shadow-2xl"
           />
         </div>
@@ -244,8 +245,10 @@ export default function HomePage() {
             {WHY_POINTS.map((point) => (
               <li
                 key={point.title}
-                className="flex min-w-0 items-start gap-2.5 rounded-2xl bg-white/10 p-3.5"
+                className="min-w-0 overflow-hidden rounded-2xl bg-white/10"
               >
+                <img src={point.image} alt={point.alt} width={800} height={600} loading="lazy" decoding="async" className="aspect-[16/9] w-full object-cover" />
+                <span className="flex items-start gap-2.5 p-3.5">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 text-amber-300">
                   <point.icon className="h-5 w-5" aria-hidden="true" />
                 </span>
@@ -256,6 +259,7 @@ export default function HomePage() {
                   <span className="mt-0.5 block break-words text-xs leading-snug text-sky-200">
                     {point.text}
                   </span>
+                </span>
                 </span>
               </li>
             ))}
@@ -315,6 +319,16 @@ export default function HomePage() {
               <span className="ml-2 text-xs font-semibold text-slate-400">Google review</span>
             </figcaption>
           </figure>
+          <p className="mt-3 text-center text-sm">
+            <a
+              href={`https://www.google.com/maps/search/?api=1&query=Faizi%20Pets%20Health%20Clinic&query_place_id=${CLINIC_INFO.googlePlaceId}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`font-extrabold text-[#0F2C59] underline decoration-amber-400 decoration-2 underline-offset-4 hover:text-[#92140C] ${focusRing}`}
+            >
+              Read our reviews on Google
+            </a>
+          </p>
           <div className="mt-3 flex justify-center gap-1.5" aria-label="Choose review">
             {TESTIMONIALS.map((t, i) => (
               <button
@@ -326,6 +340,40 @@ export default function HomePage() {
                 className={`h-2.5 rounded-full transition-all ${i === review ? 'w-6 bg-[#92140C]' : 'w-2.5 bg-slate-300'} ${focusRing}`}
               />
             ))}
+          </div>
+        </div>
+      </section>
+
+
+      {/* Pricing — compact honest band (full detail on /pricing) */}
+      <section aria-labelledby="home-pricing" className="bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+          <div className="flex flex-col items-start gap-3 rounded-3xl border border-amber-200 bg-amber-50 p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="min-w-0">
+              <h2 id="home-pricing" className="break-words text-lg font-black text-slate-900 font-outfit">
+                Honest pricing, no surprises
+              </h2>
+              <p className="mt-1 break-words text-sm leading-relaxed text-slate-600">
+                We explain the problem and the cost first, and start treatment only after your
+                approval. Send your pet's photo or video on WhatsApp for a price estimate.
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-wrap gap-2.5">
+              <a
+                href={`https://wa.me/${CLINIC_INFO.whatsappNumber}?text=${encodeURIComponent('Hello Faizi Pets Health Clinic, please give me a price estimate. I am sending my pet photo/video.')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#25D366] px-4 py-2.5 text-sm font-extrabold text-slate-900 transition hover:brightness-95 ${focusRing}`}
+              >
+                <MessageSquare className="h-4 w-4" aria-hidden="true" /> WhatsApp estimate
+              </a>
+              <Link
+                to="/pricing"
+                className={`inline-flex min-h-11 items-center rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-extrabold text-slate-800 transition hover:border-red-200 hover:text-[#92140C] ${focusRing}`}
+              >
+                Pricing details
+              </Link>
+            </div>
           </div>
         </div>
       </section>

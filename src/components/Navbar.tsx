@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { FaiziLogo } from './FaiziLogo';
 import { CLINIC_INFO, CLINIC_SERVICES } from '../data/clinicData';
-import { Phone, Calendar, Menu, X, MapPin, MessageSquare, ChevronRight, ChevronDown } from 'lucide-react';
+import { Phone, Calendar, Menu, X, MapPin, MessageSquare, ChevronRight, ChevronDown, Clock } from 'lucide-react';
+import { SocialButtons } from './SocialButtons';
 
 interface NavbarProps {
   onOpenBooking?: () => void;
@@ -17,7 +18,6 @@ export const Navbar: React.FC<NavbarProps> = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
-  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
@@ -30,7 +30,6 @@ export const Navbar: React.FC<NavbarProps> = () => {
   useEffect(() => {
     setMobileMenuOpen(false);
     setServicesOpen(false);
-    setMobileServicesOpen(false);
   }, [location.pathname, location.hash]);
 
   const navLinks = [
@@ -38,6 +37,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
     { name: 'Blog', to: '/blog' },
     { name: 'About', to: '/about' },
     { name: 'Gallery', to: '/gallery' },
+    { name: 'Pricing', to: '/pricing' },
     { name: 'Contact', to: '/contact' },
   ];
 
@@ -152,7 +152,13 @@ export const Navbar: React.FC<NavbarProps> = () => {
               <Phone className="w-3.5 h-3.5 text-[#92140C]" />
               <span>CALL HOSPITAL</span>
             </a>
-
+            <Link
+              to="/book-appointment"
+              className="px-3.5 py-2 rounded-xl bg-[#92140C] hover:bg-red-800 text-white text-xs font-bold transition-all flex items-center gap-1.5 shadow-2xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92140C]"
+            >
+              <Calendar className="w-3.5 h-3.5" />
+              <span>BOOK APPOINTMENT</span>
+            </Link>
           </div>
 
           {/* Mobile Hamburger Toggle */}
@@ -176,66 +182,39 @@ export const Navbar: React.FC<NavbarProps> = () => {
         </div>
       </nav>
 
-      {/* Mobile Drawer Menu */}
+      {/* Mobile Drawer Menu — grouped: Main / Core Services / Contact */}
       {mobileMenuOpen && (
         <div className="lg:hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm transition-opacity">
-          <div className="fixed inset-y-0 right-0 w-full max-w-xs bg-white shadow-2xl p-6 flex flex-col justify-between overflow-y-auto">
-            <div className="space-y-6">
-              <div className="flex items-center justify-between border-b border-slate-200 pb-4">
-                <FaiziLogo variant="compact" />
-                <button
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="p-2 text-slate-500 hover:text-slate-800 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92140C]"
-                  aria-label="Close navigation menu"
-                >
-                  <X className="w-6 h-6" />
-                </button>
-              </div>
+          <div className="fixed inset-y-0 right-0 w-full max-w-xs bg-white shadow-2xl p-6 flex flex-col overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-slate-200 pb-4">
+              <FaiziLogo variant="compact" />
+              <button
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex min-h-11 min-w-11 items-center justify-center text-slate-500 hover:text-slate-800 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92140C]"
+                aria-label="Close navigation menu"
+              >
+                <X className="w-6 h-6" />
+              </button>
+            </div>
 
-              <div className="flex flex-col gap-1 font-medium text-slate-800">
-                <NavLink
-                  to="/"
-                  end
-                  className={({ isActive }) =>
-                    `px-3 py-2.5 rounded-lg hover:bg-red-50 hover:text-[#92140C] transition-colors flex items-center justify-between text-base ${isActive ? 'bg-red-50 text-[#92140C]' : ''}`
-                  }
-                >
-                  <span>Home</span>
-                  <ChevronRight className="w-4 h-4 text-slate-400" />
-                </NavLink>
-
-                <button
-                  type="button"
-                  aria-expanded={mobileServicesOpen}
-                  onClick={() => setMobileServicesOpen((v) => !v)}
-                  className="px-3 py-2.5 rounded-lg hover:bg-red-50 hover:text-[#92140C] transition-colors flex items-center justify-between text-base text-left cursor-pointer"
-                >
-                  <span>Services</span>
-                  <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform ${mobileServicesOpen ? 'rotate-180' : ''}`} />
-                </button>
-                {mobileServicesOpen && (
-                  <div className="ml-3 flex flex-col gap-0.5 border-l-2 border-red-100 pl-3">
-                    <Link to="/#services" className="px-2 py-2 rounded-lg text-sm font-bold text-[#0F2C59] hover:bg-red-50 hover:text-[#92140C]">
-                      All Services
-                    </Link>
-                    {CLINIC_SERVICES.map((service) => (
-                      <Link
-                        key={service.id}
-                        to={`/services/${service.id}`}
-                        className="px-2 py-2 rounded-lg text-sm text-slate-700 hover:bg-red-50 hover:text-[#92140C]"
-                      >
-                        {service.title}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-
-                {navLinks.slice(1).map((link) => (
+            <nav aria-label="Menu" className="mt-2 flex-1">
+              <h3 className="px-3 pt-4 text-[11px] font-black uppercase tracking-widest text-slate-400">Main</h3>
+              <div className="mt-1 flex flex-col gap-0.5 font-medium text-slate-800">
+                {[
+                  { name: 'Home', to: '/' },
+                  { name: 'About & Our Doctors', to: '/about' },
+                  { name: 'Gallery', to: '/gallery' },
+                  { name: 'Pet Care Blog', to: '/blog' },
+                  { name: 'Pricing', to: '/pricing' },
+                  { name: 'Book Appointment', to: '/book-appointment' },
+                  { name: 'Contact & Location', to: '/contact' },
+                ].map((link) => (
                   <NavLink
-                    key={link.name}
+                    key={link.to}
                     to={link.to}
+                    end={link.to === '/'}
                     className={({ isActive }) =>
-                      `px-3 py-2.5 rounded-lg hover:bg-red-50 hover:text-[#92140C] transition-colors flex items-center justify-between text-base ${isActive ? 'bg-red-50 text-[#92140C]' : ''}`
+                      `flex min-h-11 items-center justify-between rounded-lg px-3 py-2 text-base transition-colors hover:bg-red-50 hover:text-[#92140C] ${isActive ? 'bg-red-50 text-[#92140C]' : ''}`
                     }
                   >
                     <span>{link.name}</span>
@@ -243,44 +222,53 @@ export const Navbar: React.FC<NavbarProps> = () => {
                   </NavLink>
                 ))}
               </div>
-            </div>
 
-            <div className="pt-6 border-t border-slate-200 space-y-3">
-              <Link
-                to="/book-appointment"
-                className="w-full py-3 rounded-xl bg-[#92140C] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92140C]"
-              >
-                <Calendar className="w-4 h-4" />
-                <span>BOOK APPOINTMENT</span>
-              </Link>
+              <h3 className="px-3 pt-5 text-[11px] font-black uppercase tracking-widest text-slate-400">Core Services</h3>
+              <div className="mt-1 flex flex-col gap-0.5 font-medium text-slate-800">
+                {CLINIC_SERVICES.map((service) => (
+                  <Link
+                    key={service.id}
+                    to={`/services/${service.id}`}
+                    className="flex min-h-11 items-center justify-between rounded-lg px-3 py-2 text-base transition-colors hover:bg-red-50 hover:text-[#92140C]"
+                  >
+                    <span>{service.title}</span>
+                    <ChevronRight className="w-4 h-4 text-slate-400" />
+                  </Link>
+                ))}
+                <a
+                  href={`tel:${CLINIC_INFO.phoneRaw}`}
+                  className="flex min-h-11 items-center justify-between rounded-lg px-3 py-2 text-base font-bold text-[#92140C] transition-colors hover:bg-red-50"
+                >
+                  <span>24/7 Emergency Care</span>
+                  <Phone className="w-4 h-4" />
+                </a>
+              </div>
 
-              <a
-                href={`tel:${CLINIC_INFO.phoneRaw}`}
-                className="w-full py-3 rounded-xl border border-slate-300 text-slate-800 font-bold text-sm flex items-center justify-center gap-2 bg-white"
-              >
-                <Phone className="w-4 h-4 text-[#92140C]" />
-                <span>CALL 0339-7111786</span>
-              </a>
+              <h3 className="px-3 pt-5 text-[11px] font-black uppercase tracking-widest text-slate-400">Contact</h3>
+              <div className="mt-1 space-y-1 px-3 text-sm text-slate-700">
+                <a href={`tel:${CLINIC_INFO.phoneRaw}`} className="flex min-h-11 items-center gap-2 font-bold text-slate-900">
+                  <Phone className="h-4 w-4 shrink-0 text-[#92140C]" /> {CLINIC_INFO.phone}
+                </a>
+                <a
+                  href={CLINIC_INFO.socialLinks.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex min-h-11 items-center gap-2 font-bold text-emerald-700"
+                >
+                  <MessageSquare className="h-4 w-4 shrink-0" /> WhatsApp us
+                </a>
+                <p className="flex items-start gap-2 py-1 leading-relaxed">
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#92140C]" />
+                  <span>{CLINIC_INFO.address}</span>
+                </p>
+                <p className="flex items-center gap-2 py-1 font-bold text-emerald-700">
+                  <Clock className="h-4 w-4 shrink-0" /> Open 24/7
+                </p>
+              </div>
+            </nav>
 
-              <a
-                href={CLINIC_INFO.googleMapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition-colors"
-              >
-                <MapPin className="w-4 h-4" />
-                <span>FIND US ON GOOGLE MAPS</span>
-              </a>
-
-              <a
-                href={`https://wa.me/${CLINIC_INFO.whatsappNumber}?text=Hello%20Dr.%20Faizi%20Pets%20Health%20Clinic,%20I%20need%20assistance.`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full py-3 rounded-xl bg-emerald-600 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm"
-              >
-                <MessageSquare className="w-4 h-4" />
-                <span>WHATSAPP DIRECT CHAT</span>
-              </a>
+            <div className="border-t border-slate-200 pt-4">
+              <SocialButtons />
             </div>
           </div>
         </div>

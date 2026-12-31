@@ -30,7 +30,7 @@ const WhatsAppIcon = () => (
 const base =
   'inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2';
 
-export function SocialButtons({ dark = false }: { dark?: boolean }) {
+export function SocialButtons({ dark = false, iconsOnly = false }: { dark?: boolean; iconsOnly?: boolean }) {
   const offset = dark ? 'focus-visible:ring-offset-[#0F2C59]' : 'focus-visible:ring-offset-white';
   return (
     <div className="flex flex-wrap items-center gap-2.5" aria-label="Faizi Pets Health Clinic on social media">
@@ -42,7 +42,7 @@ export function SocialButtons({ dark = false }: { dark?: boolean }) {
         aria-label="Faizi Pets Health Clinic on Facebook (opens in new tab)"
         className={`${base} ${offset} bg-[#1877F2] hover:bg-[#1464cc]`}
       >
-        <FacebookIcon /> Facebook
+        <FacebookIcon />{!iconsOnly && ' Facebook'}
       </a>
       <a
         href={CLINIC_INFO.socialLinks.instagram}
@@ -52,7 +52,7 @@ export function SocialButtons({ dark = false }: { dark?: boolean }) {
         aria-label="Faizi Pets Health Clinic on Instagram (opens in new tab)"
         className={`${base} ${offset} bg-gradient-to-tr from-[#feda75] via-[#d62976] to-[#4f5bd5] hover:opacity-90`}
       >
-        <InstagramIcon /> Instagram
+        <InstagramIcon />{!iconsOnly && ' Instagram'}
       </a>
       <a
         href={`https://wa.me/${CLINIC_INFO.whatsappNumber}?text=${encodeURIComponent('Hello Faizi Pets Health Clinic, I need assistance with my pet.')}`}
@@ -62,7 +62,7 @@ export function SocialButtons({ dark = false }: { dark?: boolean }) {
         aria-label="Chat with Faizi Pets Health Clinic on WhatsApp (opens in new tab)"
         className={`${base} ${offset} bg-[#25D366] hover:bg-[#1eb856]`}
       >
-        <WhatsAppIcon /> WhatsApp
+        <WhatsAppIcon />{!iconsOnly && ' WhatsApp'}
       </a>
     </div>
   );
