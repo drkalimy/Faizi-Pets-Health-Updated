@@ -4,7 +4,7 @@ import type { GalleryImage } from '../types';
  * Gallery data auto-discovered from `src/assets/gallery/`.
  * Real photographs are loaded automatically without placeholder SVGs.
  */
-const modules = import.meta.glob('../assets/gallery/*.{jpg,jpeg,png,webp,avif}', {
+const modules = import.meta.glob('../assets/gallery/*.{webp,avif}', {
   eager: true,
   import: 'default',
   query: '?url',

@@ -14,6 +14,7 @@ import {
   SERVICES,
   breadcrumbJsonLd,
   clinicJsonLd,
+  buildLlmsTxt,
   buildRobotsTxt,
   buildSitemapXml,
   findDistDir,
@@ -117,6 +118,10 @@ app.use('/api', (_req, res) => {
 // robots.txt / sitemap.xml (before static so dynamic versions win over
 // any copies Vite copied from public/ into dist/)
 // ---------------------------------------------------------------------------
+app.get('/llms.txt', (_req, res) => {
+  res.type('text/plain').set('Cache-Control', 'public, max-age=86400').send(buildLlmsTxt());
+});
+
 app.get('/robots.txt', (_req, res) => {
   res.type('text/plain').send(buildRobotsTxt());
 });
@@ -124,7 +129,7 @@ app.get('/robots.txt', (_req, res) => {
 app.get(
   '/sitemap.xml',
   asyncHandler(async (_req, res) => {
-    res.type('application/xml').send(await buildSitemapXml());
+    res.type('application/xml').set('Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400').send(await buildSitemapXml());
   }),
 );
 
@@ -512,6 +517,7 @@ app.get('*', (req, res) => {
         title: staticMeta.title,
         description: staticMeta.description,
         canonicalPath: req.path,
+        faq: req.path === '/about',
         ...(isHome
           ? {}
           : {
@@ -529,7 +535,16 @@ app.get('*', (req, res) => {
     );
     return;
   }
-  res.type('html').send(shell);
+  // Real 404 for unknown routes (was soft-404 serving homepage shell).
+  res.status(404).type('html').send(
+    injectSeo(shell, {
+      title: `Page Not Found | ${CLINIC_NAME}`,
+      description: 'The page you are looking for could not be found at Faizi Pets Health Clinic, Bahria Town Phase 8, Rawalpindi. Open 24/7 — call 0339-7111786.',
+      canonicalPath: req.path,
+      noindex: true,
+      bodyHtml: '<main><h1>Page Not Found</h1><p>This page could not be found. <a href="/">Go to homepage</a> or call <a href="tel:+923397111786">0339-7111786</a>.</p></main>',
+    }),
+  );
 });
 
 // ---------------------------------------------------------------------------
