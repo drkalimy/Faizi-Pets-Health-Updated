@@ -178,6 +178,12 @@ const STATIC_META: Record<string, { title: string; description: string; heading:
       'Book a veterinary appointment at Faizi Pets Health Clinic in Bahria Town Phase 8, Rawalpindi. Open 24/7 for routine and emergency pet care — confirm on WhatsApp 0339-7111786.',
     heading: 'Book a Veterinary Appointment',
   },
+  '/pricing': {
+    title: `Vet Pricing in Bahria Town Rawalpindi | ${CLINIC_NAME}`,
+    description:
+      'Honest vet pricing at Faizi Pets Health Clinic, Bahria Town Phase 8, Rawalpindi: cost explained and approved before treatment, exact quote after examination. WhatsApp a pet photo or video for an estimate: 0339-7111786.',
+    heading: 'Honest Vet Pricing, Explained First',
+  },
   '/contact': {
     title: `Contact Our 24/7 Vet Clinic in Bahria Town Rawalpindi | ${CLINIC_NAME}`,
     description:

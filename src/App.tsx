@@ -12,7 +12,7 @@ import { EmergencyFloatingBar } from './components/EmergencyFloatingBar';
 import { CLINIC_SERVICES } from './data/clinicData';
 import HomePage from './pages/HomePage';
 import ServicePage from './pages/ServicePage';
-import { AboutPage, BookAppointmentPage, ContactPage, GalleryPage } from './pages/StaticPages';
+import { AboutPage, BookAppointmentPage, ContactPage, GalleryPage, PricingPage } from './pages/StaticPages';
 import { BlogCategoryPage, BlogPage, BlogPostPage } from './pages/BlogPages';
 import NotFoundPage from './pages/NotFoundPage';
 import AdminLayout from './pages/admin/AdminLayout';
@@ -117,6 +117,7 @@ export default function App() {
           <Route path="/gallery" element={<GalleryPage />} />
           <Route path="/book-appointment" element={<BookAppointmentPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/pricing" element={<PricingPage />} />
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/blog/category/:slug" element={<BlogCategoryPage />} />
           <Route path="/blog/:slug" element={<BlogPostPage />} />

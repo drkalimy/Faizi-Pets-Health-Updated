@@ -162,6 +162,7 @@ export const STATIC_ROUTES = [
   '/about',
   '/gallery',
   '/book-appointment',
+  '/pricing',
   '/contact',
 ];
 

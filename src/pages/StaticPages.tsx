@@ -153,3 +153,26 @@ export function ContactPage() {
     </div>
   );
 }
+
+export function PricingPage() {
+  usePageMeta({
+    title: `Vet Pricing in Bahria Town Rawalpindi | ${CLINIC_INFO.name}`,
+    description: `Honest vet pricing at ${CLINIC_INFO.name}, Bahria Town Phase 8, Rawalpindi: cost explained and approved before treatment, exact quote after examination. WhatsApp a pet photo or video for an estimate: ${CLINIC_INFO.phone}.`,
+    path: '/pricing',
+  });
+  return (
+    <div className="bg-[#F8FAFC]">
+      <PageHero
+        eyebrow="Pricing"
+        title="Honest prices,"
+        highlight="explained first"
+        description="No exact treatment prices are listed because the right cost depends on examining your pet. We explain the problem and the cost first, and start treatment only after your approval. Our charges are among the most reasonable in the area."
+        breadcrumb={[{ label: 'Pricing' }]}
+      />
+      <PricingTransparency />
+      <div className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+        <AppointmentCta />
+      </div>
+    </div>
+  );
+}
